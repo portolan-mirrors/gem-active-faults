@@ -341,6 +341,9 @@ def rebuild(work: Path, state: dict, new: dict, stamp: str) -> int:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 os.link(f, dest)
     print(f"staged {', '.join(changed)}: archives in {stage}, new files in {data_stage}")
+    print("upload them in this order, then commit and merge the metadata:\n"
+          f"  python3 tools/upload_data.py --confirm --create-only --data-dir {stage}\n"
+          f"  python3 tools/upload_data.py --confirm --force --data-dir {data_stage}")
     output(changed="true", collections=",".join(changed))
     return 0
 

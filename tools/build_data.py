@@ -63,10 +63,16 @@ LOCK = ".build.lock"
 TILE_COLUMNS = ["source_index", "catalog_id", "catalog_name", "name", "fs_name", "slip_type",
                 "dip_dir", "average_dip", "net_slip_rate", "net_slip_rate_most_likely",
                 "average_dip_most_likely"]
-# Every trace at every zoom, none dropped: a fault map with faults missing at
-# world zoom would misinform. Zoom 10 (about 150 m a pixel) is finer than the
-# finest mapping scale in the data (`accuracy`); clients overzoom beyond it.
-TIPPECANOE = ["-Z0", "-z10", "--no-feature-limit", "--no-tile-size-limit"]
+# No trace is dropped for feature-count or tile-size limits: a fault map with
+# faults missing at world zoom would misinform. What can still vanish is a
+# trace shorter than one tile unit, because tippecanoe removes a line whose
+# points snap to one unit. --low-detail=16 makes that unit about 600 m at zoom
+# 0 (9.8 km at the default 12), so only the shortest traces are missing at the
+# lowest zooms. Zoom 10 with the default detail of 12 gives a unit of about
+# 10 m, finer than the finest mapping scale in `accuracy` (1:20,000 has a
+# positional precision of tens of metres); clients overzoom beyond it. Web
+# Mercator ends at 85.05 degrees, so traces north of it are not in the tiles.
+TIPPECANOE = ["-Z0", "-z10", "--no-feature-limit", "--no-tile-size-limit", "--low-detail=16"]
 
 
 def sha256(path: Path) -> str:
@@ -258,6 +264,10 @@ def build_one(con, src: Path, cid: str, out: Path) -> dict:
             f"DESCRIBE SELECT * FROM read_parquet({lit(pq)})").fetchall()],
         "geometry_types": sorted({"LineString Z", "LineString"} if z else {"LineString"}),
         "rows_with_z": z,
+        # Entirely north or south of Web Mercator's limit, so absent from the tiles.
+        "rows_outside_web_mercator": con.execute(
+            "SELECT count(*) FROM faults WHERE ST_YMin(geometry) > 85.0511 "
+            "OR ST_YMax(geometry) < -85.0511").fetchone()[0],
         "slip_types": [[k or None, v] for k, v in slip.items()],
         "catalog_names": [list(r) for r in con.execute(
             "SELECT catalog_name, count(*) FROM faults GROUP BY 1 ORDER BY 2 DESC, 1").fetchall()],
@@ -267,7 +277,12 @@ def build_one(con, src: Path, cid: str, out: Path) -> dict:
         "tile_columns": TILE_COLUMNS,
         "tippecanoe": TIPPECANOE,
     }
-    subprocess.run(["gpio", "check", "all", str(pq)], check=True, stdout=subprocess.DEVNULL)
+    # Quiet when it passes; on a failure, show which check failed before the
+    # staging directory (and the file) is removed.
+    gpio = subprocess.run(["gpio", "check", "all", str(pq)], capture_output=True, text=True)
+    if gpio.returncode != 0:
+        print(gpio.stdout, gpio.stderr, sep="\n", file=sys.stderr)
+        raise SystemExit(f"guard failed: {cid}: gpio check all failed on the GeoParquet")
     tile(con, pq, d / f"{cid}.pmtiles", cid)
     return report
 

@@ -10,7 +10,7 @@
   ],
   "id": "active-faults-harmonized",
   "title": "GEM Global Active Faults, harmonized traces",
-  "description": "The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at \"∼13,500 faults\". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no units, and the quality codes have two conflicting definitions.",
+  "description": "The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at \"∼13,500 faults\". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted by this mirror from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no units, and the quality codes have two conflicting definitions.",
   "license": "CC-BY-SA-4.0",
   "keywords": [
     "active faults",
@@ -90,12 +90,12 @@
       "href": "./active-faults-harmonized.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "GEM Global Active Faults, harmonized traces, PMTiles (layer: active-faults-harmonized)",
-      "description": "Vector tiles, zoom 0 to 10, every trace at every zoom, for the styles below. Carries `source_index`, `catalog_id`, `catalog_name`, `name`, `fs_name`, `slip_type`, `dip_dir`, `average_dip`, `net_slip_rate`, `net_slip_rate_most_likely`, `average_dip_most_likely`.",
+      "description": "Vector tiles, zoom 0 to 10, for the styles below. No trace is dropped to fit a tile; at the lowest zooms traces shorter than about 600 m vanish, and the 44 traces north of Web Mercator's 85.05° limit are not in the tiles. Carries `source_index`, `catalog_id`, `catalog_name`, `name`, `fs_name`, `slip_type`, `dip_dir`, `average_dip`, `net_slip_rate`, `net_slip_rate_most_likely`, `average_dip_most_likely`.",
       "roles": [
         "visual"
       ],
-      "file:size": 17989746,
-      "file:checksum": "1220f80d3a1356f806efc221e6ab169c15e9f925b413741543b0cc9fca19eb14bfda",
+      "file:size": 20271774,
+      "file:checksum": "12208094f3cf12e33011a3f5c8a51640089ec304d0684b9863f5c9b93edbba2f39e5",
       "pmtiles:layers": [
         "active-faults-harmonized"
       ]
@@ -142,8 +142,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 333496,
-      "file:checksum": "122036c2a8c80021141792031fb248ca0836fc71347d18b85d3a024d7b321dc8fd10"
+      "file:size": 333808,
+      "file:checksum": "1220f3f036b2f09226dac2f3bdaf38e139a56599c3b3cc2efe56c948fe66606137f4"
     },
     "source": {
       "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",

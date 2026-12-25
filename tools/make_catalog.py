@@ -82,12 +82,15 @@ TEXT = {
             "article's abstract counts at \"∼13,500 faults\". Lines "
             "with slip type, dip, rake, seismogenic depths and slip rates, compiled from "
             "regional and global datasets by the [GEM Foundation]({product}). GeoParquet with "
-            "PMTiles, converted from `{path}` at commit [`{short_sha}`]({commit_url}); every "
+            "PMTiles, converted by this mirror from `{path}` at commit "
+            "[`{short_sha}`]({commit_url}); every "
             "source value is kept and each `(most-likely, min, max)` tuple is also split into "
             "three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you "
             "query: GEM states no units, and the quality codes have two conflicting "
             "definitions."),
         "keywords": ["harmonized"],
+        "more": "More recipes, including faults within 50 km of a city, are in the "
+                "[agent guide](AGENTS.md).",
         "default": "slip-type",
         "world": (
             "Each line is the surface trace of a fault that GEM considers active and of "
@@ -110,12 +113,16 @@ TEXT = {
             "Active Faults Database, before harmonization: where two datasets map the same "
             "area, both sets of traces are here, so faults can appear twice. Use the "
             "[harmonized collection](../active-faults-harmonized/collection.json) for one trace "
-            "per fault, and this one to compare the constituent datasets. GeoParquet with "
-            "PMTiles, converted from `{path}` at commit [`{short_sha}`]({commit_url}) by the "
-            "[GEM Foundation]({product}); every source value is kept and each "
+            "per fault, and this one to compare the constituent datasets. The database is "
+            "compiled by the [GEM Foundation]({product}); this mirror converted it to "
+            "GeoParquet with PMTiles from `{path}` at commit [`{short_sha}`]({commit_url}). "
+            "Every source value is kept and each "
             "`(most-likely, min, max)` tuple is also split into three numeric columns. "
             "CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query."),
         "keywords": ["fault compilation", "constituent datasets"],
+        "more": "The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces "
+                "harmonization removed. For distances to a place, use the harmonized "
+                "collection's [agent guide](../active-faults-harmonized/AGENTS.md).",
         "default": "source-dataset",
         "world": (
             "The same kind of lines as the harmonized collection, the surface traces of active "
@@ -450,8 +457,11 @@ def collection(cid: str, rep: dict, up: dict, data_dir: Path | None, archives: d
                  "table:primary_geometry": "geometry", "table:row_count": r["rows"]},
         "pmtiles": {"href": f"./{cid}.pmtiles", "type": "application/vnd.pmtiles",
                     "title": pm_title,
-                    "description": "Vector tiles, zoom 0 to 10, every trace at every zoom, for "
-                                   "the styles below. Carries " +
+                    "description": "Vector tiles, zoom 0 to 10, for the styles below. No trace "
+                                   "is dropped to fit a tile; at the lowest zooms traces "
+                                   "shorter than about 600 m vanish, and the "
+                                   f"{r['rows_outside_web_mercator']:,} traces north of Web "
+                                   "Mercator's 85.05° limit are not in the tiles. Carries " +
                                    ", ".join(f"`{c}`" for c in r["tile_columns"]) + ".",
                     "roles": ["visual"], **info("pmtiles", f"{cid}.pmtiles"),
                     "pmtiles:layers": [cid]},
@@ -496,11 +506,22 @@ def collection(cid: str, rep: dict, up: dict, data_dir: Path | None, archives: d
 
 
 # --- READMEs -------------------------------------------------------------------
-def citation_block() -> str:
-    return (f"Cite the database as GEM asks (upstream README, \"Citation\"):\n\n> {gaf.CITATION}\n\n"
-            f"The publication: <{gaf.PAPER_URL}>. The repository's GitHub releases have a Zenodo "
-            f"concept DOI, [10.5281/zenodo.1404387]({gaf.ZENODO_CONCEPT}); its newest release is "
-            "2019.0, older than the commit mirrored here, so cite the article and the commit.\n")
+def citation_block(up: dict) -> str:
+    """GEM's citation, and what the GitHub releases (archived on Zenodo) cover,
+    from the releases the last probe saw."""
+    text = (f"Cite the database as GEM asks (upstream README, \"Citation\"):\n\n> {gaf.CITATION}\n\n"
+            f"The publication: <{gaf.PAPER_URL}>. The repository's GitHub releases are archived "
+            f"on Zenodo under the concept DOI [10.5281/zenodo.1404387]({gaf.ZENODO_CONCEPT}).")
+    rel = sorted(up.get("releases") or [], key=lambda r: r["published_at"])
+    if not rel:
+        return text + " The repository has no release; cite the article and the commit.\n"
+    last = rel[-1]
+    if last["published_at"] < up["commit_date"]:
+        return text + (f" The newest release, {last['tag']} ({last['published_at'][:10]}), is "
+                       "older than the commit mirrored here, so cite the article and the "
+                       "commit.\n")
+    return text + (f" The newest release is {last['tag']} ({last['published_at'][:10]}); cite "
+                   "the article, and the release that matches the commit mirrored here.\n")
 
 
 def provenance(cid: str, rep: dict, up: dict) -> str:
@@ -514,8 +535,9 @@ def provenance(cid: str, rep: dict, up: dict) -> str:
             "Values copied unchanged as text; each tuple also split into three DOUBLE columns by "
             "[`tools/gaf.py`](" + REPO + "/blob/main/tools/gaf.py) `parse_tuple`; geometry "
             "unchanged; PMTiles by tippecanoe.\n"
-            f"- Last checked against GitHub: {up['checked']}. The scheduled sync rebuilds when "
-            f"the file's blob changes ([`tools/sync.py`]({REPO}/blob/main/tools/sync.py)).\n")
+            f"- Metadata last regenerated from GitHub's state: {up['checked']}. The weekly sync "
+            "probe records nothing when upstream is unchanged, and rebuilds when the file's "
+            f"blob changes ([`tools/sync.py`]({REPO}/blob/main/tools/sync.py)).\n")
 
 
 def columns_table(coll: dict) -> str:
@@ -570,7 +592,7 @@ ORDER BY net_slip_rate_most_likely DESC
 LIMIT 5;
 ```
 
-More recipes, including faults within 50 km of a city, are in the [agent guide](AGENTS.md).
+{t['more']}
 
 ## Files
 
@@ -619,7 +641,7 @@ Counts at build time:
 
 License: {SHARE_ALIKE}
 
-{citation_block()}"""
+{citation_block(up)}"""
 
 
 def root(colls: list[dict], rep: dict, up: dict) -> None:
@@ -693,7 +715,7 @@ and [web viewer]({gaf.VIEWER}) describe the database.
 
 License: {SHARE_ALIKE}
 
-{citation_block()}
+{citation_block(up)}
 ## Contact
 
 The mirror is maintained in [{REPO.removeprefix('https://github.com/')}]({REPO}). Report a problem

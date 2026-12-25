@@ -32,7 +32,7 @@ Cite the database as GEM asks (upstream README, "Citation"):
 
 > Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182.
 
-The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases have a Zenodo concept DOI, [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387); its newest release is 2019.0, older than the commit mirrored here, so cite the article and the commit.
+The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the article and the commit.
 
 ## Contact
 

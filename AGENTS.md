@@ -48,8 +48,19 @@ LAYOUT_DATA_DIR=../gem-active-faults-work/publish python tests/test_layout.py
 QUERY_DATA_DIR=../gem-active-faults-work/publish python tests/test_queries.py
 ```
 
-To move to a new upstream commit by hand, run `tools/sync.py --work ../gem-active-faults-work`
-(it probes, rebuilds, archives and stages); `--dry-run` reports what it would do.
+To move to a new upstream commit by hand, do what the sync workflow does, in this order
+(`--dry-run` on the first command reports what it would do):
+
+```bash
+python tools/sync.py --work ../gem-active-faults-work      # probe, rebuild, archive, stage
+# with changed=true only (the sync prints these two commands too):
+python tools/upload_data.py --confirm --create-only --data-dir ../gem-active-faults-work/stage-archive
+python tools/upload_data.py --confirm --force --data-dir ../gem-active-faults-work/stage-data
+# then commit catalog/ and tools/*.json, and merge: publish.yml uploads the metadata
+```
+
+The sync builds into `<work>/sync/publish`, not `<work>/publish`, so a plain
+`tools/upload_data.py --confirm` after it would upload the previous build.
 
 ### How the catalog publishes
 

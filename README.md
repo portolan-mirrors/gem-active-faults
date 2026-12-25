@@ -31,7 +31,9 @@ rates, as GeoParquet with PMTiles, STAC metadata, styles, thumbnails and agent g
   A value that is not a three-part tuple gives three nulls and is listed in
   `unparsed_tuple_columns`. The parser is `parse_tuple` in [`tools/gaf.py`](tools/gaf.py), and
   [`tests/test_build.py`](tests/test_build.py) pins its behaviour on every form the files use.
-- PMTiles: every trace at zoom 0 to 10, with a column subset.
+- PMTiles: zoom 0 to 10 with a column subset. No trace is dropped to fit a tile; traces shorter
+  than about 600 m vanish at the lowest zooms, and traces north of Web Mercator's 85.05° limit
+  are not in the tiles.
 - Styles: slip type in GEM's own palette (`misc/fault_colors.cpt` upstream), net slip rate, and
   constituent dataset. The harmonized collection defaults to slip type, the compilation to
   constituent dataset.

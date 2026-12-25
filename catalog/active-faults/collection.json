@@ -10,7 +10,7 @@
   ],
   "id": "active-faults",
   "title": "GEM Global Active Faults, all compiled traces (before harmonization)",
-  "description": "Every fault trace of the regional and global datasets that make up the GEM Global Active Faults Database, before harmonization: where two datasets map the same area, both sets of traces are here, so faults can appear twice. Use the [harmonized collection](../active-faults-harmonized/collection.json) for one trace per fault, and this one to compare the constituent datasets. GeoParquet with PMTiles, converted from `geojson/gem_active_faults.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1) by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query.",
+  "description": "Every fault trace of the regional and global datasets that make up the GEM Global Active Faults Database, before harmonization: where two datasets map the same area, both sets of traces are here, so faults can appear twice. Use the [harmonized collection](../active-faults-harmonized/collection.json) for one trace per fault, and this one to compare the constituent datasets. The database is compiled by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database); this mirror converted it to GeoParquet with PMTiles from `geojson/gem_active_faults.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1). Every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query.",
   "license": "CC-BY-SA-4.0",
   "keywords": [
     "active faults",
@@ -91,12 +91,12 @@
       "href": "./active-faults.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "GEM Global Active Faults, all compiled traces (before harmonization), PMTiles (layer: active-faults)",
-      "description": "Vector tiles, zoom 0 to 10, every trace at every zoom, for the styles below. Carries `source_index`, `catalog_id`, `catalog_name`, `name`, `fs_name`, `slip_type`, `dip_dir`, `average_dip`, `net_slip_rate`, `net_slip_rate_most_likely`, `average_dip_most_likely`.",
+      "description": "Vector tiles, zoom 0 to 10, for the styles below. No trace is dropped to fit a tile; at the lowest zooms traces shorter than about 600 m vanish, and the 44 traces north of Web Mercator's 85.05° limit are not in the tiles. Carries `source_index`, `catalog_id`, `catalog_name`, `name`, `fs_name`, `slip_type`, `dip_dir`, `average_dip`, `net_slip_rate`, `net_slip_rate_most_likely`, `average_dip_most_likely`.",
       "roles": [
         "visual"
       ],
-      "file:size": 19164016,
-      "file:checksum": "1220387dd539794a5bea0f477c4ff4b1321c0bd83f7905831a6908828e9b530ad552",
+      "file:size": 21785420,
+      "file:checksum": "12203dcba61ed16b2a21eaa27982de2e1553883f8b49142c76e2e85befb044bff476",
       "pmtiles:layers": [
         "active-faults"
       ]
@@ -143,8 +143,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 329221,
-      "file:checksum": "1220dbd971411aef662580fedbe0a1adde6ca207edf11708469cbbaed06b998470e1"
+      "file:size": 329577,
+      "file:checksum": "122018353fdfb75aea863ecb193eb339d81d0ebd6a8b48d43f7858a88f25bea53aa8"
     },
     "source": {
       "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",

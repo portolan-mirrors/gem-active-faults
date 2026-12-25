@@ -307,6 +307,7 @@
   },
   "row_hash": "148969433482247194568038:16195",
   "rows": 16195,
+  "rows_outside_web_mercator": 44,
   "rows_with_z": 240,
   "slip_types": [
    [
@@ -431,7 +432,8 @@
    "-Z0",
    "-z10",
    "--no-feature-limit",
-   "--no-tile-size-limit"
+   "--no-tile-size-limit",
+   "--low-detail=16"
   ],
   "tuples": {
    "average_dip": {
@@ -784,6 +786,7 @@
   },
   "row_hash": "125856224743342901934670:13696",
   "rows": 13696,
+  "rows_outside_web_mercator": 44,
   "rows_with_z": 240,
   "slip_types": [
    [
@@ -908,7 +911,8 @@
    "-Z0",
    "-z10",
    "--no-feature-limit",
-   "--no-tile-size-limit"
+   "--no-tile-size-limit",
+   "--low-detail=16"
   ],
   "tuples": {
    "average_dip": {

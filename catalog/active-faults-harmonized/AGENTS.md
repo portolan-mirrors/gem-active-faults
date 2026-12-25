@@ -135,7 +135,9 @@ GROUP BY ALL HAVING count(*) > 1 ORDER BY rows DESC LIMIT 10;
   `average_dip` (README `dip`), `net_slip_rate` (not in the README, which lists `dip_slip_rate`),
   `vert_sep_rate` (README `vert_slip_rate`), `fs_name` (README `fz_name`), and the undocumented
   `downthrown_side_dir` and `catalog_name`. `ogc_fid` in the README is not in the GeoJSON.
-- Traces cross the antimeridian, so the collection bbox spans −180 to 180.
+- Traces are split at the antimeridian: they end at 180 or start at −180 rather than wrap, so
+  the collection bbox spans −180 to 180 while no row's `bbox` wraps.
+  <!-- claim-check: SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE bbox.xmax - bbox.xmin > 180 -->
 
 ## Uses, and what not to use it for
 
