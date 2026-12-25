@@ -256,7 +256,7 @@
     {
       "name": "average_dip",
       "type": "string",
-      "description": "Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"), degrees from horizontal by the usual convention, so 0 to 90; a few source maximums exceed 90 and are copied as published."
+      "description": "Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"), degrees from horizontal by the usual convention, so 0 to 90; a couple of source range bounds (a minimum or a maximum) exceed 90 and are copied as published."
     },
     {
       "name": "average_rake",

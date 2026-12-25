@@ -102,7 +102,7 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 | Column | Type | Description |
 |---|---|---|
 | `source_index` | int32 | Added by this mirror. The feature's 0-based position in the source GeoJSON. Unique within this version; not stable across upstream versions. |
-| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, "Dip"), degrees from horizontal by the usual convention, so 0 to 90; a few source maximums exceed 90 and are copied as published. |
+| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, "Dip"), degrees from horizontal by the usual convention, so 0 to 90; a couple of source range bounds (a minimum or a maximum) exceed 90 and are copied as published. |
 | `average_rake` | string | Source column, tuple. "Slip rake of fault", degrees; the README: "`Rake` is in Aki-Richards convention". |
 | `catalog_id` | string | Source column. "Global ID" (README), the constituent dataset's prefix and the fault's id in it. Not unique: some ids repeat (see the agent guide). |
 | `catalog_name` | string | Source column. The constituent dataset the trace comes from (the README's "Constituent Datasets" table lists them, under other spellings). |

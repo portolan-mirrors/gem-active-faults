@@ -149,7 +149,8 @@ COLS = {
                     "GeoJSON. Unique within this version; not stable across upstream versions.",
     "average_dip": "Source column, tuple. Dip of the fault (the README table calls it `dip`, "
                    "\"Dip\"), degrees from horizontal by the usual convention, so 0 to 90; a "
-                   "few source maximums exceed 90 and are copied as published.",
+                   "couple of source range bounds (a minimum or a maximum) exceed 90 and are "
+                   "copied as published.",
     "average_rake": "Source column, tuple. \"Slip rake of fault\", degrees; the README: "
                     "\"`Rake` is in Aki-Richards convention\".",
     "catalog_id": "Source column. \"Global ID\" (README), the constituent dataset's prefix and "
@@ -708,7 +709,8 @@ Canada, and a few other regions" (upstream README).
 ## License and citation
 
 CC BY-SA 4.0, share-alike, like the whole catalog: see the root README's
-[license and citation](../README.md#license-and-citation) for the terms and GEM's citation."""
+[license and citation](../README.md#license-and-citation) for the terms and GEM's citation.
+"""
 
 
 def root(colls: list[dict], rep: dict, up: dict) -> None:
