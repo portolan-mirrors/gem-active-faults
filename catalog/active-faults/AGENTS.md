@@ -41,16 +41,16 @@ file adds nothing of its own: every harmonized `catalog_id` is in this file.
 
 ## Two datasets over one place
 
-The removed traces sit where a regional dataset also maps. This lists, for each removed trace's
-dataset, the regional datasets whose traces lie within 10 km of it in Europe and the Middle East,
-in a metric projection (EPSG:3035, Europe):
+The removed traces sit where a regional dataset also maps. In the Aegean and Anatolia, where the
+European (`SHARE`) and Middle East (`EMME`) models meet, this lists for each removed trace's
+dataset the datasets of kept traces within 10 km of it, in a metric projection (EPSG:3035):
 
 ```sql
-INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
+INSTALL spatial; LOAD spatial; SET geometry_always_xy = true; SET enable_progress_bar = false;
 WITH f AS (
   SELECT catalog_id, catalog_name, ST_Transform(geometry, 'OGC:CRS84', 'EPSG:3035') AS g
   FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')
-  WHERE bbox.xmin > -10 AND bbox.xmax < 45 AND bbox.ymin > 34 AND bbox.ymax < 60),
+  WHERE bbox.xmin > 20 AND bbox.xmax < 45 AND bbox.ymin > 34 AND bbox.ymax < 43),
 kept AS (
   SELECT DISTINCT catalog_id
   FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet'))

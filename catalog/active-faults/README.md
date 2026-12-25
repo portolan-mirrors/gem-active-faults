@@ -14,41 +14,40 @@ repository has had no push since 2021-06-24. GEM describes coverage as "most of 
 deforming continental regions on earth with the exceptions of the Malay Archipelago, Madagascar,
 Canada, and a few other regions" (upstream README).
 
-Traces per constituent dataset (`catalog_name`), measured at build time:
+What GEM's harmonization kept of each constituent dataset (`catalog_name`), by `catalog_id`, measured at build time. A trace is kept when its `catalog_id` is in the harmonized database:
 
-| Dataset | Traces |
-|---|---|
-| Bird 2003 | 4,492 |
-| GEM Faulted Earth | 4,069 |
-| SHARE | 1,128 |
-| HimaTibetMap | 940 |
-| EMME | 778 |
-| Litchfield_NZ_2013 | 635 |
-| EOS_SE_Asia | 545 |
-| Active Tectonics of the Andes | 519 |
-| Macgregor_AfricaFaults | 484 |
-| SARA | 437 |
-| AUS_FSD | 379 |
-| UCERF3 | 350 |
-| USGS Hazfaults 2014 | 297 |
-| GEM_NE_Asia | 291 |
-| GEM_Central_Am_Carib | 259 |
-| Villegas Mexico | 228 |
-| GEM_N_Africa | 136 |
-| philippines | 116 |
-| SMSSD | 74 |
-| Shyu Taiwan | 38 |
+| Dataset | Traces | Kept | Removed |
+|---|---|---|---|
+| GEM Faulted Earth | 4,069 | 2,740 | 1,329 |
+| SHARE | 1,128 | 627 | 501 |
+| Bird 2003 | 4,492 | 4,083 | 409 |
+| Active Tectonics of the Andes | 519 | 404 | 115 |
+| HimaTibetMap | 940 | 842 | 98 |
+| EOS_SE_Asia | 545 | 532 | 13 |
+| Macgregor_AfricaFaults | 484 | 477 | 7 |
+| USGS Hazfaults 2014 | 297 | 294 | 3 |
+| AUS_FSD | 379 | 379 | 0 |
+| EMME | 778 | 778 | 0 |
+| GEM_Central_Am_Carib | 259 | 259 | 0 |
+| GEM_NE_Asia | 291 | 291 | 0 |
+| GEM_N_Africa | 136 | 136 | 0 |
+| Litchfield_NZ_2013 | 635 | 635 | 0 |
+| SARA | 437 | 437 | 0 |
+| SMSSD | 74 | 74 | 0 |
+| Shyu Taiwan | 38 | 38 | 0 |
+| UCERF3 | 350 | 350 | 0 |
+| Villegas Mexico | 228 | 228 | 0 |
+| philippines | 116 | 116 | 0 |
 
 ## Quickstart
 
-DuckDB, straight from the bucket. The five fastest-slipping faults:
+DuckDB, straight from the bucket. The traces harmonization removed, per dataset:
 
 ```sql
-SELECT name, catalog_name, slip_type, net_slip_rate
-FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')
-WHERE net_slip_rate_most_likely IS NOT NULL
-ORDER BY net_slip_rate_most_likely DESC
-LIMIT 5;
+SELECT f.catalog_name, count(*) AS removed
+FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') f
+ANTI JOIN read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') h USING (catalog_id)
+GROUP BY 1 ORDER BY 2 DESC;
 ```
 
 The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces harmonization removed. For distances to a place, use the harmonized collection's [agent guide](../active-faults-harmonized/AGENTS.md).

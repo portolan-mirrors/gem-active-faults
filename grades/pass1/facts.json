@@ -1,0 +1,3572 @@
+{
+  "schema": "catalog-grader-facts/1",
+  "catalog": "/home/ubuntu/gem-active-faults-work/grade-tree",
+  "local": true,
+  "collected_at": "2026-12-25T03:53:02Z",
+  "crawl_errors": [],
+  "icon": {
+    "href": "/home/ubuntu/gem-active-faults-work/grade-tree/_assets/icon.png",
+    "fetched": true,
+    "status": 200,
+    "saved": "icon.png",
+    "decodes": true,
+    "format": "PNG",
+    "width": 64,
+    "height": 64,
+    "aspect": 1.0,
+    "bytes": 3874,
+    "unique_colors_64px": 302,
+    "dominant_color_share": 0.658,
+    "luminance_stddev": 54.89,
+    "transparent_share": 0.022,
+    "likely_blank": false
+  },
+  "root_links": {
+    "self": "https://data.source.coop/portolan-mirrors/gem-active-faults/catalog.json",
+    "vcs": "https://github.com/portolan-mirrors/gem-active-faults",
+    "issues": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "via": "https://github.com/GEMScienceTools/gem-global-active-faults/tree/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+    "canonical": null
+  },
+  "rashid": {
+    "command": "rashid check --json --all --no-data /home/ubuntu/gem-active-faults-work/grade-tree",
+    "version": "rashid, version 0.5.2\nPortolan profiles: v0.1.0, v0.1.1, v0.1.2, v0.2.0, v0.3.0 (applies v0.3.0)\nportolan-spec commit: f04865482a5516fcb8cb0ef5271f7515cc089528",
+    "passed": true,
+    "files_checked": 3,
+    "error_count": 0,
+    "warning_count": 0,
+    "info_count": 2,
+    "by_rule": [
+      {
+        "rule_id": "PTL-PRO-002",
+        "severity": "info",
+        "count": 2,
+        "file_count": 2,
+        "description": "a mirror should link the upstream STAC with rel:'canonical' when one exists"
+      }
+    ],
+    "findings": [
+      {
+        "rule_id": "PTL-PRO-002",
+        "severity": "info",
+        "message": "mirror collection has no rel:'canonical' link; add one if the upstream publishes its own STAC catalog",
+        "path": "active-faults-harmonized/collection.json",
+        "object_id": "active-faults-harmonized",
+        "json_pointer": "/links",
+        "fix_hint": "add {\"rel\": \"canonical\", \"href\": <the upstream collection.json>, \"type\": \"application/json\"} to links when the upstream publishes STAC"
+      },
+      {
+        "rule_id": "PTL-PRO-002",
+        "severity": "info",
+        "message": "mirror collection has no rel:'canonical' link; add one if the upstream publishes its own STAC catalog",
+        "path": "active-faults/collection.json",
+        "object_id": "active-faults",
+        "json_pointer": "/links",
+        "fix_hint": "add {\"rel\": \"canonical\", \"href\": <the upstream collection.json>, \"type\": \"application/json\"} to links when the upstream publishes STAC"
+      }
+    ]
+  },
+  "links": {
+    "total": 49,
+    "checked": 49,
+    "ok_count": 45,
+    "broken": [
+      {
+        "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py",
+        "ok": false,
+        "status": 404,
+        "cited_in": [
+          "active-faults-harmonized/README.md",
+          "active-faults-harmonized/AGENTS.md",
+          "active-faults/README.md",
+          "active-faults/AGENTS.md"
+        ]
+      },
+      {
+        "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/gaf.py",
+        "ok": false,
+        "status": 404,
+        "cited_in": [
+          "active-faults-harmonized/README.md",
+          "active-faults/README.md"
+        ]
+      },
+      {
+        "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py",
+        "ok": false,
+        "status": 404,
+        "cited_in": [
+          "active-faults-harmonized/README.md",
+          "active-faults/README.md"
+        ]
+      }
+    ],
+    "refused": [
+      {
+        "target": "https://doi.org/10.1177/8755293020944182",
+        "ok": false,
+        "status": 403,
+        "cited_in": [
+          "./links[cite-as]",
+          "./AGENTS.md",
+          "active-faults-harmonized/links[cite-as]",
+          "active-faults/links[cite-as]"
+        ]
+      }
+    ],
+    "unreachable": [],
+    "network_suspect": false,
+    "not_checked": []
+  },
+  "queries": [
+    {
+      "node": ".",
+      "doc": "AGENTS.md",
+      "line": 30,
+      "lang": "sql",
+      "code": "-- Traces and constituent datasets in each collection\nSELECT 'harmonized' AS collection, count(*) AS traces, count(DISTINCT catalog_name) AS datasets\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nUNION ALL\nSELECT 'compilation', count(*), count(DISTINCT catalog_name)\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet');",
+      "followed_by": "## Join keys",
+      "ok": true,
+      "columns": [
+        "collection",
+        "traces",
+        "datasets"
+      ],
+      "rows": [
+        [
+          "harmonized",
+          "13696",
+          "20"
+        ],
+        [
+          "compilation",
+          "16195",
+          "20"
+        ]
+      ],
+      "seconds": 0.58,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "README.md",
+      "line": 46,
+      "lang": "sql",
+      "code": "SELECT name, catalog_name, slip_type, net_slip_rate\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nWHERE net_slip_rate_most_likely IS NOT NULL\nORDER BY net_slip_rate_most_likely DESC\nLIMIT 5;",
+      "followed_by": "More recipes, including faults within 50 km of a city, are in the [agent guide](AGENTS.md).",
+      "ok": true,
+      "columns": [
+        "name",
+        "catalog_name",
+        "slip_type",
+        "net_slip_rate"
+      ],
+      "rows": [
+        [
+          "None",
+          "Bird 2003",
+          "Sinistral_Transform",
+          "(263.3,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(263.1,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(262.0,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(261.4,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(260.2,,)"
+        ]
+      ],
+      "seconds": 0.64,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 16,
+      "lang": "sql",
+      "code": "INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;\nSELECT catalog_id, catalog_name, slip_type, net_slip_rate,\n       net_slip_rate_most_likely, net_slip_rate_min, net_slip_rate_max,\n       round(ST_Distance(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:32635'),\n                         ST_Transform(ST_Point(28.98, 41.01), 'OGC:CRS84', 'EPSG:32635')) / 1000, 1) AS km\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nWHERE bbox.xmax > 28.98 - 0.7 AND bbox.xmin < 28.98 + 0.7\n  AND bbox.ymax > 41.01 - 0.5 AND bbox.ymin < 41.01 + 0.5\n  AND ST_DWithin(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:32635'),\n                 ST_Transform(ST_Point(28.98, 41.01), 'OGC:CRS84', 'EPSG:32635'), 50000)\nORDER BY km;",
+      "followed_by": "Run on 2026-12-25 against commit `5681650`, it returned five traces. The nearest, 17.8 km away, is",
+      "ok": true,
+      "columns": [
+        "catalog_id",
+        "catalog_name",
+        "slip_type",
+        "net_slip_rate",
+        "net_slip_rate_most_likely",
+        "net_slip_rate_min",
+        "net_slip_rate_max",
+        "km"
+      ],
+      "rows": [
+        [
+          "ME_TRCS013",
+          "EMME",
+          "Dextral",
+          "(21.4,15.0,27.9)",
+          "21.4",
+          "15.0",
+          "27.9",
+          "17.8"
+        ],
+        [
+          "ME_TRCS418",
+          "EMME",
+          "Dextral",
+          "(0.5,0.0001,1.0)",
+          "0.5",
+          "0.0001",
+          "1.0",
+          "28.3"
+        ],
+        [
+          "ME_TRCS014",
+          "EMME",
+          "Dextral-Normal",
+          "(0.8,0.7,1.0)",
+          "0.8",
+          "0.7",
+          "1.0",
+          "34.8"
+        ],
+        [
+          "ME_TRCS015",
+          "EMME",
+          "Dextral-Normal",
+          "(0.8,0.7,1.0)",
+          "0.8",
+          "0.7",
+          "1.0",
+          "40.8"
+        ],
+        [
+          "ME_TRCS012",
+          "EMME",
+          "Dextral-Normal",
+          "(10.7,1.4195,20.0489)",
+          "10.7",
+          "1.4195",
+          "20.0489",
+          "43.1"
+        ]
+      ],
+      "seconds": 0.51,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 51,
+      "lang": "sql",
+      "code": "SELECT CASE WHEN name LIKE 'San Andreas%' THEN 'San Andreas (UCERF3)' ELSE catalog_name END AS what,\n       count(*) AS traces, max(net_slip_rate_most_likely) AS fastest,\n       median(net_slip_rate_most_likely) AS median\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nWHERE name LIKE 'San Andreas%' OR catalog_name = 'Bird 2003'\nGROUP BY 1 ORDER BY 1;",
+      "followed_by": "## The tuples",
+      "ok": true,
+      "columns": [
+        "what",
+        "traces",
+        "fastest",
+        "median"
+      ],
+      "rows": [
+        [
+          "Bird 2003",
+          "4083",
+          "263.3",
+          "33.5"
+        ],
+        [
+          "San Andreas (UCERF3)",
+          "16",
+          "30.54",
+          "18.275"
+        ]
+      ],
+      "seconds": 0.45,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 71,
+      "lang": "sql",
+      "code": "SELECT catalog_id, unparsed_tuple_columns, average_dip, shortening_rate, net_slip_rate\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nWHERE unparsed_tuple_columns IS NOT NULL;",
+      "followed_by": "- `min` and `max` do not always bracket the most-likely value. For rake this is expected (rake",
+      "ok": true,
+      "columns": [
+        "catalog_id",
+        "unparsed_tuple_columns",
+        "average_dip",
+        "shortening_rate",
+        "net_slip_rate"
+      ],
+      "rows": [
+        [
+          "NAF_41",
+          "['shortening_rate']",
+          "(20,10,60)",
+          "(0.2., 0.01, 1.)",
+          ""
+        ],
+        [
+          "CA_69.0",
+          "['shortening_rate']",
+          "(60,40,70)",
+          "(0.1.,0.,0.5)",
+          "None"
+        ],
+        [
+          "CA_71.0",
+          "['average_dip']",
+          "50,70,40)",
+          "None",
+          "None"
+        ],
+        [
+          "CA_255.0",
+          "['average_dip']",
+          "(90,)",
+          "None",
+          "None"
+        ],
+        [
+          "GAF_728",
+          "['net_slip_rate']",
+          "None",
+          "(10,6,15)",
+          "Some slip rate may be on neighboring faults"
+        ]
+      ],
+      "seconds": 0.47,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 81,
+      "lang": "sql",
+      "code": "SELECT count(*) FILTER (WHERE average_rake_min > average_rake_most_likely\n                           OR average_rake_max < average_rake_most_likely) AS rake,\n       count(*) FILTER (WHERE average_dip_min > average_dip_most_likely\n                           OR average_dip_max < average_dip_most_likely) AS dip,\n       count(*) FILTER (WHERE net_slip_rate_min > net_slip_rate_most_likely\n                           OR net_slip_rate_max < net_slip_rate_most_likely) AS net_slip_rate\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet');",
+      "followed_by": "- Signs. The README says all slip rate fields except `shortening_rate` \"are in magnitudes, i.e.",
+      "ok": true,
+      "columns": [
+        "rake",
+        "dip",
+        "net_slip_rate"
+      ],
+      "rows": [
+        [
+          "88",
+          "9",
+          "2"
+        ]
+      ],
+      "seconds": 0.38,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 110,
+      "lang": "sql",
+      "code": "SELECT epistemic_quality, activity_confidence, exposure_quality, count(*) AS traces\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nGROUP BY ALL ORDER BY traces DESC;",
+      "followed_by": "`accuracy` is the denominator of the mapping scale (README: \"mapped in GIS at a 1/40,000 (or",
+      "ok": true,
+      "columns": [
+        "epistemic_quality",
+        "activity_confidence",
+        "exposure_quality",
+        "traces"
+      ],
+      "rows": [
+        [
+          "None",
+          "None",
+          "None",
+          "4702"
+        ],
+        [
+          "1",
+          "1",
+          "None",
+          "4101"
+        ],
+        [
+          "None",
+          "1",
+          "None",
+          "2781"
+        ],
+        [
+          "None",
+          "None",
+          "1",
+          "824"
+        ],
+        [
+          "1",
+          "None",
+          "None",
+          "537"
+        ]
+      ],
+      "seconds": 0.41,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 126,
+      "lang": "sql",
+      "code": "SELECT catalog_id, catalog_name, count(*) AS rows\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nGROUP BY ALL HAVING count(*) > 1 ORDER BY rows DESC LIMIT 10;",
+      "followed_by": "- Some traces have a third coordinate; it is always 0.",
+      "ok": true,
+      "columns": [
+        "catalog_id",
+        "catalog_name",
+        "rows"
+      ],
+      "rows": [
+        [
+          "MX_nan",
+          "Villegas Mexico",
+          "29"
+        ],
+        [
+          "EAF_91",
+          "Macgregor_AfricaFaults",
+          "24"
+        ],
+        [
+          "EAF_86",
+          "Macgregor_AfricaFaults",
+          "24"
+        ],
+        [
+          "EAF_89",
+          "Macgregor_AfricaFaults",
+          "22"
+        ],
+        [
+          "EAF_2828",
+          "Macgregor_AfricaFaults",
+          "21"
+        ]
+      ],
+      "seconds": 0.4,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 157,
+      "lang": "sql",
+      "code": "SELECT TRY_CAST(accuracy AS INTEGER) AS scale_denominator, count(*) AS traces\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')\nGROUP BY 1 ORDER BY traces DESC LIMIT 8;",
+      "followed_by": "## Related",
+      "ok": true,
+      "columns": [
+        "scale_denominator",
+        "traces"
+      ],
+      "rows": [
+        [
+          "None",
+          "10889"
+        ],
+        [
+          "500000",
+          "1104"
+        ],
+        [
+          "200000",
+          "472"
+        ],
+        [
+          "126000",
+          "424"
+        ],
+        [
+          "100000",
+          "169"
+        ]
+      ],
+      "seconds": 0.41,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults",
+      "doc": "README.md",
+      "line": 46,
+      "lang": "sql",
+      "code": "SELECT name, catalog_name, slip_type, net_slip_rate\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')\nWHERE net_slip_rate_most_likely IS NOT NULL\nORDER BY net_slip_rate_most_likely DESC\nLIMIT 5;",
+      "followed_by": "The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces harmonization removed. For distances to a place, use the harmonized collection's [agent guide](../active-faults-harmonized/",
+      "ok": true,
+      "columns": [
+        "name",
+        "catalog_name",
+        "slip_type",
+        "net_slip_rate"
+      ],
+      "rows": [
+        [
+          "None",
+          "Bird 2003",
+          "Sinistral_Transform",
+          "(263.3,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(263.1,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(262.0,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(261.4,,)"
+        ],
+        [
+          "None",
+          "Bird 2003",
+          "Subduction_Thrust",
+          "(260.2,,)"
+        ]
+      ],
+      "seconds": 0.64,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults",
+      "doc": "AGENTS.md",
+      "line": 25,
+      "lang": "sql",
+      "code": "SELECT f.catalog_name, count(*) AS traces, count(h.catalog_id) AS kept,\n       count(*) - count(h.catalog_id) AS removed\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') f\nLEFT JOIN (SELECT DISTINCT catalog_id\n           FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')) h\n  USING (catalog_id)\nGROUP BY 1 HAVING count(*) > count(h.catalog_id)\nORDER BY removed DESC;",
+      "followed_by": "On commit `5681650` the most removed traces come from `GEM Faulted Earth`, `SHARE` and",
+      "ok": true,
+      "columns": [
+        "catalog_name",
+        "traces",
+        "kept",
+        "removed"
+      ],
+      "rows": [
+        [
+          "GEM Faulted Earth",
+          "4069",
+          "2740",
+          "1329"
+        ],
+        [
+          "SHARE",
+          "1128",
+          "627",
+          "501"
+        ],
+        [
+          "Bird 2003",
+          "4492",
+          "4083",
+          "409"
+        ],
+        [
+          "Active Tectonics of the Andes",
+          "519",
+          "404",
+          "115"
+        ],
+        [
+          "HimaTibetMap",
+          "940",
+          "842",
+          "98"
+        ]
+      ],
+      "seconds": 0.73,
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults",
+      "doc": "AGENTS.md",
+      "line": 48,
+      "lang": "sql",
+      "code": "INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;\nWITH f AS (\n  SELECT catalog_id, catalog_name, ST_Transform(geometry, 'OGC:CRS84', 'EPSG:3035') AS g\n  FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')\n  WHERE bbox.xmin > -10 AND bbox.xmax < 45 AND bbox.ymin > 34 AND bbox.ymax < 60),\nkept AS (\n  SELECT DISTINCT catalog_id\n  FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet'))\nSELECT r.catalog_name AS removed_from, k.catalog_name AS kept_nearby, count(DISTINCT r.catalog_id) AS removed_traces\nFROM f r\nJOIN f k ON k.catalog_name <> r.catalog_name AND ST_DWithin(r.g, k.g, 10000)\nWHERE r.catalog_id NOT IN (SELECT catalog_id FROM kept)\n  AND k.catalog_id IN (SELECT catalog_id FROM kept)\nGROUP BY ALL ORDER BY removed_traces DESC LIMIT 10;",
+      "followed_by": "## Traces per dataset",
+      "ok": false,
+      "error": "query runner returned no result",
+      "environment_error": false,
+      "missing_file": false
+    },
+    {
+      "node": "active-faults",
+      "doc": "AGENTS.md",
+      "line": 70,
+      "lang": "sql",
+      "code": "SELECT catalog_name, count(*) AS traces,\n       count(net_slip_rate_most_likely) AS with_net_slip_rate,\n       count(average_dip_most_likely) AS with_dip\nFROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')\nGROUP BY 1 ORDER BY traces DESC;",
+      "followed_by": "`catalog_name` spellings differ from the README's \"Constituent Datasets\" table",
+      "ok": true,
+      "columns": [
+        "catalog_name",
+        "traces",
+        "with_net_slip_rate",
+        "with_dip"
+      ],
+      "rows": [
+        [
+          "Bird 2003",
+          "4492",
+          "4492",
+          "0"
+        ],
+        [
+          "GEM Faulted Earth",
+          "4069",
+          "2580",
+          "904"
+        ],
+        [
+          "SHARE",
+          "1128",
+          "1027",
+          "1128"
+        ],
+        [
+          "HimaTibetMap",
+          "940",
+          "29",
+          "0"
+        ],
+        [
+          "EMME",
+          "778",
+          "743",
+          "778"
+        ]
+      ],
+      "seconds": 0.47,
+      "environment_error": false,
+      "missing_file": false
+    }
+  ],
+  "claim_checks": [
+    {
+      "node": ".",
+      "doc": "AGENTS.md",
+      "line": 20,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') EXCEPT SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')",
+      "ok": true,
+      "columns": [
+        "catalog_id"
+      ],
+      "rows": [],
+      "seconds": 0.79,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": true
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 97,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE (strike_slip_rate_most_likely < 0 AND catalog_name <> 'Bird 2003') OR net_slip_rate_most_likely < 0 OR (slip_type = 'Sinistral_Transform' AND strike_slip_rate_most_likely > 0) OR (slip_type = 'Dextral_Transform' AND strike_slip_rate_most_likely < 0)",
+      "ok": true,
+      "columns": [
+        "catalog_id"
+      ],
+      "rows": [],
+      "seconds": 0.44,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": true
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 133,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE ST_HasZ(geometry) AND (ST_ZMax(geometry) <> 0 OR ST_ZMin(geometry) <> 0)",
+      "ok": false,
+      "error": "CatalogException: Catalog Error: Scalar Function with name \"st_hasz\" is not in the catalog, but it exists in the spatial extension.\n\nPlease try installing and loading the spatial extension:\nINSTALL spatial;\nLOAD spatial;\n\n",
+      "seconds": 0.22,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": null
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 140,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE bbox.xmax - bbox.xmin > 180",
+      "ok": true,
+      "columns": [
+        "catalog_id"
+      ],
+      "rows": [],
+      "seconds": 0.44,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": true
+    },
+    {
+      "node": "active-faults-harmonized",
+      "doc": "AGENTS.md",
+      "line": 152,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE TRY_CAST(accuracy AS INTEGER) > 1000000",
+      "ok": true,
+      "columns": [
+        "catalog_id"
+      ],
+      "rows": [],
+      "seconds": 0.41,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": true
+    },
+    {
+      "node": "active-faults",
+      "doc": "AGENTS.md",
+      "line": 40,
+      "sql": "SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') EXCEPT SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet')",
+      "ok": true,
+      "columns": [
+        "catalog_id"
+      ],
+      "rows": [],
+      "seconds": 0.73,
+      "environment_error": false,
+      "missing_file": false,
+      "claim_holds": true
+    }
+  ],
+  "code_blocks_not_run": [],
+  "agents_similarity": [],
+  "readme_similarity": [
+    {
+      "a": "active-faults-harmonized",
+      "b": "active-faults",
+      "ratio": 0.929
+    }
+  ],
+  "registry": {
+    "submission": true
+  },
+  "repo": {
+    "path": "/home/ubuntu/gem-active-faults",
+    "exists": true,
+    "is_git": true,
+    "head": "44aa719eec89c76e1352226eb083b7916e85fc15",
+    "last_commit_date": "2026-12-25T03:51:24+00:00",
+    "commit_count": 5,
+    "remotes": [
+      "https://github.com/portolan-mirrors/gem-active-faults.git"
+    ],
+    "vcs_link_matches_remote": true,
+    "tracked_file_count": 55,
+    "tracked_data_files": [],
+    "tracked_data_file_count": 0,
+    "top_level": [
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "LICENSE",
+      "README.md",
+      "catalog.publish.yaml",
+      "catalog/",
+      "docs/",
+      "requirements.txt",
+      "tests/",
+      "tools/"
+    ],
+    "workflows": [
+      {
+        "file": ".github/workflows/ci.yml",
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "runs_rashid": true,
+        "runs_portolan_check": false,
+        "runs_stac_check": true,
+        "calls_test_runner": true,
+        "scheduled": false
+      },
+      {
+        "file": ".github/workflows/docs-check.yml",
+        "triggers": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "runs_rashid": true,
+        "runs_portolan_check": false,
+        "runs_stac_check": false,
+        "calls_test_runner": false,
+        "scheduled": true
+      },
+      {
+        "file": ".github/workflows/links.yml",
+        "triggers": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "runs_rashid": false,
+        "runs_portolan_check": false,
+        "runs_stac_check": false,
+        "calls_test_runner": false,
+        "scheduled": true
+      },
+      {
+        "file": ".github/workflows/publish.yml",
+        "triggers": [
+          "push",
+          "workflow_dispatch"
+        ],
+        "runs_rashid": true,
+        "runs_portolan_check": false,
+        "runs_stac_check": true,
+        "calls_test_runner": true,
+        "scheduled": false
+      },
+      {
+        "file": ".github/workflows/reusable-links.yml",
+        "triggers": [
+          "workflow_call"
+        ],
+        "runs_rashid": false,
+        "runs_portolan_check": false,
+        "runs_stac_check": false,
+        "calls_test_runner": false,
+        "scheduled": false
+      },
+      {
+        "file": ".github/workflows/sync.yml",
+        "triggers": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "runs_rashid": true,
+        "runs_portolan_check": false,
+        "runs_stac_check": true,
+        "calls_test_runner": true,
+        "scheduled": true
+      }
+    ],
+    "other_ci": [],
+    "tests": [
+      "tests/run_all.py",
+      "tests/test_archive.py",
+      "tests/test_build.py",
+      "tests/test_conformance.py",
+      "tests/test_layout.py",
+      "tests/test_links.py",
+      "tests/test_publish.py",
+      "tests/test_queries.py",
+      "tests/test_stac_valid.py",
+      "tests/test_sync.py",
+      "tests/test_upload_data.py"
+    ],
+    "tests_mention_rashid": true,
+    "tests_run_doc_queries": [
+      "tests/test_queries.py"
+    ],
+    "ci_checks_docs_on_schedule": true,
+    "ci_validates_on_pull_request": true,
+    "publish_config": [
+      "catalog.publish.yaml"
+    ]
+  },
+  "nodes": [
+    {
+      "path": "",
+      "href": "/home/ubuntu/gem-active-faults-work/grade-tree/catalog.json",
+      "type": "Catalog",
+      "id": "gem-active-faults",
+      "title": "GEM Global Active Faults Database (GEM GAF-DB)",
+      "description": "Mirror of the [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults) (GEM GAF-DB, Styron and Pagani 2020): the surface traces of active faults of seismogenic concern across most deforming continental regions, with slip type, dip, rake, seismogenic depths and slip rates. Two collections, the harmonized database and the full compilation before harmonization, as GeoParquet with PMTiles, converted from the GeoJSON files of record at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1). Licensed CC BY-SA 4.0, which is share-alike: this catalog is shared under the same licence. Start with the [agent guide](AGENTS.md).",
+      "description_words": 107,
+      "description_bare_urls": [],
+      "license": "CC-BY-SA-4.0",
+      "updated": "2026-12-25T03:25:51Z",
+      "stac_extensions": [
+        "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+      ],
+      "keywords": [],
+      "providers": [],
+      "links": [
+        {
+          "rel": "root",
+          "href": "./catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "self",
+          "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "describedby",
+          "href": "./README.md",
+          "type": "text/markdown",
+          "title": "Catalog README"
+        },
+        {
+          "rel": "agents",
+          "href": "./AGENTS.md",
+          "type": "text/markdown",
+          "title": "Catalog agent guide"
+        },
+        {
+          "rel": "icon",
+          "href": "./_assets/icon.png",
+          "type": "image/png",
+          "title": "Fault trace across offset ground (catalog icon, not a publisher logo)"
+        },
+        {
+          "rel": "via",
+          "href": "https://github.com/GEMScienceTools/gem-global-active-faults/tree/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+          "type": "text/html",
+          "title": "GEMScienceTools/gem-global-active-faults at commit 5681650 (original source)"
+        },
+        {
+          "rel": "license",
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "type": "text/html",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+        },
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.1177/8755293020944182",
+          "type": "text/html",
+          "title": "Styron and Pagani (2020), The GEM Global Active Faults Database, Earthquake Spectra"
+        },
+        {
+          "rel": "alternate",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/catalog.json",
+          "type": "text/html",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB) in the Portolan data browser"
+        },
+        {
+          "rel": "vcs",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Source repository"
+        },
+        {
+          "rel": "issues",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+          "type": "text/html",
+          "title": "Issue tracker"
+        },
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Hosting page on Source Cooperative"
+        }
+      ],
+      "child_count": 2,
+      "item_link_count": 0,
+      "README.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/README.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/root/README.md",
+        "sha256": "cb50a36eebbd1a488a7a655ffd2695bc58de21e7d5a4e28982e75a9082eb0751",
+        "words": 425,
+        "headings": [
+          "# GEM Global Active Faults Database (GEM GAF-DB)",
+          "## Collections",
+          "## The source",
+          "## License and citation",
+          "## Contact"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 11,
+            "value": "13,696",
+            "unit": "",
+            "text": "| [GEM Global Active Faults, harmonized traces](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json) | 13,696 | [README](active-faults-harmonized/README.md) · [agent guide](active-faults-harmonized/AGENTS.md) |"
+          },
+          {
+            "line": 12,
+            "value": "16,195",
+            "unit": "",
+            "text": "| [GEM Global Active Faults, all compiled traces (before harmonization)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json) | 16,195 | [README](active-faults/README.md) · [agent guide](active-faults/AGENTS.md) |"
+          },
+          {
+            "line": 29,
+            "value": "4.0",
+            "unit": "too",
+            "text": "License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Cred"
+          },
+          {
+            "line": 33,
+            "value": "36",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 33,
+            "value": "160",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 33,
+            "value": "180",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 33,
+            "value": "10.1177",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 35,
+            "value": "10.5281",
+            "unit": "",
+            "text": "The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the ar"
+          },
+          {
+            "line": 35,
+            "value": "2019.0",
+            "unit": "",
+            "text": "The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the ar"
+          }
+        ],
+        "code_blocks": [],
+        "links": [
+          {
+            "text": "Open in data browser",
+            "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/catalog.json",
+            "target": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/catalog.json"
+          },
+          {
+            "text": "Source repository",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "Report a problem",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/issues"
+          },
+          {
+            "text": "Hosting repository",
+            "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+            "target": "https://source.coop/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "GEM Global Active Faults Database",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/AGENTS.md"
+          },
+          {
+            "text": "GEM Global Active Faults, harmonized traces",
+            "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+            "target": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json"
+          },
+          {
+            "text": "README",
+            "href": "active-faults-harmonized/README.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/README.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "active-faults-harmonized/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "GEM Global Active Faults, all compiled traces (before harmonization)",
+            "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json",
+            "target": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json"
+          },
+          {
+            "text": "README",
+            "href": "active-faults/README.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/README.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "active-faults/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          },
+          {
+            "text": "GEMScienceTools/gem-global-active-faults",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "product page",
+            "href": "https://globalquakemodel.org/product/active-faults-database",
+            "target": "https://globalquakemodel.org/product/active-faults-database"
+          },
+          {
+            "text": "web viewer",
+            "href": "https://blogs.openquake.org/hazard/global-active-fault-viewer/",
+            "target": "https://blogs.openquake.org/hazard/global-active-fault-viewer/"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "target": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "text": "10.5281/zenodo.1404387",
+            "href": "https://doi.org/10.5281/zenodo.1404387",
+            "target": "https://doi.org/10.5281/zenodo.1404387"
+          },
+          {
+            "text": "portolan-mirrors/gem-active-faults",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "issue tracker",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/issues"
+          }
+        ],
+        "claim_check_count": 0
+      },
+      "AGENTS.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/AGENTS.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/root/AGENTS.md",
+        "sha256": "a4009fcb4b29eb0c3ec0167ad76b0c6e47607b658f406927929e4e42ab36e117",
+        "words": 471,
+        "headings": [
+          "# Agent guide: GEM Global Active Faults Database",
+          "## Which collection",
+          "## Reading the files",
+          "## Join keys",
+          "## Traps that give silently wrong answers",
+          "## Licence",
+          "## Structure"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 64,
+            "value": "36",
+            "unit": "",
+            "text": "Database.\" *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,"
+          },
+          {
+            "line": 64,
+            "value": "160",
+            "unit": "",
+            "text": "Database.\" *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,"
+          },
+          {
+            "line": 64,
+            "value": "180",
+            "unit": "",
+            "text": "Database.\" *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,"
+          },
+          {
+            "line": 65,
+            "value": "10.1177",
+            "unit": "",
+            "text": "doi:10.1177/8755293020944182."
+          }
+        ],
+        "code_blocks": [
+          {
+            "lang": "sql",
+            "line": 30,
+            "lines": 6,
+            "followed_by": "## Join keys"
+          }
+        ],
+        "links": [
+          {
+            "text": "README",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/README.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/README.md"
+          },
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "Styron and Pagani (2020)",
+            "href": "https://doi.org/10.1177/8755293020944182",
+            "target": "https://doi.org/10.1177/8755293020944182"
+          },
+          {
+            "text": "active-faults-harmonized",
+            "href": "active-faults-harmonized/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "active-faults",
+            "href": "active-faults/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          }
+        ],
+        "claim_check_count": 1
+      }
+    },
+    {
+      "path": "active-faults-harmonized",
+      "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/collection.json",
+      "type": "Collection",
+      "id": "active-faults-harmonized",
+      "title": "GEM Global Active Faults, harmonized traces",
+      "description": "The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at \"∼13,500 faults\". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted by this mirror from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no units, and the quality codes have two conflicting definitions.",
+      "description_words": 154,
+      "description_bare_urls": [],
+      "license": "CC-BY-SA-4.0",
+      "updated": "2026-12-25T03:25:51Z",
+      "stac_extensions": [
+        "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+        "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+        "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+        "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+      ],
+      "keywords": [
+        "active faults",
+        "faults",
+        "neotectonics",
+        "seismic hazard",
+        "earthquakes",
+        "slip rate",
+        "fault traces",
+        "global",
+        "GEM Foundation",
+        "GAF-DB",
+        "harmonized"
+      ],
+      "providers": [
+        {
+          "name": "GEM Foundation (Global Earthquake Model), Richard Styron and Marco Pagani",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
+          "email": null
+        },
+        {
+          "name": "Portolan Mirrors",
+          "roles": [
+            "processor",
+            "host"
+          ],
+          "url": "https://github.com/portolan-mirrors/gem-active-faults",
+          "email": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "root",
+          "href": "../catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "parent",
+          "href": "../catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "self",
+          "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults, harmonized traces"
+        },
+        {
+          "rel": "describedby",
+          "href": "./README.md",
+          "type": "text/markdown",
+          "title": "Collection README"
+        },
+        {
+          "rel": "agents",
+          "href": "./AGENTS.md",
+          "type": "text/markdown",
+          "title": "Collection agent guide"
+        },
+        {
+          "rel": "via",
+          "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+          "type": "text/html",
+          "title": "geojson/gem_active_faults_harmonized.geojson at commit 5681650 in GEMScienceTools/gem-global-active-faults (original source)"
+        },
+        {
+          "rel": "license",
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "type": "text/html",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+        },
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.1177/8755293020944182",
+          "type": "text/html",
+          "title": "Styron and Pagani (2020), The GEM Global Active Faults Database, Earthquake Spectra"
+        },
+        {
+          "rel": "related",
+          "href": "https://globalquakemodel.org/product/active-faults-database",
+          "type": "text/html",
+          "title": "GEM Foundation: Active Faults Database product page"
+        },
+        {
+          "rel": "alternate",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+          "type": "text/html",
+          "title": "GEM Global Active Faults, harmonized traces in the Portolan data browser"
+        },
+        {
+          "rel": "vcs",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Source repository"
+        },
+        {
+          "rel": "issues",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+          "type": "text/html",
+          "title": "Issue tracker"
+        },
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Hosting page on Source Cooperative"
+        },
+        {
+          "rel": "pmtiles",
+          "href": "./active-faults-harmonized.pmtiles",
+          "type": "application/vnd.pmtiles",
+          "title": "GEM Global Active Faults, harmonized traces, PMTiles (layer: active-faults-harmonized)"
+        }
+      ],
+      "child_count": 0,
+      "item_link_count": 0,
+      "README.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/README.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/active-faults-harmonized/README.md",
+        "sha256": "306f6c01c4f02675036ea639153bfbdaac2a264deb3055501aa95552b813d5eb",
+        "words": 2396,
+        "headings": [
+          "# GEM Global Active Faults, harmonized traces",
+          "## What the data shows",
+          "## Quickstart",
+          "## Files",
+          "## Styles",
+          "## The tuple columns",
+          "## Known limitations",
+          "## Schema",
+          "## Provenance",
+          "## License and citation"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 5,
+            "value": "13,500",
+            "unit": "faults",
+            "text": "The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the ve"
+          },
+          {
+            "line": 11,
+            "value": "13,696",
+            "unit": "fault",
+            "text": "This version has **13,696 fault traces** (`table:row_count`), from the file as it was at"
+          },
+          {
+            "line": 21,
+            "value": "4,083",
+            "unit": "",
+            "text": "| Bird 2003 | 4,083 |"
+          },
+          {
+            "line": 22,
+            "value": "2,740",
+            "unit": "",
+            "text": "| GEM Faulted Earth | 2,740 |"
+          },
+          {
+            "line": 23,
+            "value": "842",
+            "unit": "",
+            "text": "| HimaTibetMap | 842 |"
+          },
+          {
+            "line": 24,
+            "value": "778",
+            "unit": "",
+            "text": "| EMME | 778 |"
+          },
+          {
+            "line": 25,
+            "value": "635",
+            "unit": "",
+            "text": "| Litchfield_NZ_2013 | 635 |"
+          },
+          {
+            "line": 26,
+            "value": "627",
+            "unit": "",
+            "text": "| SHARE | 627 |"
+          },
+          {
+            "line": 27,
+            "value": "532",
+            "unit": "",
+            "text": "| EOS_SE_Asia | 532 |"
+          },
+          {
+            "line": 28,
+            "value": "462",
+            "unit": "",
+            "text": "| Macgregor_AfricaFaults | 462 |"
+          },
+          {
+            "line": 29,
+            "value": "437",
+            "unit": "",
+            "text": "| SARA | 437 |"
+          },
+          {
+            "line": 30,
+            "value": "395",
+            "unit": "",
+            "text": "| Active Tectonics of the Andes | 395 |"
+          },
+          {
+            "line": 31,
+            "value": "379",
+            "unit": "",
+            "text": "| AUS_FSD | 379 |"
+          },
+          {
+            "line": 32,
+            "value": "350",
+            "unit": "",
+            "text": "| UCERF3 | 350 |"
+          },
+          {
+            "line": 33,
+            "value": "294",
+            "unit": "",
+            "text": "| USGS Hazfaults 2014 | 294 |"
+          },
+          {
+            "line": 34,
+            "value": "291",
+            "unit": "",
+            "text": "| GEM_NE_Asia | 291 |"
+          },
+          {
+            "line": 35,
+            "value": "259",
+            "unit": "",
+            "text": "| GEM_Central_Am_Carib | 259 |"
+          },
+          {
+            "line": 36,
+            "value": "228",
+            "unit": "",
+            "text": "| Villegas Mexico | 228 |"
+          },
+          {
+            "line": 37,
+            "value": "136",
+            "unit": "",
+            "text": "| GEM_N_Africa | 136 |"
+          },
+          {
+            "line": 38,
+            "value": "116",
+            "unit": "",
+            "text": "| philippines | 116 |"
+          },
+          {
+            "line": 39,
+            "value": "74",
+            "unit": "",
+            "text": "| SMSSD | 74 |"
+          },
+          {
+            "line": 40,
+            "value": "38",
+            "unit": "",
+            "text": "| Shyu Taiwan | 38 |"
+          },
+          {
+            "line": 54,
+            "value": "50",
+            "unit": "km",
+            "text": "More recipes, including faults within 50 km of a city, are in the [agent guide](AGENTS.md)."
+          },
+          {
+            "line": 69,
+            "value": "0.1",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "1",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "5",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "10",
+            "unit": "",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "10",
+            "unit": "or",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 82,
+            "value": "5,484",
+            "unit": "",
+            "text": "| `average_dip` | 5,484 | 5,482 | 2 |"
+          },
+          {
+            "line": 82,
+            "value": "5,482",
+            "unit": "",
+            "text": "| `average_dip` | 5,484 | 5,482 | 2 |"
+          },
+          {
+            "line": 83,
+            "value": "2,991",
+            "unit": "",
+            "text": "| `average_rake` | 2,991 | 2,978 | 0 |"
+          },
+          {
+            "line": 83,
+            "value": "2,978",
+            "unit": "",
+            "text": "| `average_rake` | 2,991 | 2,978 | 0 |"
+          },
+          {
+            "line": 84,
+            "value": "3,321",
+            "unit": "",
+            "text": "| `lower_seis_depth` | 3,321 | 3,291 | 0 |"
+          },
+          {
+            "line": 84,
+            "value": "3,291",
+            "unit": "",
+            "text": "| `lower_seis_depth` | 3,321 | 3,291 | 0 |"
+          },
+          {
+            "line": 85,
+            "value": "10,405",
+            "unit": "",
+            "text": "| `net_slip_rate` | 10,405 | 10,142 | 1 |"
+          },
+          {
+            "line": 85,
+            "value": "10,142",
+            "unit": "",
+            "text": "| `net_slip_rate` | 10,405 | 10,142 | 1 |"
+          },
+          {
+            "line": 86,
+            "value": "4,205",
+            "unit": "",
+            "text": "| `shortening_rate` | 4,205 | 4,150 | 4 |"
+          },
+          {
+            "line": 86,
+            "value": "4,150",
+            "unit": "",
+            "text": "| `shortening_rate` | 4,205 | 4,150 | 4 |"
+          },
+          {
+            "line": 87,
+            "value": "4,235",
+            "unit": "",
+            "text": "| `strike_slip_rate` | 4,235 | 4,143 | 0 |"
+          },
+          {
+            "line": 87,
+            "value": "4,143",
+            "unit": "",
+            "text": "| `strike_slip_rate` | 4,235 | 4,143 | 0 |"
+          },
+          {
+            "line": 88,
+            "value": "5,502",
+            "unit": "",
+            "text": "| `upper_seis_depth` | 5,502 | 5,472 | 0 |"
+          },
+          {
+            "line": 88,
+            "value": "5,472",
+            "unit": "",
+            "text": "| `upper_seis_depth` | 5,502 | 5,472 | 0 |"
+          },
+          {
+            "line": 89,
+            "value": "195",
+            "unit": "",
+            "text": "| `vert_sep_rate` | 195 | 195 | 0 |"
+          },
+          {
+            "line": 89,
+            "value": "195",
+            "unit": "",
+            "text": "| `vert_sep_rate` | 195 | 195 | 0 |"
+          },
+          {
+            "line": 96,
+            "value": "180",
+            "unit": "",
+            "text": "±180°, and a few dips are out of order). They are copied as published."
+          },
+          {
+            "line": 106,
+            "value": "0",
+            "unit": "to",
+            "text": "| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"); values run from 0 to 90, degrees from horizontal by the usual convention. |"
+          },
+          {
+            "line": 106,
+            "value": "90",
+            "unit": "",
+            "text": "| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"); values run from 0 to 90, degrees from horizontal by the usual convention. |"
+          },
+          {
+            "line": 117,
+            "value": "0",
+            "unit": "to",
+            "text": "| `epistemic_quality` | string | Source column. \"Certainty that fault exists here\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well "
+          },
+          {
+            "line": 118,
+            "value": "40,000",
+            "unit": "",
+            "text": "| `accuracy` | string | Source column, number as text. \"Denominator of map scale\": the README's example, \"a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`\". |"
+          },
+          {
+            "line": 119,
+            "value": "0",
+            "unit": "to",
+            "text": "| `activity_confidence` | string | Source column. \"Certainty of neotectonic activity\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is we"
+          },
+          {
+            "line": 125,
+            "value": "0",
+            "unit": "to",
+            "text": "| `exposure_quality` | string | Source column. \"How well exposed (visible) fault is\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is wel"
+          },
+          {
+            "line": 154,
+            "value": "240",
+            "unit": "traces",
+            "text": "| `geometry` | binary | The fault trace, a LineString in OGC:CRS84 (longitude, latitude) as the source has it. 240 traces carry a third coordinate, kept as published. |"
+          },
+          {
+            "line": 155,
+            "value": "1.1",
+            "unit": "covering",
+            "text": "| `bbox` | struct | Added by this mirror. The trace's bounding box (GeoParquet 1.1 covering), for fast spatial filters. |"
+          },
+          {
+            "line": 161,
+            "value": "25",
+            "unit": "",
+            "text": "- Metadata last regenerated from GitHub's state: 2026-12-25T03:25:51Z. The weekly sync probe records nothing when upstream is unchanged, and rebuilds when the file's blob changes ([`tools/sync.py`](https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py))."
+          },
+          {
+            "line": 161,
+            "value": "51",
+            "unit": "",
+            "text": "- Metadata last regenerated from GitHub's state: 2026-12-25T03:25:51Z. The weekly sync probe records nothing when upstream is unchanged, and rebuilds when the file's blob changes ([`tools/sync.py`](https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py))."
+          },
+          {
+            "line": 165,
+            "value": "4.0",
+            "unit": "too",
+            "text": "License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Cred"
+          },
+          {
+            "line": 169,
+            "value": "36",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "160",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "180",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "10.1177",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          }
+        ],
+        "code_blocks": [
+          {
+            "lang": "sql",
+            "line": 46,
+            "lines": 5,
+            "followed_by": "More recipes, including faults within 50 km of a city, are in the [agent guide](AGENTS.md)."
+          }
+        ],
+        "links": [
+          {
+            "text": "Open in data browser",
+            "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+            "target": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json"
+          },
+          {
+            "text": "Source repository",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "Report a problem",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/issues"
+          },
+          {
+            "text": "Hosting repository",
+            "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+            "target": "https://source.coop/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "GEM Foundation",
+            "href": "https://globalquakemodel.org/product/active-faults-database",
+            "target": "https://globalquakemodel.org/product/active-faults-database"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "`active-faults-harmonized.parquet`",
+            "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet",
+            "target": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet"
+          },
+          {
+            "text": "`active-faults-harmonized.pmtiles`",
+            "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.pmtiles",
+            "target": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.pmtiles"
+          },
+          {
+            "text": "`geojson/gem_active_faults_harmonized.geojson`",
+            "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+            "target": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "`geojson/gem_active_faults_harmonized.geojson`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson"
+          },
+          {
+            "text": "GEMScienceTools/gem-global-active-faults",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "`850fd05`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/850fd05b48841eb806d61a37043b5567f5bb99dd",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/850fd05b48841eb806d61a37043b5567f5bb99dd"
+          },
+          {
+            "text": "`tools/build_data.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py"
+          },
+          {
+            "text": "`tools/gaf.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/gaf.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/gaf.py"
+          },
+          {
+            "text": "`tools/sync.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "target": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "text": "10.5281/zenodo.1404387",
+            "href": "https://doi.org/10.5281/zenodo.1404387",
+            "target": "https://doi.org/10.5281/zenodo.1404387"
+          }
+        ],
+        "claim_check_count": 0
+      },
+      "AGENTS.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/active-faults-harmonized/AGENTS.md",
+        "sha256": "fc94ab8055ac2c6d5728cc59fe2843ab855bd53a6277403569014d54be96aff4",
+        "words": 875,
+        "headings": [
+          "# Agent guide: harmonized active fault traces",
+          "## Faults within 50 km of a city, with their slip rates",
+          "## Units: not stated",
+          "## The tuples",
+          "## Coded columns",
+          "## Other quirks",
+          "## Uses, and what not to use it for",
+          "## Related",
+          "## Provenance"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 12,
+            "value": "28.98",
+            "unit": "",
+            "text": "Istanbul (28.98° E, 41.01° N), the North Anatolian Fault region. The `bbox` filter reads only"
+          },
+          {
+            "line": 12,
+            "value": "41.01",
+            "unit": "",
+            "text": "Istanbul (28.98° E, 41.01° N), the North Anatolian Fault region. The `bbox` filter reads only"
+          },
+          {
+            "line": 13,
+            "value": "35",
+            "unit": "",
+            "text": "nearby row groups; the distance is computed in UTM zone 35N (EPSG:32635), in metres. Pick the UTM"
+          },
+          {
+            "line": 13,
+            "value": "32635",
+            "unit": "",
+            "text": "nearby row groups; the distance is computed in UTM zone 35N (EPSG:32635), in metres. Pick the UTM"
+          },
+          {
+            "line": 14,
+            "value": "180",
+            "unit": "",
+            "text": "zone of your city (zone = floor((longitude + 180) / 6) + 1, EPSG 326xx north, 327xx south)."
+          },
+          {
+            "line": 14,
+            "value": "326",
+            "unit": "",
+            "text": "zone of your city (zone = floor((longitude + 180) / 6) + 1, EPSG 326xx north, 327xx south)."
+          },
+          {
+            "line": 14,
+            "value": "327",
+            "unit": "",
+            "text": "zone of your city (zone = floor((longitude + 180) / 6) + 1, EPSG 326xx north, 327xx south)."
+          },
+          {
+            "line": 30,
+            "value": "17.8",
+            "unit": "km",
+            "text": "Run on 2026-12-25 against commit `5681650`, it returned five traces. The nearest, 17.8 km away, is"
+          },
+          {
+            "line": 35,
+            "value": "21.4",
+            "unit": "",
+            "text": "| ME_TRCS013 | EMME | Dextral | (21.4,15.0,27.9) | 17.8 |"
+          },
+          {
+            "line": 35,
+            "value": "15.0",
+            "unit": "",
+            "text": "| ME_TRCS013 | EMME | Dextral | (21.4,15.0,27.9) | 17.8 |"
+          },
+          {
+            "line": 35,
+            "value": "27.9",
+            "unit": "",
+            "text": "| ME_TRCS013 | EMME | Dextral | (21.4,15.0,27.9) | 17.8 |"
+          },
+          {
+            "line": 35,
+            "value": "17.8",
+            "unit": "",
+            "text": "| ME_TRCS013 | EMME | Dextral | (21.4,15.0,27.9) | 17.8 |"
+          },
+          {
+            "line": 36,
+            "value": "28.3",
+            "unit": "",
+            "text": "| ME_TRCS418 | EMME | Dextral | (0.5,0.0001,1.0) | 28.3 |"
+          },
+          {
+            "line": 37,
+            "value": "34.8",
+            "unit": "",
+            "text": "| ME_TRCS014 | EMME | Dextral-Normal | (0.8,0.7,1.0) | 34.8 |"
+          },
+          {
+            "line": 38,
+            "value": "40.8",
+            "unit": "",
+            "text": "| ME_TRCS015 | EMME | Dextral-Normal | (0.8,0.7,1.0) | 40.8 |"
+          },
+          {
+            "line": 39,
+            "value": "10.7",
+            "unit": "",
+            "text": "| ME_TRCS012 | EMME | Dextral-Normal | (10.7,1.4195,20.0489) | 43.1 |"
+          },
+          {
+            "line": 39,
+            "value": "20.0489",
+            "unit": "",
+            "text": "| ME_TRCS012 | EMME | Dextral-Normal | (10.7,1.4195,20.0489) | 43.1 |"
+          },
+          {
+            "line": 39,
+            "value": "43.1",
+            "unit": "",
+            "text": "| ME_TRCS012 | EMME | Dextral-Normal | (10.7,1.4195,20.0489) | 43.1 |"
+          },
+          {
+            "line": 41,
+            "value": "50",
+            "unit": "km",
+            "text": "The bbox margins (0.7° of longitude, 0.5° of latitude) are wider than 50 km at that latitude;"
+          },
+          {
+            "line": 48,
+            "value": "30",
+            "unit": "",
+            "text": "plate boundaries, and the UCERF3 San Andreas traces carry most-likely rates up to about 30. Treat mm/yr and km"
+          },
+          {
+            "line": 78,
+            "value": "180",
+            "unit": "",
+            "text": "is an angle from −180° to 180°, so a range can wrap); for a few dips and slip rates it is a"
+          },
+          {
+            "line": 78,
+            "value": "180",
+            "unit": "",
+            "text": "is an angle from −180° to 180°, so a range can wrap); for a few dips and slip rates it is a"
+          },
+          {
+            "line": 107,
+            "value": "2",
+            "unit": "and",
+            "text": "known\". The data holds 0, 1, 2 and 3, so neither scale covers every value. Rank lower as more"
+          },
+          {
+            "line": 117,
+            "value": "40,000",
+            "unit": "",
+            "text": "1:40,000) scale will have an accuracy of `40000`\"), as text. Cast it with `TRY_CAST(accuracy AS"
+          },
+          {
+            "line": 138,
+            "value": "180",
+            "unit": "or",
+            "text": "- Traces are split at the antimeridian: they end at 180 or start at −180 rather than wrap, so"
+          },
+          {
+            "line": 138,
+            "value": "180",
+            "unit": "rather",
+            "text": "- Traces are split at the antimeridian: they end at 180 or start at −180 rather than wrap, so"
+          },
+          {
+            "line": 139,
+            "value": "180",
+            "unit": "to",
+            "text": "the collection bbox spans −180 to 180 while no row's `bbox` wraps."
+          },
+          {
+            "line": 139,
+            "value": "180",
+            "unit": "while",
+            "text": "the collection bbox spans −180 to 180 while no row's `bbox` wraps."
+          },
+          {
+            "line": 151,
+            "value": "1,000,000",
+            "unit": "",
+            "text": "1:1,000,000; most traces have none recorded."
+          }
+        ],
+        "code_blocks": [
+          {
+            "lang": "sql",
+            "line": 16,
+            "lines": 11,
+            "followed_by": "Run on 2026-12-25 against commit `5681650`, it returned five traces. The nearest, 17.8 km away, is"
+          },
+          {
+            "lang": "sql",
+            "line": 51,
+            "lines": 6,
+            "followed_by": "## The tuples"
+          },
+          {
+            "lang": "sql",
+            "line": 71,
+            "lines": 3,
+            "followed_by": "- `min` and `max` do not always bracket the most-likely value. For rake this is expected (rake"
+          },
+          {
+            "lang": "sql",
+            "line": 81,
+            "lines": 7,
+            "followed_by": "- Signs. The README says all slip rate fields except `shortening_rate` \"are in magnitudes, i.e."
+          },
+          {
+            "lang": "sql",
+            "line": 110,
+            "lines": 3,
+            "followed_by": "`accuracy` is the denominator of the mapping scale (README: \"mapped in GIS at a 1/40,000 (or"
+          },
+          {
+            "lang": "sql",
+            "line": 126,
+            "lines": 3,
+            "followed_by": "- Some traces have a third coordinate; it is always 0."
+          },
+          {
+            "lang": "sql",
+            "line": 157,
+            "lines": 3,
+            "followed_by": "## Related"
+          }
+        ],
+        "links": [
+          {
+            "text": "README",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/README.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/README.md"
+          },
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "active-faults",
+            "href": "../active-faults/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          },
+          {
+            "text": "collection.json",
+            "href": "collection.json",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/collection.json"
+          },
+          {
+            "text": "`tools/build_data.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py"
+          }
+        ],
+        "claim_check_count": 4
+      },
+      "assets": [
+        {
+          "key": "data",
+          "roles": [
+            "data"
+          ],
+          "type": "application/vnd.apache.parquet",
+          "href": "./active-faults-harmonized.parquet",
+          "title": "GEM Global Active Faults, harmonized traces, GeoParquet (every source column, plus the parsed tuples)",
+          "file:size": 2808903
+        },
+        {
+          "key": "pmtiles",
+          "roles": [
+            "visual"
+          ],
+          "type": "application/vnd.pmtiles",
+          "href": "./active-faults-harmonized.pmtiles",
+          "title": "GEM Global Active Faults, harmonized traces, PMTiles (layer: active-faults-harmonized)",
+          "file:size": 20271774
+        },
+        {
+          "key": "style-slip-type",
+          "roles": [
+            "style",
+            "default"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/slip-type.json",
+          "title": "Faults by slip type (GEM colours)",
+          "file:size": 2615
+        },
+        {
+          "key": "style-slip-rate",
+          "roles": [
+            "style"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/slip-rate.json",
+          "title": "Faults by net slip rate",
+          "file:size": 2175
+        },
+        {
+          "key": "style-source-dataset",
+          "roles": [
+            "style"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/source-dataset.json",
+          "title": "Faults by constituent dataset",
+          "file:size": 2305
+        },
+        {
+          "key": "thumbnail",
+          "roles": [
+            "thumbnail"
+          ],
+          "type": "image/png",
+          "href": "./thumbnail.png",
+          "title": "GEM Global Active Faults, harmonized traces: default style over a light basemap",
+          "file:size": 333808
+        },
+        {
+          "key": "source",
+          "roles": [
+            "source"
+          ],
+          "type": "application/geo+json",
+          "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+          "title": "geojson/gem_active_faults_harmonized.geojson at commit 5681650 (GitHub)",
+          "file:size": 10622730
+        }
+      ],
+      "table_columns": {
+        "count": 51,
+        "described": 51,
+        "undescribed": []
+      },
+      "table_row_count": 13696,
+      "partition_glob": null,
+      "thumbnail": {
+        "key": "thumbnail",
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/thumbnail.png",
+        "fetched": true,
+        "status": 200,
+        "saved": "thumbnails/active-faults-harmonized.png",
+        "decodes": true,
+        "format": "PNG",
+        "width": 900,
+        "height": 660,
+        "aspect": 1.364,
+        "bytes": 333808,
+        "unique_colors_64px": 944,
+        "dominant_color_share": 0.376,
+        "luminance_stddev": 13.84,
+        "transparent_share": 0.0,
+        "likely_blank": false
+      },
+      "styles": [
+        {
+          "key": "style-slip-type",
+          "title": "Faults by slip type (GEM colours)",
+          "default": true,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/styles/slip-type.json",
+          "name": "Active faults by slip type",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "match",
+              "column": "slip_type"
+            },
+            {
+              "op": "interpolate",
+              "column": null
+            }
+          ],
+          "match_labels": {
+            "slip_type": [
+              "Normal",
+              "Reverse",
+              "Spreading_Ridge",
+              "Subduction_Thrust",
+              "Dextral",
+              "Sinistral",
+              "Strike-Slip",
+              "Dextral_Transform",
+              "Sinistral_Transform",
+              "Reverse-Strike-Slip",
+              "Anticline",
+              "Dextral-Reverse",
+              "Dextral-Normal",
+              "Sinistral-Reverse",
+              "Sinistral-Normal",
+              "Reverse-Dextral",
+              "Normal-Dextral",
+              "Reverse-Sinistral",
+              "Normal-Sinistral",
+              "Syncline",
+              "Normal-Strike-Slip",
+              "Blind Thrust",
+              "Dextral-Oblique"
+            ]
+          },
+          "literal_colors": []
+        },
+        {
+          "key": "style-slip-rate",
+          "title": "Faults by net slip rate",
+          "default": false,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/styles/slip-rate.json",
+          "name": "Active faults by net slip rate",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "interpolate",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            }
+          ],
+          "match_labels": {},
+          "literal_colors": []
+        },
+        {
+          "key": "style-source-dataset",
+          "title": "Faults by constituent dataset",
+          "default": false,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/styles/source-dataset.json",
+          "name": "Active faults by constituent dataset",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "match",
+              "column": "catalog_name"
+            },
+            {
+              "op": "interpolate",
+              "column": null
+            }
+          ],
+          "match_labels": {
+            "catalog_name": [
+              "Bird 2003",
+              "GEM Faulted Earth",
+              "HimaTibetMap",
+              "EMME",
+              "Litchfield_NZ_2013",
+              "SHARE",
+              "EOS_SE_Asia",
+              "Macgregor_AfricaFaults",
+              "SARA",
+              "Active Tectonics of the Andes",
+              "AUS_FSD",
+              "UCERF3",
+              "USGS Hazfaults 2014",
+              "GEM_NE_Asia",
+              "GEM_Central_Am_Carib",
+              "Villegas Mexico",
+              "GEM_N_Africa",
+              "philippines",
+              "SMSSD",
+              "Shyu Taiwan"
+            ]
+          },
+          "literal_colors": []
+        }
+      ],
+      "pmtiles": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/active-faults-harmonized.pmtiles",
+        "fetched": true,
+        "error": null,
+        "header": {
+          "tile_type": "mvt",
+          "min_zoom": 0,
+          "max_zoom": 10,
+          "bounds": [
+            -180.0,
+            -66.163,
+            179.999999,
+            85.051129
+          ],
+          "center_zoom": 10,
+          "addressed_tiles": 41906
+        },
+        "full_extent_zoom": 1,
+        "starts_above_full_extent": false
+      },
+      "data_source": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/active-faults-harmonized.parquet",
+      "parquet_row_count": 13696,
+      "legend_checks": [
+        {
+          "style": "style-slip-type",
+          "column": "slip_type",
+          "labels": [
+            "Normal",
+            "Reverse",
+            "Spreading_Ridge",
+            "Subduction_Thrust",
+            "Dextral",
+            "Sinistral",
+            "Strike-Slip",
+            "Dextral_Transform",
+            "Sinistral_Transform",
+            "Reverse-Strike-Slip",
+            "Anticline",
+            "Dextral-Reverse",
+            "Dextral-Normal",
+            "Sinistral-Reverse",
+            "Sinistral-Normal",
+            "Reverse-Dextral",
+            "Normal-Dextral",
+            "Reverse-Sinistral",
+            "Normal-Sinistral",
+            "Syncline",
+            "Normal-Strike-Slip",
+            "Blind Thrust",
+            "Dextral-Oblique"
+          ],
+          "labels_absent_from_data": [],
+          "top_values_without_label": [
+            {
+              "value": "None",
+              "rows": 319
+            }
+          ],
+          "distinct_values_seen": 24
+        },
+        {
+          "style": "style-source-dataset",
+          "column": "catalog_name",
+          "labels": [
+            "Bird 2003",
+            "GEM Faulted Earth",
+            "HimaTibetMap",
+            "EMME",
+            "Litchfield_NZ_2013",
+            "SHARE",
+            "EOS_SE_Asia",
+            "Macgregor_AfricaFaults",
+            "SARA",
+            "Active Tectonics of the Andes",
+            "AUS_FSD",
+            "UCERF3",
+            "USGS Hazfaults 2014",
+            "GEM_NE_Asia",
+            "GEM_Central_Am_Carib",
+            "Villegas Mexico",
+            "GEM_N_Africa",
+            "philippines",
+            "SMSSD",
+            "Shyu Taiwan"
+          ],
+          "labels_absent_from_data": [],
+          "top_values_without_label": [],
+          "distinct_values_seen": 20
+        }
+      ]
+    },
+    {
+      "path": "active-faults",
+      "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/collection.json",
+      "type": "Collection",
+      "id": "active-faults",
+      "title": "GEM Global Active Faults, all compiled traces (before harmonization)",
+      "description": "Every fault trace of the regional and global datasets that make up the GEM Global Active Faults Database, before harmonization: where two datasets map the same area, both sets of traces are here, so faults can appear twice. Use the [harmonized collection](../active-faults-harmonized/collection.json) for one trace per fault, and this one to compare the constituent datasets. The database is compiled by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database); this mirror converted it to GeoParquet with PMTiles from `geojson/gem_active_faults.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1). Every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query.",
+      "description_words": 133,
+      "description_bare_urls": [],
+      "license": "CC-BY-SA-4.0",
+      "updated": "2026-12-25T03:25:51Z",
+      "stac_extensions": [
+        "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+        "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+        "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+        "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+      ],
+      "keywords": [
+        "active faults",
+        "faults",
+        "neotectonics",
+        "seismic hazard",
+        "earthquakes",
+        "slip rate",
+        "fault traces",
+        "global",
+        "GEM Foundation",
+        "GAF-DB",
+        "fault compilation",
+        "constituent datasets"
+      ],
+      "providers": [
+        {
+          "name": "GEM Foundation (Global Earthquake Model), Richard Styron and Marco Pagani",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://github.com/GEMScienceTools/gem-global-active-faults",
+          "email": null
+        },
+        {
+          "name": "Portolan Mirrors",
+          "roles": [
+            "processor",
+            "host"
+          ],
+          "url": "https://github.com/portolan-mirrors/gem-active-faults",
+          "email": "nissim@radiant.earth"
+        }
+      ],
+      "links": [
+        {
+          "rel": "root",
+          "href": "../catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "parent",
+          "href": "../catalog.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+        },
+        {
+          "rel": "self",
+          "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json",
+          "type": "application/json",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization)"
+        },
+        {
+          "rel": "describedby",
+          "href": "./README.md",
+          "type": "text/markdown",
+          "title": "Collection README"
+        },
+        {
+          "rel": "agents",
+          "href": "./AGENTS.md",
+          "type": "text/markdown",
+          "title": "Collection agent guide"
+        },
+        {
+          "rel": "via",
+          "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",
+          "type": "text/html",
+          "title": "geojson/gem_active_faults.geojson at commit 5681650 in GEMScienceTools/gem-global-active-faults (original source)"
+        },
+        {
+          "rel": "license",
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "type": "text/html",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+        },
+        {
+          "rel": "cite-as",
+          "href": "https://doi.org/10.1177/8755293020944182",
+          "type": "text/html",
+          "title": "Styron and Pagani (2020), The GEM Global Active Faults Database, Earthquake Spectra"
+        },
+        {
+          "rel": "related",
+          "href": "https://globalquakemodel.org/product/active-faults-database",
+          "type": "text/html",
+          "title": "GEM Foundation: Active Faults Database product page"
+        },
+        {
+          "rel": "alternate",
+          "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json",
+          "type": "text/html",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization) in the Portolan data browser"
+        },
+        {
+          "rel": "vcs",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Source repository"
+        },
+        {
+          "rel": "issues",
+          "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+          "type": "text/html",
+          "title": "Issue tracker"
+        },
+        {
+          "rel": "about",
+          "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+          "type": "text/html",
+          "title": "Hosting page on Source Cooperative"
+        },
+        {
+          "rel": "pmtiles",
+          "href": "./active-faults.pmtiles",
+          "type": "application/vnd.pmtiles",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization), PMTiles (layer: active-faults)"
+        }
+      ],
+      "child_count": 0,
+      "item_link_count": 0,
+      "README.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/README.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/active-faults/README.md",
+        "sha256": "96b59d48974f5b8b180267b698cc7bbab1e0bb1a04a69924a2951aa143414d70",
+        "words": 2342,
+        "headings": [
+          "# GEM Global Active Faults, all compiled traces (before harmonization)",
+          "## What the data shows",
+          "## Quickstart",
+          "## Files",
+          "## Styles",
+          "## The tuple columns",
+          "## Known limitations",
+          "## Schema",
+          "## Provenance",
+          "## License and citation"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 11,
+            "value": "16,195",
+            "unit": "fault",
+            "text": "This version has **16,195 fault traces** (`table:row_count`), from the file as it was at"
+          },
+          {
+            "line": 21,
+            "value": "4,492",
+            "unit": "",
+            "text": "| Bird 2003 | 4,492 |"
+          },
+          {
+            "line": 22,
+            "value": "4,069",
+            "unit": "",
+            "text": "| GEM Faulted Earth | 4,069 |"
+          },
+          {
+            "line": 23,
+            "value": "1,128",
+            "unit": "",
+            "text": "| SHARE | 1,128 |"
+          },
+          {
+            "line": 24,
+            "value": "940",
+            "unit": "",
+            "text": "| HimaTibetMap | 940 |"
+          },
+          {
+            "line": 25,
+            "value": "778",
+            "unit": "",
+            "text": "| EMME | 778 |"
+          },
+          {
+            "line": 26,
+            "value": "635",
+            "unit": "",
+            "text": "| Litchfield_NZ_2013 | 635 |"
+          },
+          {
+            "line": 27,
+            "value": "545",
+            "unit": "",
+            "text": "| EOS_SE_Asia | 545 |"
+          },
+          {
+            "line": 28,
+            "value": "519",
+            "unit": "",
+            "text": "| Active Tectonics of the Andes | 519 |"
+          },
+          {
+            "line": 29,
+            "value": "484",
+            "unit": "",
+            "text": "| Macgregor_AfricaFaults | 484 |"
+          },
+          {
+            "line": 30,
+            "value": "437",
+            "unit": "",
+            "text": "| SARA | 437 |"
+          },
+          {
+            "line": 31,
+            "value": "379",
+            "unit": "",
+            "text": "| AUS_FSD | 379 |"
+          },
+          {
+            "line": 32,
+            "value": "350",
+            "unit": "",
+            "text": "| UCERF3 | 350 |"
+          },
+          {
+            "line": 33,
+            "value": "297",
+            "unit": "",
+            "text": "| USGS Hazfaults 2014 | 297 |"
+          },
+          {
+            "line": 34,
+            "value": "291",
+            "unit": "",
+            "text": "| GEM_NE_Asia | 291 |"
+          },
+          {
+            "line": 35,
+            "value": "259",
+            "unit": "",
+            "text": "| GEM_Central_Am_Carib | 259 |"
+          },
+          {
+            "line": 36,
+            "value": "228",
+            "unit": "",
+            "text": "| Villegas Mexico | 228 |"
+          },
+          {
+            "line": 37,
+            "value": "136",
+            "unit": "",
+            "text": "| GEM_N_Africa | 136 |"
+          },
+          {
+            "line": 38,
+            "value": "116",
+            "unit": "",
+            "text": "| philippines | 116 |"
+          },
+          {
+            "line": 39,
+            "value": "74",
+            "unit": "",
+            "text": "| SMSSD | 74 |"
+          },
+          {
+            "line": 40,
+            "value": "38",
+            "unit": "",
+            "text": "| Shyu Taiwan | 38 |"
+          },
+          {
+            "line": 69,
+            "value": "0.1",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "1",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "5",
+            "unit": "to",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "10",
+            "unit": "",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 69,
+            "value": "10",
+            "unit": "or",
+            "text": "| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate "
+          },
+          {
+            "line": 82,
+            "value": "6,356",
+            "unit": "",
+            "text": "| `average_dip` | 6,356 | 6,354 | 2 |"
+          },
+          {
+            "line": 82,
+            "value": "6,354",
+            "unit": "",
+            "text": "| `average_dip` | 6,356 | 6,354 | 2 |"
+          },
+          {
+            "line": 83,
+            "value": "3,505",
+            "unit": "",
+            "text": "| `average_rake` | 3,505 | 3,492 | 0 |"
+          },
+          {
+            "line": 83,
+            "value": "3,492",
+            "unit": "",
+            "text": "| `average_rake` | 3,505 | 3,492 | 0 |"
+          },
+          {
+            "line": 84,
+            "value": "3,835",
+            "unit": "",
+            "text": "| `lower_seis_depth` | 3,835 | 3,805 | 0 |"
+          },
+          {
+            "line": 84,
+            "value": "3,805",
+            "unit": "",
+            "text": "| `lower_seis_depth` | 3,835 | 3,805 | 0 |"
+          },
+          {
+            "line": 85,
+            "value": "11,716",
+            "unit": "",
+            "text": "| `net_slip_rate` | 11,716 | 11,414 | 1 |"
+          },
+          {
+            "line": 85,
+            "value": "11,414",
+            "unit": "",
+            "text": "| `net_slip_rate` | 11,716 | 11,414 | 1 |"
+          },
+          {
+            "line": 86,
+            "value": "4,615",
+            "unit": "",
+            "text": "| `shortening_rate` | 4,615 | 4,560 | 4 |"
+          },
+          {
+            "line": 86,
+            "value": "4,560",
+            "unit": "",
+            "text": "| `shortening_rate` | 4,615 | 4,560 | 4 |"
+          },
+          {
+            "line": 87,
+            "value": "4,648",
+            "unit": "",
+            "text": "| `strike_slip_rate` | 4,648 | 4,554 | 0 |"
+          },
+          {
+            "line": 87,
+            "value": "4,554",
+            "unit": "",
+            "text": "| `strike_slip_rate` | 4,648 | 4,554 | 0 |"
+          },
+          {
+            "line": 88,
+            "value": "7,345",
+            "unit": "",
+            "text": "| `upper_seis_depth` | 7,345 | 7,315 | 0 |"
+          },
+          {
+            "line": 88,
+            "value": "7,315",
+            "unit": "",
+            "text": "| `upper_seis_depth` | 7,345 | 7,315 | 0 |"
+          },
+          {
+            "line": 89,
+            "value": "195",
+            "unit": "",
+            "text": "| `vert_sep_rate` | 195 | 195 | 0 |"
+          },
+          {
+            "line": 89,
+            "value": "195",
+            "unit": "",
+            "text": "| `vert_sep_rate` | 195 | 195 | 0 |"
+          },
+          {
+            "line": 96,
+            "value": "180",
+            "unit": "",
+            "text": "±180°, and a few dips are out of order). They are copied as published."
+          },
+          {
+            "line": 106,
+            "value": "0",
+            "unit": "to",
+            "text": "| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"); values run from 0 to 90, degrees from horizontal by the usual convention. |"
+          },
+          {
+            "line": 106,
+            "value": "90",
+            "unit": "",
+            "text": "| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"); values run from 0 to 90, degrees from horizontal by the usual convention. |"
+          },
+          {
+            "line": 117,
+            "value": "0",
+            "unit": "to",
+            "text": "| `epistemic_quality` | string | Source column. \"Certainty that fault exists here\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well "
+          },
+          {
+            "line": 118,
+            "value": "40,000",
+            "unit": "",
+            "text": "| `accuracy` | string | Source column, number as text. \"Denominator of map scale\": the README's example, \"a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`\". |"
+          },
+          {
+            "line": 119,
+            "value": "0",
+            "unit": "to",
+            "text": "| `activity_confidence` | string | Source column. \"Certainty of neotectonic activity\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is we"
+          },
+          {
+            "line": 125,
+            "value": "0",
+            "unit": "to",
+            "text": "| `exposure_quality` | string | Source column. \"How well exposed (visible) fault is\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is wel"
+          },
+          {
+            "line": 154,
+            "value": "240",
+            "unit": "traces",
+            "text": "| `geometry` | binary | The fault trace, a LineString in OGC:CRS84 (longitude, latitude) as the source has it. 240 traces carry a third coordinate, kept as published. |"
+          },
+          {
+            "line": 155,
+            "value": "1.1",
+            "unit": "covering",
+            "text": "| `bbox` | struct | Added by this mirror. The trace's bounding box (GeoParquet 1.1 covering), for fast spatial filters. |"
+          },
+          {
+            "line": 161,
+            "value": "25",
+            "unit": "",
+            "text": "- Metadata last regenerated from GitHub's state: 2026-12-25T03:25:51Z. The weekly sync probe records nothing when upstream is unchanged, and rebuilds when the file's blob changes ([`tools/sync.py`](https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py))."
+          },
+          {
+            "line": 161,
+            "value": "51",
+            "unit": "",
+            "text": "- Metadata last regenerated from GitHub's state: 2026-12-25T03:25:51Z. The weekly sync probe records nothing when upstream is unchanged, and rebuilds when the file's blob changes ([`tools/sync.py`](https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py))."
+          },
+          {
+            "line": 165,
+            "value": "4.0",
+            "unit": "too",
+            "text": "License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Cred"
+          },
+          {
+            "line": 169,
+            "value": "36",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "160",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "180",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 169,
+            "value": "10.1177",
+            "unit": "",
+            "text": "> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182."
+          },
+          {
+            "line": 171,
+            "value": "10.5281",
+            "unit": "",
+            "text": "The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the ar"
+          },
+          {
+            "line": 171,
+            "value": "2019.0",
+            "unit": "",
+            "text": "The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the ar"
+          }
+        ],
+        "code_blocks": [
+          {
+            "lang": "sql",
+            "line": 46,
+            "lines": 5,
+            "followed_by": "The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces harmonization removed. For distances to a place, use the harmonized collection's [agent guide](../active-faults-harmonized/"
+          }
+        ],
+        "links": [
+          {
+            "text": "Open in data browser",
+            "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json",
+            "target": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json"
+          },
+          {
+            "text": "Source repository",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "Report a problem",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/issues"
+          },
+          {
+            "text": "Hosting repository",
+            "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+            "target": "https://source.coop/portolan-mirrors/gem-active-faults"
+          },
+          {
+            "text": "harmonized collection",
+            "href": "../active-faults-harmonized/collection.json",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/collection.json"
+          },
+          {
+            "text": "GEM Foundation",
+            "href": "https://globalquakemodel.org/product/active-faults-database",
+            "target": "https://globalquakemodel.org/product/active-faults-database"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          },
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "../active-faults-harmonized/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "`active-faults.parquet`",
+            "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet",
+            "target": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet"
+          },
+          {
+            "text": "`active-faults.pmtiles`",
+            "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.pmtiles",
+            "target": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.pmtiles"
+          },
+          {
+            "text": "`geojson/gem_active_faults.geojson`",
+            "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",
+            "target": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson"
+          },
+          {
+            "text": "agent guide",
+            "href": "AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md"
+          },
+          {
+            "text": "`geojson/gem_active_faults.geojson`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson"
+          },
+          {
+            "text": "GEMScienceTools/gem-global-active-faults",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults"
+          },
+          {
+            "text": "`5681650`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1"
+          },
+          {
+            "text": "`850fd05`",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/850fd05b48841eb806d61a37043b5567f5bb99dd",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/commit/850fd05b48841eb806d61a37043b5567f5bb99dd"
+          },
+          {
+            "text": "`tools/build_data.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py"
+          },
+          {
+            "text": "`tools/gaf.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/gaf.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/gaf.py"
+          },
+          {
+            "text": "`tools/sync.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/sync.py"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "target": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          {
+            "text": "10.5281/zenodo.1404387",
+            "href": "https://doi.org/10.5281/zenodo.1404387",
+            "target": "https://doi.org/10.5281/zenodo.1404387"
+          }
+        ],
+        "claim_check_count": 0
+      },
+      "AGENTS.md": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/AGENTS.md",
+        "fetched": true,
+        "status": 200,
+        "saved": "docs/active-faults/AGENTS.md",
+        "sha256": "383dfef222385f1a65d0086b455721af2b24e98bb3aa654b62865c6f8bb1eab4",
+        "words": 349,
+        "headings": [
+          "# Agent guide: all compiled fault traces",
+          "## Do not count faults here",
+          "## Which traces the harmonization removed",
+          "## Two datasets over one place",
+          "## Traces per dataset",
+          "## Related",
+          "## Provenance"
+        ],
+        "bare_urls": [],
+        "numeric_claims": [
+          {
+            "line": 45,
+            "value": "10",
+            "unit": "km",
+            "text": "dataset, the regional datasets whose traces lie within 10 km of it in Europe and the Middle East,"
+          },
+          {
+            "line": 46,
+            "value": "3035",
+            "unit": "",
+            "text": "in a metric projection (EPSG:3035, Europe):"
+          }
+        ],
+        "code_blocks": [
+          {
+            "lang": "sql",
+            "line": 25,
+            "lines": 8,
+            "followed_by": "On commit `5681650` the most removed traces come from `GEM Faulted Earth`, `SHARE` and"
+          },
+          {
+            "lang": "sql",
+            "line": 48,
+            "lines": 14,
+            "followed_by": "## Traces per dataset"
+          },
+          {
+            "lang": "sql",
+            "line": 70,
+            "lines": 5,
+            "followed_by": "`catalog_name` spellings differ from the README's \"Constituent Datasets\" table"
+          }
+        ],
+        "links": [
+          {
+            "text": "contributing guide",
+            "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md",
+            "target": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md"
+          },
+          {
+            "text": "agent guide",
+            "href": "../active-faults-harmonized/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "README",
+            "href": "README.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/README.md"
+          },
+          {
+            "text": "active-faults-harmonized",
+            "href": "../active-faults-harmonized/AGENTS.md",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults-harmonized/AGENTS.md"
+          },
+          {
+            "text": "collection.json",
+            "href": "collection.json",
+            "target": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/collection.json"
+          },
+          {
+            "text": "`tools/build_data.py`",
+            "href": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py",
+            "target": "https://github.com/portolan-mirrors/gem-active-faults/blob/main/tools/build_data.py"
+          }
+        ],
+        "claim_check_count": 1
+      },
+      "assets": [
+        {
+          "key": "data",
+          "roles": [
+            "data"
+          ],
+          "type": "application/vnd.apache.parquet",
+          "href": "./active-faults.parquet",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization), GeoParquet (every source column, plus the parsed tuples)",
+          "file:size": 3184961
+        },
+        {
+          "key": "pmtiles",
+          "roles": [
+            "visual"
+          ],
+          "type": "application/vnd.pmtiles",
+          "href": "./active-faults.pmtiles",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization), PMTiles (layer: active-faults)",
+          "file:size": 21785420
+        },
+        {
+          "key": "style-slip-type",
+          "roles": [
+            "style"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/slip-type.json",
+          "title": "Faults by slip type (GEM colours)",
+          "file:size": 2560
+        },
+        {
+          "key": "style-slip-rate",
+          "roles": [
+            "style"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/slip-rate.json",
+          "title": "Faults by net slip rate",
+          "file:size": 2120
+        },
+        {
+          "key": "style-source-dataset",
+          "roles": [
+            "style",
+            "default"
+          ],
+          "type": "application/vnd.mapbox.style+json",
+          "href": "./styles/source-dataset.json",
+          "title": "Faults by constituent dataset",
+          "file:size": 2250
+        },
+        {
+          "key": "thumbnail",
+          "roles": [
+            "thumbnail"
+          ],
+          "type": "image/png",
+          "href": "./thumbnail.png",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization): default style over a light basemap",
+          "file:size": 329577
+        },
+        {
+          "key": "source",
+          "roles": [
+            "source"
+          ],
+          "type": "application/geo+json",
+          "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",
+          "title": "geojson/gem_active_faults.geojson at commit 5681650 (GitHub)",
+          "file:size": 12302802
+        }
+      ],
+      "table_columns": {
+        "count": 51,
+        "described": 51,
+        "undescribed": []
+      },
+      "table_row_count": 16195,
+      "partition_glob": null,
+      "thumbnail": {
+        "key": "thumbnail",
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/thumbnail.png",
+        "fetched": true,
+        "status": 200,
+        "saved": "thumbnails/active-faults.png",
+        "decodes": true,
+        "format": "PNG",
+        "width": 900,
+        "height": 660,
+        "aspect": 1.364,
+        "bytes": 329577,
+        "unique_colors_64px": 656,
+        "dominant_color_share": 0.381,
+        "luminance_stddev": 9.84,
+        "transparent_share": 0.0,
+        "likely_blank": false
+      },
+      "styles": [
+        {
+          "key": "style-slip-type",
+          "title": "Faults by slip type (GEM colours)",
+          "default": false,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/styles/slip-type.json",
+          "name": "Active faults by slip type",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "match",
+              "column": "slip_type"
+            },
+            {
+              "op": "interpolate",
+              "column": null
+            }
+          ],
+          "match_labels": {
+            "slip_type": [
+              "Reverse",
+              "Normal",
+              "Spreading_Ridge",
+              "Subduction_Thrust",
+              "Dextral",
+              "Sinistral",
+              "Dextral_Transform",
+              "Sinistral_Transform",
+              "Strike-Slip",
+              "Reverse-Strike-Slip",
+              "Dextral-Reverse",
+              "Anticline",
+              "Dextral-Normal",
+              "Sinistral-Reverse",
+              "Sinistral-Normal",
+              "Reverse-Dextral",
+              "Normal-Dextral",
+              "Reverse-Sinistral",
+              "Normal-Sinistral",
+              "Syncline",
+              "Normal-Strike-Slip",
+              "Blind Thrust",
+              "Dextral-Oblique"
+            ]
+          },
+          "literal_colors": []
+        },
+        {
+          "key": "style-slip-rate",
+          "title": "Faults by net slip rate",
+          "default": false,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/styles/slip-rate.json",
+          "name": "Active faults by net slip rate",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "interpolate",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            },
+            {
+              "op": "step",
+              "column": "net_slip_rate_most_likely"
+            }
+          ],
+          "match_labels": {},
+          "literal_colors": []
+        },
+        {
+          "key": "style-source-dataset",
+          "title": "Faults by constituent dataset",
+          "default": true,
+          "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/styles/source-dataset.json",
+          "name": "Active faults by constituent dataset",
+          "has_description": true,
+          "layer_count": 1,
+          "layer_types": [
+            "line"
+          ],
+          "data_driven": [
+            {
+              "op": "match",
+              "column": "catalog_name"
+            },
+            {
+              "op": "interpolate",
+              "column": null
+            }
+          ],
+          "match_labels": {
+            "catalog_name": [
+              "Bird 2003",
+              "GEM Faulted Earth",
+              "SHARE",
+              "HimaTibetMap",
+              "EMME",
+              "Litchfield_NZ_2013",
+              "EOS_SE_Asia",
+              "Active Tectonics of the Andes",
+              "Macgregor_AfricaFaults",
+              "SARA",
+              "AUS_FSD",
+              "UCERF3",
+              "USGS Hazfaults 2014",
+              "GEM_NE_Asia",
+              "GEM_Central_Am_Carib",
+              "Villegas Mexico",
+              "GEM_N_Africa",
+              "philippines",
+              "SMSSD",
+              "Shyu Taiwan"
+            ]
+          },
+          "literal_colors": []
+        }
+      ],
+      "pmtiles": {
+        "href": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/active-faults.pmtiles",
+        "fetched": true,
+        "error": null,
+        "header": {
+          "tile_type": "mvt",
+          "min_zoom": 0,
+          "max_zoom": 10,
+          "bounds": [
+            -180.0,
+            -66.163,
+            179.999999,
+            85.051129
+          ],
+          "center_zoom": 10,
+          "addressed_tiles": 42700
+        },
+        "full_extent_zoom": 1,
+        "starts_above_full_extent": false
+      },
+      "data_source": "/home/ubuntu/gem-active-faults-work/grade-tree/active-faults/active-faults.parquet",
+      "parquet_row_count": 16195,
+      "legend_checks": [
+        {
+          "style": "style-slip-type",
+          "column": "slip_type",
+          "labels": [
+            "Reverse",
+            "Normal",
+            "Spreading_Ridge",
+            "Subduction_Thrust",
+            "Dextral",
+            "Sinistral",
+            "Dextral_Transform",
+            "Sinistral_Transform",
+            "Strike-Slip",
+            "Reverse-Strike-Slip",
+            "Dextral-Reverse",
+            "Anticline",
+            "Dextral-Normal",
+            "Sinistral-Reverse",
+            "Sinistral-Normal",
+            "Reverse-Dextral",
+            "Normal-Dextral",
+            "Reverse-Sinistral",
+            "Normal-Sinistral",
+            "Syncline",
+            "Normal-Strike-Slip",
+            "Blind Thrust",
+            "Dextral-Oblique"
+          ],
+          "labels_absent_from_data": [],
+          "top_values_without_label": [
+            {
+              "value": "None",
+              "rows": 1183
+            }
+          ],
+          "distinct_values_seen": 24
+        },
+        {
+          "style": "style-source-dataset",
+          "column": "catalog_name",
+          "labels": [
+            "Bird 2003",
+            "GEM Faulted Earth",
+            "SHARE",
+            "HimaTibetMap",
+            "EMME",
+            "Litchfield_NZ_2013",
+            "EOS_SE_Asia",
+            "Active Tectonics of the Andes",
+            "Macgregor_AfricaFaults",
+            "SARA",
+            "AUS_FSD",
+            "UCERF3",
+            "USGS Hazfaults 2014",
+            "GEM_NE_Asia",
+            "GEM_Central_Am_Carib",
+            "Villegas Mexico",
+            "GEM_N_Africa",
+            "philippines",
+            "SMSSD",
+            "Shyu Taiwan"
+          ],
+          "labels_absent_from_data": [],
+          "top_values_without_label": [],
+          "distinct_values_seen": 20
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "catalogs": 1,
+    "collections": 2,
+    "code_blocks_run": 13,
+    "code_blocks_failed": 1,
+    "code_blocks_environment_errors": 0,
+    "claim_checks_failed": 0,
+    "links_broken": 3,
+    "links_unverified": 1,
+    "thumbnails_likely_blank": [],
+    "seconds": 24.9
+  }
+}

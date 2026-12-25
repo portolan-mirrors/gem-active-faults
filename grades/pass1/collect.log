@@ -1,0 +1,13 @@
+wrote /home/ubuntu/gem-active-faults/grades/pass1/facts.json
+{
+  "catalogs": 1,
+  "collections": 2,
+  "code_blocks_run": 13,
+  "code_blocks_failed": 1,
+  "code_blocks_environment_errors": 0,
+  "claim_checks_failed": 0,
+  "links_broken": 3,
+  "links_unverified": 1,
+  "thumbnails_likely_blank": [],
+  "seconds": 24.9
+}

@@ -548,6 +548,43 @@ def columns_table(coll: dict) -> str:
     return "\n".join(rows)
 
 
+def datasets_section(cid: str, rep: dict) -> str:
+    """The per-dataset counts: plain for the harmonized database, and for the
+    compilation, what harmonization kept of each dataset."""
+    if cid == "active-faults-harmonized":
+        rows = "\n".join(f"| {n} | {c:,} |" for n, c in rep[cid]["catalog_names"])
+        return ("Traces per constituent dataset (`catalog_name`), measured at build time:\n\n"
+                "| Dataset | Traces |\n|---|---|\n" + rows)
+    rows = "\n".join(f"| {n} | {t:,} | {k:,} | {t - k:,} |"
+                      for n, t, k in rep[cid]["harmonization"])
+    return ("What GEM's harmonization kept of each constituent dataset (`catalog_name`), by "
+            "`catalog_id`, measured at build time. A trace is kept when its `catalog_id` is in the "
+            "harmonized database:\n\n| Dataset | Traces | Kept | Removed |\n|---|---|---|---|\n"
+            + rows)
+
+
+def quickstart(cid: str, data: str) -> str:
+    if cid == "active-faults-harmonized":
+        return f"""DuckDB, straight from the bucket. The five fastest-slipping faults:
+
+```sql
+SELECT name, catalog_name, slip_type, net_slip_rate
+FROM read_parquet('{data}')
+WHERE net_slip_rate_most_likely IS NOT NULL
+ORDER BY net_slip_rate_most_likely DESC
+LIMIT 5;
+```"""
+    harm = f"{PUBLIC}/active-faults-harmonized/active-faults-harmonized.parquet"
+    return f"""DuckDB, straight from the bucket. The traces harmonization removed, per dataset:
+
+```sql
+SELECT f.catalog_name, count(*) AS removed
+FROM read_parquet('{data}') f
+ANTI JOIN read_parquet('{harm}') h USING (catalog_id)
+GROUP BY 1 ORDER BY 2 DESC;
+```"""
+
+
 def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
     t = TEXT[cid]
     r = rep[cid]
@@ -556,7 +593,6 @@ def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
     style_rows = "\n".join(f"| {a['title']}{' (default)' if 'default' in a['roles'] else ''} | "
                            f"{a['description']} |"
                            for k, a in coll["assets"].items() if k.startswith("style-"))
-    sources = "\n".join(f"| {n} | {c:,} |" for n, c in r["catalog_names"])
     tup = "\n".join(f"| `{c}` | {v['values']:,} | {v['parsed']:,} | {v['unparsed']:,} |"
                     for c, v in r["tuples"].items())
     return f"""# {coll['title']}
@@ -575,23 +611,11 @@ repository has had no push since {up['pushed_at'][:10]}. GEM describes coverage 
 deforming continental regions on earth with the exceptions of the Malay Archipelago, Madagascar,
 Canada, and a few other regions" (upstream README).
 
-Traces per constituent dataset (`catalog_name`), measured at build time:
-
-| Dataset | Traces |
-|---|---|
-{sources}
+{datasets_section(cid, rep)}
 
 ## Quickstart
 
-DuckDB, straight from the bucket. The five fastest-slipping faults:
-
-```sql
-SELECT name, catalog_name, slip_type, net_slip_rate
-FROM read_parquet('{data}')
-WHERE net_slip_rate_most_likely IS NOT NULL
-ORDER BY net_slip_rate_most_likely DESC
-LIMIT 5;
-```
+{quickstart(cid, data)}
 
 {t['more']}
 

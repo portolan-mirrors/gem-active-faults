@@ -319,6 +319,15 @@ def run(work: Path, upstream: dict, fresh: bool = False, report_path: Path = REP
                              "last_commit_date": info["last_commit_date"]}
             report[cid] = rep
             print(f"   ok {cid}: {rep['rows']} rows", flush=True)
+        # What harmonization removed, per constituent dataset of the compilation
+        # (catalog_id carries over; it repeats, so join on distinct ids).
+        full, harm = (staging / c / f"{c}.parquet" for c in ("active-faults",
+                                                              "active-faults-harmonized"))
+        report["active-faults"]["harmonization"] = [list(r) for r in con.execute(f"""
+            SELECT f.catalog_name, count(*) AS traces, count(h.catalog_id) AS kept
+            FROM read_parquet({lit(full)}) f
+            LEFT JOIN (SELECT DISTINCT catalog_id FROM read_parquet({lit(harm)})) h USING (catalog_id)
+            GROUP BY 1 ORDER BY count(*) - count(h.catalog_id) DESC, 1""").fetchall()]
         fd, tmp_name = tempfile.mkstemp(prefix=".build_report-", suffix=".json",
                                         dir=report_path.parent)
         tmp_report = Path(tmp_name)

@@ -95,8 +95,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 21785420,
-      "file:checksum": "12203dcba61ed16b2a21eaa27982de2e1553883f8b49142c76e2e85befb044bff476",
+      "file:size": 21785418,
+      "file:checksum": "1220b1bf36fc89bce832dda71be7945aa897ef3181211b29566b313c9596d8a74a49",
       "pmtiles:layers": [
         "active-faults"
       ]
