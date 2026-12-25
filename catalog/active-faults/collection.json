@@ -143,8 +143,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 329577,
-      "file:checksum": "122018353fdfb75aea863ecb193eb339d81d0ebd6a8b48d43f7858a88f25bea53aa8"
+      "file:size": 315077,
+      "file:checksum": "12208d519505335f7fcdca4599755c35678a947acb0b0043c91604930f6917c81eb4"
     },
     "source": {
       "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults.geojson",
