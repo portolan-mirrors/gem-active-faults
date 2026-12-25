@@ -38,6 +38,8 @@ On commit `5681650` the most removed traces come from `GEM Faulted Earth`, `SHAR
 `Bird 2003`, the global or continent-wide datasets that regional ones replace. The harmonized
 file adds nothing of its own: every harmonized `catalog_id` is in this file.
 
+<!-- claim-check: WITH f AS (SELECT catalog_name, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') GROUP BY 1), h AS (SELECT catalog_name, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') GROUP BY 1), ranked AS (SELECT catalog_name, row_number() OVER (ORDER BY f.n - coalesce(h.n, 0) DESC) AS r FROM f LEFT JOIN h USING (catalog_name)) SELECT * FROM ranked WHERE r <= 3 AND catalog_name NOT IN ('GEM Faulted Earth', 'SHARE', 'Bird 2003') -->
+
 <!-- claim-check: SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') EXCEPT SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') -->
 
 ## Two datasets over one place

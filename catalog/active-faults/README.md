@@ -72,11 +72,7 @@ The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces har
 
 ## The tuple columns
 
-Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. Each is kept, and
-split into `<column>_most_likely`, `<column>_min` and `<column>_max` (DOUBLE). A part that is
-empty, `NA`, `nan` or `None` becomes null. A value that is not a three-part tuple (free text, a
-missing parenthesis, two parts) gives three nulls and is named in `unparsed_tuple_columns`.
-Counts at build time:
+Split as in the harmonized collection ([how](../active-faults-harmonized/README.md#the-tuple-columns)). The removed traces add values the harmonized file lacks; counts at build time:
 
 | Column | Non-empty values | Parsed with a number | Not a tuple |
 |---|---|---|---|
@@ -91,69 +87,18 @@ Counts at build time:
 
 ## Known limitations
 
-- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
-  quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
-- `min` and `max` are not always on either side of the most-likely value (rake wraps around
-  ±180°, and a few dips are out of order). They are copied as published.
-- The upstream schema differs from the README's attribute table: `average_dip`, `net_slip_rate`,
-  `vert_sep_rate`, `fs_name`, `downthrown_side_dir` and `catalog_name` are not in it.
-- `catalog_id` is not unique.
+- Where datasets overlap, a fault is here two or more times, once per dataset, so counts,
+  lengths and nearest-fault answers overstate. Use the harmonized collection for those.
+- GEM documents the harmonization only as a principle (the contributing guide); which traces
+  it removed is measurable here, the reason for each is not.
+- `catalog_id` is not unique, so an id join cannot say which of a repeated id's rows
+  harmonization kept.
+- The units, tuple and schema caveats of the harmonized collection apply
+  ([its limitations](../active-faults-harmonized/README.md#known-limitations)).
 
 ## Schema
 
-| Column | Type | Description |
-|---|---|---|
-| `source_index` | int32 | Added by this mirror. The feature's 0-based position in the source GeoJSON. Unique within this version; not stable across upstream versions. |
-| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, "Dip"); values run from 0 to 90, degrees from horizontal by the usual convention. |
-| `average_rake` | string | Source column, tuple. "Slip rake of fault", degrees; the README: "`Rake` is in Aki-Richards convention". |
-| `catalog_id` | string | Source column. "Global ID" (README), the constituent dataset's prefix and the fault's id in it. Not unique: some ids repeat (see the agent guide). |
-| `catalog_name` | string | Source column. The constituent dataset the trace comes from (the README's "Constituent Datasets" table lists them, under other spellings). |
-| `dip_dir` | string | Source column. "Dip direction" (README): a compass direction (`W`, `NE`, ...), `VERTICAL`/`V`, or a number (an azimuth in degrees, not documented upstream). |
-| `lower_seis_depth` | string | Source column, tuple. "Lower depth of seismic release" (contributing guide). GEM states no unit (see the agent guide). |
-| `name` | string | Source column. The fault's name (the README table: "Name of fault zone"). |
-| `net_slip_rate` | string | Source column, tuple. Net slip rate on the fault. Not in the README table; the README says slip rate fields other than `shortening_rate` are "magnitudes, i.e. are always positive". GEM states no unit (see the agent guide). |
-| `slip_type` | string | Source column. "Kinematic type" (README), such as `Reverse`, `Dextral` or `Sinistral-Normal`; a combined type joins two senses with a hyphen. |
-| `upper_seis_depth` | string | Source column, tuple. "Upper depth of seismic release" (contributing guide). GEM states no unit (see the agent guide). |
-| `reference` | string | Source column. "Paper used" (README): the publication behind the trace. |
-| `epistemic_quality` | string | Source column. "Certainty that fault exists here" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
-| `accuracy` | string | Source column, number as text. "Denominator of map scale": the README's example, "a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`". |
-| `activity_confidence` | string | Source column. "Certainty of neotectonic activity" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
-| `fs_name` | string | Source column. Not in the README table, whose nearest attribute is `fz_name` ("Name of fault zone"). Values name a larger structure, such as `Denali fault` for the trace `Farewell section`. |
-| `last_movement` | string | Source column. "Date of last earthquake" (README). Free text: a year, or a tuple-like range such as `(,15000,)` whose unit and reference year GEM does not document. Not split. |
-| `downthrown_side_dir` | string | Source column. Not in the README table and undocumented upstream; a compass direction or a number. Compare `downthrown_side_id`. |
-| `vert_sep_rate` | string | Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, "Vertical slip rate"). GEM states no unit (see the agent guide). |
-| `strike_slip_rate` | string | Source column, tuple. "Strike slip rate on fault" (README), stated upstream to be a positive magnitude, although some values are negative (see the agent guide). GEM states no unit (see the agent guide). |
-| `exposure_quality` | string | Source column. "How well exposed (visible) fault is" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
-| `shortening_rate` | string | Source column, tuple. The README: "the horizontal contraction rate (heave) of a fault (such as a GPS measurement); this is not the dip slip rate. Extension across a fault is negative." GEM states no unit (see the agent guide). |
-| `notes` | string | Source column. "Any relevant info" (README). |
-| `downthrown_side_id` | string | Source column. "direction of downthrown side" (README). Many rows hold the text `None`. |
-| `average_dip_most_likely` | float64 | Added by this mirror. The most-likely value of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `average_dip_min` | float64 | Added by this mirror. The minimum of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `average_dip_max` | float64 | Added by this mirror. The maximum of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `average_rake_most_likely` | float64 | Added by this mirror. The most-likely value of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `average_rake_min` | float64 | Added by this mirror. The minimum of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `average_rake_max` | float64 | Added by this mirror. The maximum of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `upper_seis_depth_most_likely` | float64 | Added by this mirror. The most-likely value of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `upper_seis_depth_min` | float64 | Added by this mirror. The minimum of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `upper_seis_depth_max` | float64 | Added by this mirror. The maximum of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `lower_seis_depth_most_likely` | float64 | Added by this mirror. The most-likely value of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `lower_seis_depth_min` | float64 | Added by this mirror. The minimum of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `lower_seis_depth_max` | float64 | Added by this mirror. The maximum of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `net_slip_rate_most_likely` | float64 | Added by this mirror. The most-likely value of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `net_slip_rate_min` | float64 | Added by this mirror. The minimum of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `net_slip_rate_max` | float64 | Added by this mirror. The maximum of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `strike_slip_rate_most_likely` | float64 | Added by this mirror. The most-likely value of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `strike_slip_rate_min` | float64 | Added by this mirror. The minimum of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `strike_slip_rate_max` | float64 | Added by this mirror. The maximum of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `shortening_rate_most_likely` | float64 | Added by this mirror. The most-likely value of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `shortening_rate_min` | float64 | Added by this mirror. The minimum of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `shortening_rate_max` | float64 | Added by this mirror. The maximum of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `vert_sep_rate_most_likely` | float64 | Added by this mirror. The most-likely value of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `vert_sep_rate_min` | float64 | Added by this mirror. The minimum of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `vert_sep_rate_max` | float64 | Added by this mirror. The maximum of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |
-| `unparsed_tuple_columns` | list<string> | Added by this mirror. The tuple columns of this row whose value is not a `(most-likely, min, max)` tuple (for example free text, or a missing parenthesis); their three numeric columns are null. Null when every tuple parsed. |
-| `geometry` | binary | The fault trace, a LineString in OGC:CRS84 (longitude, latitude) as the source has it. 240 traces carry a third coordinate, kept as published. |
-| `bbox` | struct | Added by this mirror. The trace's bounding box (GeoParquet 1.1 covering), for fast spatial filters. |
+The same 51 columns as the harmonized collection, with the same meanings: see [its schema](../active-faults-harmonized/README.md#schema). This collection's `collection.json` lists them under `table:columns`.
 
 ## Provenance
 

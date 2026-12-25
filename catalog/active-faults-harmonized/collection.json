@@ -95,7 +95,7 @@
         "visual"
       ],
       "file:size": 20271775,
-      "file:checksum": "12202b1ce10dee5d15d5fc307d8c3be7f5b7709fad9bc3dd19de35a81e43e9394028",
+      "file:checksum": "1220895b8aaa70d784605d3667dab782c7cf03b0df11d4f8a71745fb8b533cbfd153",
       "pmtiles:layers": [
         "active-faults-harmonized"
       ]
@@ -310,7 +310,7 @@
     {
       "name": "epistemic_quality",
       "type": "string",
-      "description": "Source column. \"Certainty that fault exists here\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+      "description": "Source column. \"Certainty that fault exists here\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". Values in this version: `0` (4), `1` (5,025), `2` (247), `3` (92), empty (8,328). See the agent guide."
     },
     {
       "name": "accuracy",
@@ -320,7 +320,7 @@
     {
       "name": "activity_confidence",
       "type": "string",
-      "description": "Source column. \"Certainty of neotectonic activity\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+      "description": "Source column. \"Certainty of neotectonic activity\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". Values in this version: `1` (7,277), `2` (160), empty (6,259). See the agent guide."
     },
     {
       "name": "fs_name",
@@ -350,7 +350,7 @@
     {
       "name": "exposure_quality",
       "type": "string",
-      "description": "Source column. \"How well exposed (visible) fault is\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+      "description": "Source column. \"How well exposed (visible) fault is\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". Values in this version: `0` (5), `1` (1,136), `2` (285), `3` (6), empty (12,264). See the agent guide."
     },
     {
       "name": "shortening_rate",

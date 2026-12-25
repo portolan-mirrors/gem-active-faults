@@ -71,11 +71,7 @@ More recipes, including faults within 50 km of a city, are in the [agent guide](
 
 ## The tuple columns
 
-Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. Each is kept, and
-split into `<column>_most_likely`, `<column>_min` and `<column>_max` (DOUBLE). A part that is
-empty, `NA`, `nan` or `None` becomes null. A value that is not a three-part tuple (free text, a
-missing parenthesis, two parts) gives three nulls and is named in `unparsed_tuple_columns`.
-Counts at build time:
+Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. Each is kept, and split into `<column>_most_likely`, `<column>_min` and `<column>_max` (DOUBLE). A part that is empty, `NA`, `nan` or `None` becomes null. A value that is not a three-part tuple (free text, a missing parenthesis, two parts) gives three nulls and is named in `unparsed_tuple_columns`. Counts at build time:
 
 | Column | Non-empty values | Parsed with a number | Not a tuple |
 |---|---|---|---|
@@ -114,15 +110,15 @@ Counts at build time:
 | `slip_type` | string | Source column. "Kinematic type" (README), such as `Reverse`, `Dextral` or `Sinistral-Normal`; a combined type joins two senses with a hyphen. |
 | `upper_seis_depth` | string | Source column, tuple. "Upper depth of seismic release" (contributing guide). GEM states no unit (see the agent guide). |
 | `reference` | string | Source column. "Paper used" (README): the publication behind the trace. |
-| `epistemic_quality` | string | Source column. "Certainty that fault exists here" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
+| `epistemic_quality` | string | Source column. "Certainty that fault exists here" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". Values in this version: `0` (4), `1` (5,025), `2` (247), `3` (92), empty (8,328). See the agent guide. |
 | `accuracy` | string | Source column, number as text. "Denominator of map scale": the README's example, "a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`". |
-| `activity_confidence` | string | Source column. "Certainty of neotectonic activity" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
+| `activity_confidence` | string | Source column. "Certainty of neotectonic activity" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". Values in this version: `1` (7,277), `2` (160), empty (6,259). See the agent guide. |
 | `fs_name` | string | Source column. Not in the README table, whose nearest attribute is `fz_name` ("Name of fault zone"). Values name a larger structure, such as `Denali fault` for the trace `Farewell section`. |
 | `last_movement` | string | Source column. "Date of last earthquake" (README). Free text: a year, or a tuple-like range such as `(,15000,)` whose unit and reference year GEM does not document. Not split. |
 | `downthrown_side_dir` | string | Source column. Not in the README table and undocumented upstream; a compass direction or a number. Compare `downthrown_side_id`. |
 | `vert_sep_rate` | string | Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, "Vertical slip rate"). GEM states no unit (see the agent guide). |
 | `strike_slip_rate` | string | Source column, tuple. "Strike slip rate on fault" (README), stated upstream to be a positive magnitude, although some values are negative (see the agent guide). GEM states no unit (see the agent guide). |
-| `exposure_quality` | string | Source column. "How well exposed (visible) fault is" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". The data holds 0 to 3. See the agent guide. |
+| `exposure_quality` | string | Source column. "How well exposed (visible) fault is" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". Values in this version: `0` (5), `1` (1,136), `2` (285), `3` (6), empty (12,264). See the agent guide. |
 | `shortening_rate` | string | Source column, tuple. The README: "the horizontal contraction rate (heave) of a fault (such as a GPS measurement); this is not the dip slip rate. Extension across a fault is negative." GEM states no unit (see the agent guide). |
 | `notes` | string | Source column. "Any relevant info" (README). |
 | `downthrown_side_id` | string | Source column. "direction of downthrown side" (README). Many rows hold the text `None`. |

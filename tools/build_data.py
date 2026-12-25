@@ -60,6 +60,7 @@ INCOMPLETE = ".promotion-incomplete"
 LOCK = ".build.lock"
 
 # Columns carried in the tiles: enough for the styles and a useful popup.
+QUALITY_COLUMNS = ("epistemic_quality", "activity_confidence", "exposure_quality")
 TILE_COLUMNS = ["source_index", "catalog_id", "catalog_name", "name", "fs_name", "slip_type",
                 "dip_dir", "average_dip", "net_slip_rate", "net_slip_rate_most_likely",
                 "average_dip_most_likely"]
@@ -274,6 +275,10 @@ def build_one(con, src: Path, cid: str, out: Path) -> dict:
         "net_slip_rate_classes": {"none": rate[0], "ge_0.1": rate[1], "ge_1": rate[2],
                                   "ge_5": rate[3], "ge_10": rate[4]},
         "tuples": facts["tuples"],
+        # Values of the coded quality columns, as text, null last.
+        "codes": {c: [list(r) for r in con.execute(
+            f"SELECT {c}, count(*) FROM faults GROUP BY 1 ORDER BY 1 NULLS LAST").fetchall()]
+            for c in QUALITY_COLUMNS},
         "tile_columns": TILE_COLUMNS,
         "tippecanoe": TIPPECANOE,
     }

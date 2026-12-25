@@ -38,6 +38,8 @@ a dextral trace with `net_slip_rate` `(21.4,15.0,27.9)`:
 | ME_TRCS015 | EMME | Dextral-Normal | (0.8,0.7,1.0) | 40.8 |
 | ME_TRCS012 | EMME | Dextral-Normal | (10.7,1.4195,20.0489) | 43.1 |
 
+<!-- claim-check: LOAD spatial; SET geometry_always_xy = true; WITH got AS (SELECT catalog_id, catalog_name, slip_type, net_slip_rate, round(ST_Distance(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:32635'), ST_Transform(ST_Point(28.98, 41.01), 'OGC:CRS84', 'EPSG:32635')) / 1000, 1) AS km FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE bbox.xmax > 28.28 AND bbox.xmin < 29.68 AND bbox.ymax > 40.51 AND bbox.ymin < 41.51 AND ST_DWithin(ST_Transform(geometry, 'OGC:CRS84', 'EPSG:32635'), ST_Transform(ST_Point(28.98, 41.01), 'OGC:CRS84', 'EPSG:32635'), 50000)), stated(catalog_id, catalog_name, slip_type, net_slip_rate, km) AS (VALUES ('ME_TRCS013', 'EMME', 'Dextral', '(21.4,15.0,27.9)', 17.8), ('ME_TRCS418', 'EMME', 'Dextral', '(0.5,0.0001,1.0)', 28.3), ('ME_TRCS014', 'EMME', 'Dextral-Normal', '(0.8,0.7,1.0)', 34.8), ('ME_TRCS015', 'EMME', 'Dextral-Normal', '(0.8,0.7,1.0)', 40.8), ('ME_TRCS012', 'EMME', 'Dextral-Normal', '(10.7,1.4195,20.0489)', 43.1)) (SELECT * FROM got EXCEPT SELECT * FROM stated) UNION ALL (SELECT * FROM stated EXCEPT SELECT * FROM got) -->
+
 The bbox margins (0.7° of longitude, 0.5° of latitude) are wider than 50 km at that latitude;
 widen them toward the poles. A trace is one row however long it is, so a long fault counts once.
 
@@ -104,8 +106,12 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/a
 `activity_confidence`, `epistemic_quality` and `exposure_quality` are integers stored as text.
 The README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain". The
 contributing guide, quoting GEM's blog: "`0` is well known, `1` less so, and `2` very poorly
-known". The data holds 0, 1, 2 and 3, so neither scale covers every value. Rank lower as more
-certain under both; do not map a code to a fixed word.
+known". `epistemic_quality` and `exposure_quality` hold `0`, `1`, `2` and `3`, so neither scale
+covers every value; `activity_confidence` holds only `1` and `2`. Rank lower as more certain under
+both; do not map a code to a fixed word. The values per column are in each column's
+`table:columns` description.
+
+<!-- claim-check: SELECT 'activity_confidence' AS col, activity_confidence AS v FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE activity_confidence NOT IN ('1', '2') UNION ALL SELECT 'epistemic_quality', v FROM (VALUES ('0'), ('1'), ('2'), ('3')) t(v) WHERE v NOT IN (SELECT epistemic_quality FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE epistemic_quality IS NOT NULL) UNION ALL SELECT 'exposure_quality', v FROM (VALUES ('0'), ('1'), ('2'), ('3')) t(v) WHERE v NOT IN (SELECT exposure_quality FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE exposure_quality IS NOT NULL) -->
 
 ```sql
 SELECT epistemic_quality, activity_confidence, exposure_quality, count(*) AS traces

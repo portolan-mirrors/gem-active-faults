@@ -141,7 +141,7 @@ TYPE_MAP = {"VARCHAR": "string", "INTEGER": "int32", "BIGINT": "int64", "DOUBLE"
 QUALITY = ("Coded integer, stored as text as in the source. The upstream README: \"`1` is most "
            "certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the "
            "contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` "
-           "very poorly known\". The data holds 0 to 3. See the agent guide.")
+           "very poorly known\". Values in this version: {codes}. See the agent guide.")
 NO_UNIT = "GEM states no unit (see the agent guide)."
 
 COLS = {
@@ -417,7 +417,13 @@ def table_columns(r: dict) -> list[dict]:
     for name, t in r["columns"]:
         if name not in COLS:
             raise SystemExit(f"column {name} has no description in tools/make_catalog.py COLS")
-        desc = COLS[name].format(z=f"{r['rows_with_z']:,}") if name == "geometry" else COLS[name]
+        if name == "geometry":
+            desc = COLS[name].format(z=f"{r['rows_with_z']:,}")
+        elif name in r["codes"]:
+            desc = COLS[name].format(codes=", ".join(
+                f"`{v}` ({n:,})" if v is not None else f"empty ({n:,})" for v, n in r["codes"][name]))
+        else:
+            desc = COLS[name]
         out.append({"name": name, "type": col_type(t), "description": desc})
     return out
 
@@ -586,6 +592,54 @@ ORDER BY removed DESC, catalog_name;
 ```"""
 
 
+HARM_README = "../active-faults-harmonized/README.md"
+
+
+def tuple_section(cid: str, tup: str) -> str:
+    table = ("| Column | Non-empty values | Parsed with a number | Not a tuple |\n"
+             "|---|---|---|---|\n" + tup)
+    if cid == "active-faults-harmonized":
+        return ("## The tuple columns\n\n"
+                "Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. "
+                "Each is kept, and split into `<column>_most_likely`, `<column>_min` and "
+                "`<column>_max` (DOUBLE). A part that is empty, `NA`, `nan` or `None` becomes "
+                "null. A value that is not a three-part tuple (free text, a missing parenthesis, "
+                "two parts) gives three nulls and is named in `unparsed_tuple_columns`. Counts at "
+                "build time:\n\n" + table)
+    return ("## The tuple columns\n\n"
+            f"Split as in the harmonized collection ([how]({HARM_README}#the-tuple-columns)). "
+            "The removed traces add values the harmonized file lacks; counts at build time:"
+            "\n\n" + table)
+
+
+def limitations(cid: str) -> str:
+    if cid == "active-faults-harmonized":
+        return """- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
+  quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
+- `min` and `max` are not always on either side of the most-likely value (rake wraps around
+  ±180°, and a few dips are out of order). They are copied as published.
+- The upstream schema differs from the README's attribute table: `average_dip`, `net_slip_rate`,
+  `vert_sep_rate`, `fs_name`, `downthrown_side_dir` and `catalog_name` are not in it.
+- `catalog_id` is not unique."""
+    return f"""- Where datasets overlap, a fault is here two or more times, once per dataset, so counts,
+  lengths and nearest-fault answers overstate. Use the harmonized collection for those.
+- GEM documents the harmonization only as a principle (the contributing guide); which traces
+  it removed is measurable here, the reason for each is not.
+- `catalog_id` is not unique, so an id join cannot say which of a repeated id's rows
+  harmonization kept.
+- The units, tuple and schema caveats of the harmonized collection apply
+  ([its limitations]({HARM_README}#known-limitations))."""
+
+
+def schema_section(cid: str, coll: dict, rep: dict) -> str:
+    other = "active-faults-harmonized"
+    if cid != other and rep[cid]["columns"] == rep[other]["columns"]:
+        return (f"The same {len(rep[cid]['columns'])} columns as the harmonized collection, with the "
+                f"same meanings: see [its schema]({HARM_README}#schema). This collection's "
+                "`collection.json` lists them under `table:columns`.")
+    return columns_table(coll)
+
+
 def collection_readme(cid: str, coll: dict, rep: dict, up: dict) -> str:
     t = TEXT[cid]
     r = rep[cid]
@@ -634,31 +688,15 @@ Canada, and a few other regions" (upstream README).
 |---|---|
 {style_rows}
 
-## The tuple columns
-
-Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. Each is kept, and
-split into `<column>_most_likely`, `<column>_min` and `<column>_max` (DOUBLE). A part that is
-empty, `NA`, `nan` or `None` becomes null. A value that is not a three-part tuple (free text, a
-missing parenthesis, two parts) gives three nulls and is named in `unparsed_tuple_columns`.
-Counts at build time:
-
-| Column | Non-empty values | Parsed with a number | Not a tuple |
-|---|---|---|---|
-{tup}
+{tuple_section(cid, tup)}
 
 ## Known limitations
 
-- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
-  quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
-- `min` and `max` are not always on either side of the most-likely value (rake wraps around
-  ±180°, and a few dips are out of order). They are copied as published.
-- The upstream schema differs from the README's attribute table: `average_dip`, `net_slip_rate`,
-  `vert_sep_rate`, `fs_name`, `downthrown_side_dir` and `catalog_name` are not in it.
-- `catalog_id` is not unique.
+{limitations(cid)}
 
 ## Schema
 
-{columns_table(coll)}
+{schema_section(cid, coll, rep)}
 
 ## Provenance
 

@@ -59,10 +59,8 @@ upstream versions, so never join on it. No other dataset in this catalog joins t
 
 ## Licence
 
-CC BY-SA 4.0, share-alike. Anything you derive from these files and share must carry the same
-licence and credit GEM: Styron, Richard, and Marco Pagani. "The GEM Global Active Faults
-Database." *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,
-doi:10.1177/8755293020944182.
+Share-alike: anything you derive from these files and share must carry the same licence and
+credit GEM (the root's `license` and `cite-as` links).
 
 ## Structure
 
