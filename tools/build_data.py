@@ -59,8 +59,9 @@ UPSTREAM = ROOT / "tools" / "upstream.json"
 INCOMPLETE = ".promotion-incomplete"
 LOCK = ".build.lock"
 
-# Columns carried in the tiles: enough for the styles and a useful popup.
+# The coded quality columns, whose values the build report counts.
 QUALITY_COLUMNS = ("epistemic_quality", "activity_confidence", "exposure_quality")
+# Columns carried in the tiles: enough for the styles and a useful popup.
 TILE_COLUMNS = ["source_index", "catalog_id", "catalog_name", "name", "fs_name", "slip_type",
                 "dip_dir", "average_dip", "net_slip_rate", "net_slip_rate_most_likely",
                 "average_dip_most_likely"]

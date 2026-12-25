@@ -27,6 +27,7 @@ the structural gates; the scheduled docs-check workflow installs it.
 from __future__ import annotations
 
 import os
+import json
 import re
 from pathlib import Path
 
@@ -34,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = "https://data.source.coop/portolan-mirrors/gem-active-faults/"
 FENCE = re.compile(r"```sql\n(.*?)```", re.S)
 CLAIM = re.compile(r"<!--\s*claim-check:\s*(.*?)-->", re.S)
+PINNED = re.compile(r"/\*\s*pinned:\s*([0-9a-f]{7,40})\s*\*/")
 
 try:
     import duckdb
@@ -108,8 +110,17 @@ def main() -> int:
             failures += 1
             continue
         print(f"ok    {path}: {len(rows)} row(s), first {rows[0] if rows else None}")
+    built = json.loads((ROOT / "tools" / "build_report.json").read_text())["commit"]
     for path, sql in claims():
         n += 1
+        # A claim about one upstream commit ("On commit 5681650 ...") carries
+        # /* pinned: <sha> */ and is checked only against data built from that
+        # commit, so an upstream update does not fail the sync gate on a
+        # statement that is still true of the commit it names.
+        pin = PINNED.search(sql)
+        if pin and not built.startswith(pin.group(1)):
+            print(f"skip  {path}: claim pinned to {pin.group(1)}, data built from {built[:7]}")
+            continue
         sql = localise(sql, local, only)
         try:
             rows = con.execute(sql).fetchall()
