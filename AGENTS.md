@@ -73,7 +73,7 @@ The sync builds into `<work>/sync/publish`, not `<work>/publish`, so a plain
 - Metadata publishes on merge: `.github/workflows/publish.yml` runs `tools/publish.py --confirm`
   for every push to `main` (uploading only what changed), with the portolan-mirrors org OIDC
   role. A run whose commit is no longer the tip of `main` does not publish.
-- Data: `tools/upload_data.py --confirm` from the maintainer's machine (Source Cooperative
+- Data: `tools/upload_data.py --confirm --force` (see "Uploading a rebuild" above) from the maintainer's machine (Source Cooperative
   login, AWS profile `source-coop-proxy`), or the sync workflow when a GeoJSON blob changes.
 - `tools/publish.py` is the only metadata uploader. Do not use `portolan push` here.
 - `sync.yml` and `publish.yml` share the `publish` concurrency group.

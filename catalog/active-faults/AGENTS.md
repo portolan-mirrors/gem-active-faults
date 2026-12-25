@@ -26,13 +26,12 @@ an id join cannot tell those apart, so this lists the removed traces whose id is
 (slightly fewer than the count difference):
 
 ```sql
-SELECT f.catalog_name, count(*) AS removed_ids_gone
+SELECT f.catalog_name, f.catalog_id, f.name, f.slip_type
 FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') f
 ANTI JOIN (SELECT DISTINCT catalog_id
            FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')) h
   USING (catalog_id)
-GROUP BY 1
-ORDER BY removed_ids_gone DESC;
+ORDER BY f.catalog_name, f.catalog_id;
 ```
 
 On commit `5681650` the most removed traces come from `GEM Faulted Earth`, `SHARE` and
