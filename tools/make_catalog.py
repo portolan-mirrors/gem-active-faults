@@ -349,7 +349,7 @@ def thumb_asset(cdir: Path, title: str) -> dict:
     return {"thumbnail": {"href": "./thumbnail.png", "type": "image/png",
                           "title": f"{title}: default style over a light basemap",
                           "description": "Rendered by tools/thumbnail.py from the published "
-                                         "PMTiles, whole-world frame. Basemap: "
+                                         "PMTiles, whole-world frame, drawn over the "
                                          f"{BASEMAP_CREDIT} (Esri's terms, not CC BY-SA).",
                           "roles": ["thumbnail"], **file_info(cdir / "thumbnail.png")}}
 

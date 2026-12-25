@@ -12,7 +12,10 @@ GeoParquet and PMTiles. Data files live in the bucket, never in git.
 ### Licence: share-alike
 
 The data is CC BY-SA 4.0. Everything under `catalog/` (STAC JSON, READMEs, agent guides, styles,
-thumbnails) and every converted data file is adapted from it and is CC BY-SA 4.0 too; keep
+the fault layer of the thumbnails) and every converted data file is adapted from it and is
+CC BY-SA 4.0 too. The thumbnails' basemap is Esri's World Light Gray Base, under Esri's terms:
+keep its credit (`tools/make_catalog.py` BASEMAP_CREDIT) and keep it out of the CC BY-SA
+statement; keep
 `license: CC-BY-SA-4.0` everywhere and keep GEM's citation text exact (`tools/gaf.py` CITATION).
 The code under `tools/` and `tests/` is Apache-2.0 (LICENSE).
 

@@ -43,8 +43,11 @@ rates, as GeoParquet with PMTiles, STAC metadata, styles, thumbnails and agent g
 The database is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 (the upstream `LICENSE.txt`, and the README: "a Creative Commons attribution sharealike
 license"). CC BY-SA is share-alike: the converted GeoParquet and PMTiles, the styles, the
-thumbnails and this catalog's metadata and documentation are adapted from the database and are
-shared under CC BY-SA 4.0, and anything you build from them must be too. (The upstream
+fault layer of the thumbnails and this catalog's metadata and documentation are adapted from the
+database and are shared under CC BY-SA 4.0, and anything you build from them must be too. The
+thumbnails draw the faults over the Esri World Light Gray Base basemap (Esri, HERE, Garmin,
+(c) OpenStreetMap contributors, and the GIS user community), which is Esri's, under Esri's terms,
+and not covered by CC BY-SA. (The upstream
 `contributing.md` links CC BY 4.0 under "Data licensing"; the licence file and the README say
 CC BY-SA 4.0, and so does GEM's [product page](https://globalquakemodel.org/product/active-faults-database).)
 

@@ -138,7 +138,7 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "GEM Global Active Faults, harmonized traces: default style over a light basemap",
-      "description": "Rendered by tools/thumbnail.py from the published PMTiles, whole-world frame. Basemap: Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY-SA).",
+      "description": "Rendered by tools/thumbnail.py from the published PMTiles, whole-world frame, drawn over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY-SA).",
       "roles": [
         "thumbnail"
       ],
