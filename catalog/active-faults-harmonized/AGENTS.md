@@ -43,12 +43,13 @@ a dextral trace with `net_slip_rate` `(21.4,15.0,27.9)`:
 The bbox margins (0.7° of longitude, 0.5° of latitude) are wider than 50 km at that latitude;
 widen them toward the poles. A trace is one row however long it is, so a long fault counts once.
 
-## Units: not stated
+## Units: mm/yr by GEM's wording, depths not stated
 
-The README and the contributing guide give no unit for any slip rate or for the seismogenic
-depths. The values look like mm/yr and km: the fastest net slip rates belong to `Bird 2003`
-plate boundaries, and the UCERF3 San Andreas traces carry most-likely rates up to about 30. Treat mm/yr
-and km as an assumption, and say so in any result you report.
+The README's attribute tables give no unit for the slip rates or the seismogenic depths. The
+contributing guide uses mm/yr for slip rate: "a 6 km long normal fault with an estimated 0.1
+mm/yr slip rate may not be included", and the values agree (the UCERF3 San Andreas traces carry
+most-likely rates up to about 30). Read slip rates as mm/yr. No source gives a unit for `upper_seis_depth` and `lower_seis_depth`; the values look like
+km, so treat km as an assumption and say so in any result you report.
 
 ```sql
 SELECT CASE WHEN name LIKE 'San Andreas%' THEN 'San Andreas (UCERF3)' ELSE catalog_name END AS what,

@@ -3,7 +3,7 @@
   "name": "Active faults by net slip rate",
   "metadata": {
     "portolan:collection": "active-faults-harmonized",
-    "description": "Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate is given."
+    "description": "Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more mm/yr (the unit of GEM's contributing guide); faster faults are drawn darker and wider. Grey where no net slip rate is given."
   },
   "sources": {
     "active-faults-harmonized": {

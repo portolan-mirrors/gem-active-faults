@@ -46,8 +46,9 @@ upstream versions, so never join on it. No other dataset in this catalog joins t
 
 ## Traps that give silently wrong answers
 
-- **Units.** GEM states no unit for the slip rates or the seismogenic depths. Treat slip rates
-  as mm/yr and depths as km only as an assumption; the collection guides show the values.
+- **Units.** Slip rates are mm/yr: the attribute tables give no unit, but GEM's contributing
+  guide writes slip rate in mm/yr. No source gives a unit for the seismogenic depths; treat km
+  as an assumption (the harmonized collection's guide shows the values).
 - **Tuples.** Eight columns are `(most-likely, min, max)` strings. Use the parsed
   `<column>_most_likely`, `_min` and `_max` DOUBLE columns, and read `unparsed_tuple_columns`
   for the few values that are not tuples.

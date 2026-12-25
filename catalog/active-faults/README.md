@@ -67,7 +67,7 @@ The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces har
 | Style | What it shows |
 |---|---|
 | Faults by slip type (GEM colours) | Slip type (`slip_type`) in GEM's own colours, from `misc/fault_colors.cpt` in the upstream repository: blue dextral, purple sinistral, red normal and spreading ridges, black reverse, thrust and subduction thrusts, yellow unspecified strike-slip, grey folds. A combined type takes the colour of its first term, as GEM's palette does. Grey also where `slip_type` is empty. |
-| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate is given. |
+| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more mm/yr (the unit of GEM's contributing guide); faster faults are drawn darker and wider. Grey where no net slip rate is given. |
 | Faults by constituent dataset (default) | The constituent dataset each trace comes from (`catalog_name`), one colour each. Where datasets overlap, the colours show which one GEM's harmonization kept (in the harmonized collection) or both (in the compilation). |
 
 ## The tuple columns

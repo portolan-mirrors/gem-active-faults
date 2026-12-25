@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json) · [Source repository](https://github.com/portolan-mirrors/gem-active-faults) · [Report a problem](https://github.com/portolan-mirrors/gem-active-faults/issues) · [Hosting repository](https://source.coop/portolan-mirrors/gem-active-faults)
 
-The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at "∼13,500 faults". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted by this mirror from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no units, and the quality codes have two conflicting definitions.
+The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at "∼13,500 faults". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted by this mirror from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no unit for depths, and the quality codes have two conflicting definitions.
 
 ## What the data shows
 
@@ -67,7 +67,7 @@ More recipes, including faults within 50 km of a city, are in the [agent guide](
 | Style | What it shows |
 |---|---|
 | Faults by slip type (GEM colours) (default) | Slip type (`slip_type`) in GEM's own colours, from `misc/fault_colors.cpt` in the upstream repository: blue dextral, purple sinistral, red normal and spreading ridges, black reverse, thrust and subduction thrusts, yellow unspecified strike-slip, grey folds. A combined type takes the colour of its first term, as GEM's palette does. Grey also where `slip_type` is empty. |
-| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate is given. |
+| Faults by net slip rate | Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more mm/yr (the unit of GEM's contributing guide); faster faults are drawn darker and wider. Grey where no net slip rate is given. |
 | Faults by constituent dataset | The constituent dataset each trace comes from (`catalog_name`), one colour each. Where datasets overlap, the colours show which one GEM's harmonization kept (in the harmonized collection) or both (in the compilation). |
 
 ## The tuple columns
@@ -87,8 +87,8 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 
 ## Known limitations
 
-- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
-  quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
+- GEM states no unit for the seismogenic depths (slip rates are mm/yr only by its
+  contributing guide's wording), and its two definitions of the quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
 - `min` and `max` are not always on either side of the most-likely value, for rake, dip and
   slip rates. A range that wraps across ±180° explains only a few of the rake cases; the rest
   are errors or an undocumented convention in the source. They are copied as published (the
@@ -107,11 +107,11 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 | `catalog_id` | string | Source column. "Global ID" (README), the constituent dataset's prefix and the fault's id in it. Not unique: some ids repeat (see the agent guide). |
 | `catalog_name` | string | Source column. The constituent dataset the trace comes from (the README's "Constituent Datasets" table lists them, under other spellings). |
 | `dip_dir` | string | Source column. "Dip direction" (README): a compass direction (`W`, `NE`, ...), `VERTICAL`/`V`, or a number (an azimuth in degrees, not documented upstream). |
-| `lower_seis_depth` | string | Source column, tuple. "Lower depth of seismic release" (contributing guide). GEM states no unit (see the agent guide). |
+| `lower_seis_depth` | string | Source column, tuple. "Lower depth of seismic release" (contributing guide). GEM states no unit; km is an assumption (see the agent guide). |
 | `name` | string | Source column. The fault's name (the README table: "Name of fault zone"). |
-| `net_slip_rate` | string | Source column, tuple. Net slip rate on the fault. Not in the README table; the README says slip rate fields other than `shortening_rate` are "magnitudes, i.e. are always positive". GEM states no unit (see the agent guide). |
+| `net_slip_rate` | string | Source column, tuple. Net slip rate on the fault. Not in the README table; the README says slip rate fields other than `shortening_rate` are "magnitudes, i.e. are always positive". mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr ("an estimated 0.1 mm/yr slip rate"); see the agent guide. |
 | `slip_type` | string | Source column. "Kinematic type" (README), such as `Reverse`, `Dextral` or `Sinistral-Normal`; a combined type joins two senses with a hyphen. |
-| `upper_seis_depth` | string | Source column, tuple. "Upper depth of seismic release" (contributing guide). GEM states no unit (see the agent guide). |
+| `upper_seis_depth` | string | Source column, tuple. "Upper depth of seismic release" (contributing guide). GEM states no unit; km is an assumption (see the agent guide). |
 | `reference` | string | Source column. "Paper used" (README): the publication behind the trace. |
 | `epistemic_quality` | string | Source column. "Certainty that fault exists here" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". Values in this version: `0` (4), `1` (5,025), `2` (247), `3` (92), empty (8,328). See the agent guide. |
 | `accuracy` | string | Source column, number as text. "Denominator of map scale": the README's example, "a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`". |
@@ -119,10 +119,10 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 | `fs_name` | string | Source column. Not in the README table, whose nearest attribute is `fz_name` ("Name of fault zone"). Values name a larger structure, such as `Denali fault` for the trace `Farewell section`. |
 | `last_movement` | string | Source column. "Date of last earthquake" (README). Free text: a year, or a tuple-like range such as `(,15000,)` whose unit and reference year GEM does not document. Not split. |
 | `downthrown_side_dir` | string | Source column. Not in the README table and undocumented upstream; a compass direction or a number. Compare `downthrown_side_id`. |
-| `vert_sep_rate` | string | Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, "Vertical slip rate"). GEM states no unit (see the agent guide). |
-| `strike_slip_rate` | string | Source column, tuple. "Strike slip rate on fault" (README), stated upstream to be a positive magnitude, although some values are negative (see the agent guide). GEM states no unit (see the agent guide). |
+| `vert_sep_rate` | string | Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, "Vertical slip rate"). mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr ("an estimated 0.1 mm/yr slip rate"); see the agent guide. |
+| `strike_slip_rate` | string | Source column, tuple. "Strike slip rate on fault" (README), stated upstream to be a positive magnitude, although some values are negative (see the agent guide). mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr ("an estimated 0.1 mm/yr slip rate"); see the agent guide. |
 | `exposure_quality` | string | Source column. "How well exposed (visible) fault is" (README). Coded integer, stored as text as in the source. The upstream README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain"; the contributing guide gives another scale, "`0` is well known, `1` less so, and `2` very poorly known". Values in this version: `0` (5), `1` (1,136), `2` (285), `3` (6), empty (12,264). See the agent guide. |
-| `shortening_rate` | string | Source column, tuple. The README: "the horizontal contraction rate (heave) of a fault (such as a GPS measurement); this is not the dip slip rate. Extension across a fault is negative." GEM states no unit (see the agent guide). |
+| `shortening_rate` | string | Source column, tuple. The README: "the horizontal contraction rate (heave) of a fault (such as a GPS measurement); this is not the dip slip rate. Extension across a fault is negative." mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr ("an estimated 0.1 mm/yr slip rate"); see the agent guide. |
 | `notes` | string | Source column. "Any relevant info" (README). |
 | `downthrown_side_id` | string | Source column. "direction of downthrown side" (README). Many rows hold the text `None`. |
 | `average_dip_most_likely` | float64 | Added by this mirror. The most-likely value of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`). |

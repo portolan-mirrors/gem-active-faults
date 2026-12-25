@@ -119,7 +119,15 @@ def main() -> int:
         # statement that is still true of the commit it names.
         pin = PINNED.search(sql)
         if pin and not built.startswith(pin.group(1)):
-            print(f"skip  {path}: claim pinned to {pin.group(1)}, data built from {built[:7]}")
+            # The sync gate (QUERY_PINNED_SKIP_OK=1) lets the update through;
+            # everywhere else, including the weekly docs check, which opens an
+            # issue, a stale pinned claim fails until someone re-measures it.
+            if os.environ.get("QUERY_PINNED_SKIP_OK") == "1":
+                print(f"skip  {path}: claim pinned to {pin.group(1)}, data built from {built[:7]}")
+            else:
+                print(f"FAIL  {path}: claim pinned to {pin.group(1)} but the data is built from "
+                      f"{built[:7]}: re-measure the sentence and its check")
+                failures += 1
             continue
         sql = localise(sql, local, only)
         try:

@@ -86,7 +86,7 @@ TEXT = {
             "[`{short_sha}`]({commit_url}); every "
             "source value is kept and each `(most-likely, min, max)` tuple is also split into "
             "three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you "
-            "query: GEM states no units, and the quality codes have two conflicting "
+            "query: GEM states no unit for depths, and the quality codes have two conflicting "
             "definitions."),
         "keywords": ["harmonized"],
         "more": "More recipes, including faults within 50 km of a city, are in the "
@@ -142,7 +142,9 @@ QUALITY = ("Coded integer, stored as text as in the source. The upstream README:
            "certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the "
            "contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` "
            "very poorly known\". Values in this version: {codes}. See the agent guide.")
-NO_UNIT = "GEM states no unit (see the agent guide)."
+NO_UNIT = "GEM states no unit; km is an assumption (see the agent guide)."
+RATE_UNIT = ("mm/yr: the attribute tables give no unit, but GEM's contributing guide writes "
+             "slip rates in mm/yr (\"an estimated 0.1 mm/yr slip rate\"); see the agent guide.")
 
 COLS = {
     "source_index": "Added by this mirror. The feature's 0-based position in the source "
@@ -164,7 +166,7 @@ COLS = {
     "name": "Source column. The fault's name (the README table: \"Name of fault zone\").",
     "net_slip_rate": "Source column, tuple. Net slip rate on the fault. Not in the README table; "
                      "the README says slip rate fields other than `shortening_rate` are "
-                     "\"magnitudes, i.e. are always positive\". " + NO_UNIT,
+                     "\"magnitudes, i.e. are always positive\". " + RATE_UNIT,
     "slip_type": "Source column. \"Kinematic type\" (README), such as `Reverse`, `Dextral` or "
                  "`Sinistral-Normal`; a combined type joins two senses with a hyphen.",
     "upper_seis_depth": "Source column, tuple. \"Upper depth of seismic release\" "
@@ -184,14 +186,14 @@ COLS = {
     "downthrown_side_dir": "Source column. Not in the README table and undocumented upstream; "
                            "a compass direction or a number. Compare `downthrown_side_id`.",
     "vert_sep_rate": "Source column, tuple. Vertical separation rate (the README table lists "
-                     "`vert_slip_rate`, \"Vertical slip rate\"). " + NO_UNIT,
+                     "`vert_slip_rate`, \"Vertical slip rate\"). " + RATE_UNIT,
     "strike_slip_rate": "Source column, tuple. \"Strike slip rate on fault\" (README), stated "
                         "upstream to be a positive magnitude, although some values are negative "
-                        "(see the agent guide). " + NO_UNIT,
+                        "(see the agent guide). " + RATE_UNIT,
     "exposure_quality": "Source column. \"How well exposed (visible) fault is\" (README). " + QUALITY,
     "shortening_rate": "Source column, tuple. The README: \"the horizontal contraction rate "
                        "(heave) of a fault (such as a GPS measurement); this is not the dip "
-                       "slip rate. Extension across a fault is negative.\" " + NO_UNIT,
+                       "slip rate. Extension across a fault is negative.\" " + RATE_UNIT,
     "notes": "Source column. \"Any relevant info\" (README).",
     "downthrown_side_id": "Source column. \"direction of downthrown side\" (README). Many rows "
                           "hold the text `None`.",
@@ -384,7 +386,7 @@ def styles(cid: str, rep: dict) -> list[tuple[str, str, str, dict]]:
                  1, 1, 2, 5, 3.2]]
     rate_desc = ("Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from "
                  "`net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 "
-                 "or more, in GEM's unstated unit (see the agent guide); faster faults are drawn "
+                 "or more mm/yr (the unit of GEM's contributing guide); faster faults are drawn "
                  "darker and wider. Grey where no net slip rate is given.")
     names = [n for n, _c in r["catalog_names"] if n]
     if len(names) > len(SOURCE_COLOURS):
@@ -617,8 +619,8 @@ def tuple_section(cid: str, tup: str) -> str:
 
 def limitations(cid: str) -> str:
     if cid == "active-faults-harmonized":
-        return """- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
-  quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
+        return """- GEM states no unit for the seismogenic depths (slip rates are mm/yr only by its
+  contributing guide's wording), and its two definitions of the quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
 - `min` and `max` are not always on either side of the most-likely value, for rake, dip and
   slip rates. A range that wraps across ±180° explains only a few of the rake cases; the rest
   are errors or an undocumented convention in the source. They are copied as published (the
