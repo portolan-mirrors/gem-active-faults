@@ -520,8 +520,9 @@ def citation_block(up: dict) -> str:
         return text + (f" The newest release, {last['tag']} ({last['published_at'][:10]}), is "
                        "older than the commit mirrored here, so cite the article and the "
                        "commit.\n")
-    return text + (f" The newest release is {last['tag']} ({last['published_at'][:10]}); cite "
-                   "the article, and the release that matches the commit mirrored here.\n")
+    return text + (f" The newest release, {last['tag']} ({last['published_at'][:10]}), was "
+                   "published after the commit mirrored here, so it may hold other data; cite "
+                   "the article and the commit.\n")
 
 
 def provenance(cid: str, rep: dict, up: dict) -> str:

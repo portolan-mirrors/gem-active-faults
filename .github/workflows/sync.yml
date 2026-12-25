@@ -176,8 +176,8 @@ jobs:
 
       # A commit that landed on main during the rebuild would make the commit
       # job's push fail after the upload, leaving the bucket ahead of git.
-      # Upload only from the tip of main; otherwise fail, and the next run
-      # (or a re-run) starts from the new tip.
+      # Upload only from the tip of main; otherwise fail. A re-run of this run
+      # keeps the old commit and fails here again: start a new run on main.
       - name: Check this commit is still the tip of main
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
         env:
@@ -186,7 +186,7 @@ jobs:
         run: |
           tip=$(gh api "repos/$REPO/commits/main" --jq .sha)
           if [ "$tip" != "$GITHUB_SHA" ]; then
-            echo "::error::main moved to $tip during the sync (run is for $GITHUB_SHA); not uploading. Re-run the sync."
+            echo "::error::main moved to $tip during the sync (run is for $GITHUB_SHA); not uploading. Start a new Sync run on main (Run workflow); re-running this run keeps the old commit."
             exit 1
           fi
 
@@ -230,6 +230,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -249,11 +250,21 @@ jobs:
           # A commit that reached main after the upload check: rebase onto it
           # (the sync touches only generated files, so a conflict is real and
           # fails the job, which opens the issue).
+          pushed=false
           for i in 1 2 3; do
-            git push origin HEAD:main && exit 0
+            if git push origin HEAD:main; then pushed=true; break; fi
             git fetch origin main && git rebase origin/main || exit 1
           done
-          exit 1
+          [ "$pushed" = true ] || exit 1
+
+      # A push with GITHUB_TOKEN starts no push-triggered workflow, and a
+      # commit rebased under the sync commit had its own publish run skipped
+      # (main had moved on). Publish main explicitly: publish.py uploads only
+      # what differs, so this is a no-op when the sync already published it.
+      - name: Publish main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main --repo "${{ github.repository }}"
 
   report:
     needs: [probe, rebuild, commit]
