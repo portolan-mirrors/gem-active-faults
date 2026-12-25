@@ -1,0 +1,957 @@
+{
+ "active-faults": {
+  "bbox": [
+   -180.0,
+   -66.163,
+   179.999999,
+   86.805
+  ],
+  "catalog_names": [
+   [
+    "Bird 2003",
+    4492
+   ],
+   [
+    "GEM Faulted Earth",
+    4069
+   ],
+   [
+    "SHARE",
+    1128
+   ],
+   [
+    "HimaTibetMap",
+    940
+   ],
+   [
+    "EMME",
+    778
+   ],
+   [
+    "Litchfield_NZ_2013",
+    635
+   ],
+   [
+    "EOS_SE_Asia",
+    545
+   ],
+   [
+    "Active Tectonics of the Andes",
+    519
+   ],
+   [
+    "Macgregor_AfricaFaults",
+    484
+   ],
+   [
+    "SARA",
+    437
+   ],
+   [
+    "AUS_FSD",
+    379
+   ],
+   [
+    "UCERF3",
+    350
+   ],
+   [
+    "USGS Hazfaults 2014",
+    297
+   ],
+   [
+    "GEM_NE_Asia",
+    291
+   ],
+   [
+    "GEM_Central_Am_Carib",
+    259
+   ],
+   [
+    "Villegas Mexico",
+    228
+   ],
+   [
+    "GEM_N_Africa",
+    136
+   ],
+   [
+    "philippines",
+    116
+   ],
+   [
+    "SMSSD",
+    74
+   ],
+   [
+    "Shyu Taiwan",
+    38
+   ]
+  ],
+  "columns": [
+   [
+    "source_index",
+    "INTEGER"
+   ],
+   [
+    "average_dip",
+    "VARCHAR"
+   ],
+   [
+    "average_rake",
+    "VARCHAR"
+   ],
+   [
+    "catalog_id",
+    "VARCHAR"
+   ],
+   [
+    "catalog_name",
+    "VARCHAR"
+   ],
+   [
+    "dip_dir",
+    "VARCHAR"
+   ],
+   [
+    "lower_seis_depth",
+    "VARCHAR"
+   ],
+   [
+    "name",
+    "VARCHAR"
+   ],
+   [
+    "net_slip_rate",
+    "VARCHAR"
+   ],
+   [
+    "slip_type",
+    "VARCHAR"
+   ],
+   [
+    "upper_seis_depth",
+    "VARCHAR"
+   ],
+   [
+    "reference",
+    "VARCHAR"
+   ],
+   [
+    "epistemic_quality",
+    "VARCHAR"
+   ],
+   [
+    "accuracy",
+    "VARCHAR"
+   ],
+   [
+    "activity_confidence",
+    "VARCHAR"
+   ],
+   [
+    "fs_name",
+    "VARCHAR"
+   ],
+   [
+    "last_movement",
+    "VARCHAR"
+   ],
+   [
+    "downthrown_side_dir",
+    "VARCHAR"
+   ],
+   [
+    "vert_sep_rate",
+    "VARCHAR"
+   ],
+   [
+    "strike_slip_rate",
+    "VARCHAR"
+   ],
+   [
+    "exposure_quality",
+    "VARCHAR"
+   ],
+   [
+    "shortening_rate",
+    "VARCHAR"
+   ],
+   [
+    "notes",
+    "VARCHAR"
+   ],
+   [
+    "downthrown_side_id",
+    "VARCHAR"
+   ],
+   [
+    "average_dip_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "average_dip_min",
+    "DOUBLE"
+   ],
+   [
+    "average_dip_max",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_min",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_max",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_min",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_max",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_min",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_max",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "unparsed_tuple_columns",
+    "VARCHAR[]"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "geometry_types": [
+   "LineString",
+   "LineString Z"
+  ],
+  "net_slip_rate_classes": {
+   "ge_0.1": 10345,
+   "ge_1": 7543,
+   "ge_10": 4163,
+   "ge_5": 5092,
+   "none": 4781
+  },
+  "row_hash": "148969433482247194568038:16195",
+  "rows": 16195,
+  "rows_with_z": 240,
+  "slip_types": [
+   [
+    "Reverse",
+    2960
+   ],
+   [
+    "Normal",
+    2874
+   ],
+   [
+    "Spreading_Ridge",
+    1876
+   ],
+   [
+    "Subduction_Thrust",
+    1499
+   ],
+   [
+    "Dextral",
+    1226
+   ],
+   [
+    null,
+    1183
+   ],
+   [
+    "Sinistral",
+    1001
+   ],
+   [
+    "Dextral_Transform",
+    581
+   ],
+   [
+    "Sinistral_Transform",
+    581
+   ],
+   [
+    "Strike-Slip",
+    575
+   ],
+   [
+    "Reverse-Strike-Slip",
+    406
+   ],
+   [
+    "Dextral-Reverse",
+    369
+   ],
+   [
+    "Anticline",
+    312
+   ],
+   [
+    "Dextral-Normal",
+    222
+   ],
+   [
+    "Sinistral-Reverse",
+    176
+   ],
+   [
+    "Sinistral-Normal",
+    164
+   ],
+   [
+    "Reverse-Dextral",
+    98
+   ],
+   [
+    "Normal-Dextral",
+    35
+   ],
+   [
+    "Reverse-Sinistral",
+    26
+   ],
+   [
+    "Normal-Sinistral",
+    18
+   ],
+   [
+    "Syncline",
+    9
+   ],
+   [
+    "Normal-Strike-Slip",
+    2
+   ],
+   [
+    "Blind Thrust",
+    1
+   ],
+   [
+    "Dextral-Oblique",
+    1
+   ]
+  ],
+  "source": {
+   "blob": "f7a62707792e2b6d99412108bf1496d45bad51f7",
+   "last_commit": "850fd05b48841eb806d61a37043b5567f5bb99dd",
+   "last_commit_date": "2021-06-24T16:48:23Z",
+   "path": "geojson/gem_active_faults.geojson",
+   "sha256": "603513086b4693de6008e3444959995c34683b30dac291856340522a76d8505e",
+   "size": 12302802
+  },
+  "tile_columns": [
+   "source_index",
+   "catalog_id",
+   "catalog_name",
+   "name",
+   "fs_name",
+   "slip_type",
+   "dip_dir",
+   "average_dip",
+   "net_slip_rate",
+   "net_slip_rate_most_likely",
+   "average_dip_most_likely"
+  ],
+  "tippecanoe": [
+   "-Z0",
+   "-z10",
+   "--no-feature-limit",
+   "--no-tile-size-limit"
+  ],
+  "tuples": {
+   "average_dip": {
+    "parsed": 6354,
+    "unparsed": 2,
+    "values": 6356
+   },
+   "average_rake": {
+    "parsed": 3492,
+    "unparsed": 0,
+    "values": 3505
+   },
+   "lower_seis_depth": {
+    "parsed": 3805,
+    "unparsed": 0,
+    "values": 3835
+   },
+   "net_slip_rate": {
+    "parsed": 11414,
+    "unparsed": 1,
+    "values": 11716
+   },
+   "shortening_rate": {
+    "parsed": 4560,
+    "unparsed": 4,
+    "values": 4615
+   },
+   "strike_slip_rate": {
+    "parsed": 4554,
+    "unparsed": 0,
+    "values": 4648
+   },
+   "upper_seis_depth": {
+    "parsed": 7315,
+    "unparsed": 0,
+    "values": 7345
+   },
+   "vert_sep_rate": {
+    "parsed": 195,
+    "unparsed": 0,
+    "values": 195
+   }
+  }
+ },
+ "active-faults-harmonized": {
+  "bbox": [
+   -180.0,
+   -66.163,
+   179.999999,
+   86.805
+  ],
+  "catalog_names": [
+   [
+    "Bird 2003",
+    4083
+   ],
+   [
+    "GEM Faulted Earth",
+    2740
+   ],
+   [
+    "HimaTibetMap",
+    842
+   ],
+   [
+    "EMME",
+    778
+   ],
+   [
+    "Litchfield_NZ_2013",
+    635
+   ],
+   [
+    "SHARE",
+    627
+   ],
+   [
+    "EOS_SE_Asia",
+    532
+   ],
+   [
+    "Macgregor_AfricaFaults",
+    462
+   ],
+   [
+    "SARA",
+    437
+   ],
+   [
+    "Active Tectonics of the Andes",
+    395
+   ],
+   [
+    "AUS_FSD",
+    379
+   ],
+   [
+    "UCERF3",
+    350
+   ],
+   [
+    "USGS Hazfaults 2014",
+    294
+   ],
+   [
+    "GEM_NE_Asia",
+    291
+   ],
+   [
+    "GEM_Central_Am_Carib",
+    259
+   ],
+   [
+    "Villegas Mexico",
+    228
+   ],
+   [
+    "GEM_N_Africa",
+    136
+   ],
+   [
+    "philippines",
+    116
+   ],
+   [
+    "SMSSD",
+    74
+   ],
+   [
+    "Shyu Taiwan",
+    38
+   ]
+  ],
+  "columns": [
+   [
+    "source_index",
+    "INTEGER"
+   ],
+   [
+    "average_dip",
+    "VARCHAR"
+   ],
+   [
+    "average_rake",
+    "VARCHAR"
+   ],
+   [
+    "catalog_id",
+    "VARCHAR"
+   ],
+   [
+    "catalog_name",
+    "VARCHAR"
+   ],
+   [
+    "dip_dir",
+    "VARCHAR"
+   ],
+   [
+    "lower_seis_depth",
+    "VARCHAR"
+   ],
+   [
+    "name",
+    "VARCHAR"
+   ],
+   [
+    "net_slip_rate",
+    "VARCHAR"
+   ],
+   [
+    "slip_type",
+    "VARCHAR"
+   ],
+   [
+    "upper_seis_depth",
+    "VARCHAR"
+   ],
+   [
+    "reference",
+    "VARCHAR"
+   ],
+   [
+    "epistemic_quality",
+    "VARCHAR"
+   ],
+   [
+    "accuracy",
+    "VARCHAR"
+   ],
+   [
+    "activity_confidence",
+    "VARCHAR"
+   ],
+   [
+    "fs_name",
+    "VARCHAR"
+   ],
+   [
+    "last_movement",
+    "VARCHAR"
+   ],
+   [
+    "downthrown_side_dir",
+    "VARCHAR"
+   ],
+   [
+    "vert_sep_rate",
+    "VARCHAR"
+   ],
+   [
+    "strike_slip_rate",
+    "VARCHAR"
+   ],
+   [
+    "exposure_quality",
+    "VARCHAR"
+   ],
+   [
+    "shortening_rate",
+    "VARCHAR"
+   ],
+   [
+    "notes",
+    "VARCHAR"
+   ],
+   [
+    "downthrown_side_id",
+    "VARCHAR"
+   ],
+   [
+    "average_dip_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "average_dip_min",
+    "DOUBLE"
+   ],
+   [
+    "average_dip_max",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_min",
+    "DOUBLE"
+   ],
+   [
+    "average_rake_max",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_min",
+    "DOUBLE"
+   ],
+   [
+    "upper_seis_depth_max",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_min",
+    "DOUBLE"
+   ],
+   [
+    "lower_seis_depth_max",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "net_slip_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "strike_slip_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "shortening_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_most_likely",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_min",
+    "DOUBLE"
+   ],
+   [
+    "vert_sep_rate_max",
+    "DOUBLE"
+   ],
+   [
+    "unparsed_tuple_columns",
+    "VARCHAR[]"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "geometry_types": [
+   "LineString",
+   "LineString Z"
+  ],
+  "net_slip_rate_classes": {
+   "ge_0.1": 9422,
+   "ge_1": 6764,
+   "ge_10": 3733,
+   "ge_5": 4596,
+   "none": 3554
+  },
+  "row_hash": "125856224743342901934670:13696",
+  "rows": 13696,
+  "rows_with_z": 240,
+  "slip_types": [
+   [
+    "Normal",
+    2716
+   ],
+   [
+    "Reverse",
+    2558
+   ],
+   [
+    "Spreading_Ridge",
+    1853
+   ],
+   [
+    "Subduction_Thrust",
+    1181
+   ],
+   [
+    "Dextral",
+    1064
+   ],
+   [
+    "Sinistral",
+    826
+   ],
+   [
+    "Strike-Slip",
+    574
+   ],
+   [
+    "Dextral_Transform",
+    561
+   ],
+   [
+    "Sinistral_Transform",
+    533
+   ],
+   [
+    "Reverse-Strike-Slip",
+    406
+   ],
+   [
+    null,
+    319
+   ],
+   [
+    "Anticline",
+    293
+   ],
+   [
+    "Dextral-Reverse",
+    190
+   ],
+   [
+    "Dextral-Normal",
+    170
+   ],
+   [
+    "Sinistral-Reverse",
+    147
+   ],
+   [
+    "Sinistral-Normal",
+    115
+   ],
+   [
+    "Reverse-Dextral",
+    98
+   ],
+   [
+    "Normal-Dextral",
+    35
+   ],
+   [
+    "Reverse-Sinistral",
+    26
+   ],
+   [
+    "Normal-Sinistral",
+    18
+   ],
+   [
+    "Syncline",
+    9
+   ],
+   [
+    "Normal-Strike-Slip",
+    2
+   ],
+   [
+    "Blind Thrust",
+    1
+   ],
+   [
+    "Dextral-Oblique",
+    1
+   ]
+  ],
+  "source": {
+   "blob": "fb164770b529695544fa864abe2cc9dd8aa5793d",
+   "last_commit": "850fd05b48841eb806d61a37043b5567f5bb99dd",
+   "last_commit_date": "2021-06-24T16:48:23Z",
+   "path": "geojson/gem_active_faults_harmonized.geojson",
+   "sha256": "37babb516edfac22b5ae91744495d8546b3ae4676b4d4f68cc77da8222df20e1",
+   "size": 10622730
+  },
+  "tile_columns": [
+   "source_index",
+   "catalog_id",
+   "catalog_name",
+   "name",
+   "fs_name",
+   "slip_type",
+   "dip_dir",
+   "average_dip",
+   "net_slip_rate",
+   "net_slip_rate_most_likely",
+   "average_dip_most_likely"
+  ],
+  "tippecanoe": [
+   "-Z0",
+   "-z10",
+   "--no-feature-limit",
+   "--no-tile-size-limit"
+  ],
+  "tuples": {
+   "average_dip": {
+    "parsed": 5482,
+    "unparsed": 2,
+    "values": 5484
+   },
+   "average_rake": {
+    "parsed": 2978,
+    "unparsed": 0,
+    "values": 2991
+   },
+   "lower_seis_depth": {
+    "parsed": 3291,
+    "unparsed": 0,
+    "values": 3321
+   },
+   "net_slip_rate": {
+    "parsed": 10142,
+    "unparsed": 1,
+    "values": 10405
+   },
+   "shortening_rate": {
+    "parsed": 4150,
+    "unparsed": 4,
+    "values": 4205
+   },
+   "strike_slip_rate": {
+    "parsed": 4143,
+    "unparsed": 0,
+    "values": 4235
+   },
+   "upper_seis_depth": {
+    "parsed": 5472,
+    "unparsed": 0,
+    "values": 5502
+   },
+   "vert_sep_rate": {
+    "parsed": 195,
+    "unparsed": 0,
+    "values": 195
+   }
+  }
+ },
+ "commit": "56816508ad92fd6846dad1163b1c8c01376a2cd1"
+}

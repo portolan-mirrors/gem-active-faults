@@ -1,0 +1,39 @@
+{
+ "head": "56816508ad92fd6846dad1163b1c8c01376a2cd1",
+ "head_date": "2021-06-24T16:52:24Z",
+ "license": "CC-BY-SA-4.0",
+ "pushed_at": "2021-06-24T16:52:52Z",
+ "releases": [
+  {
+   "tag": "0.9",
+   "published_at": "2018-08-27T21:40:17Z"
+  },
+  {
+   "tag": "2019.0",
+   "published_at": "2019-08-23T21:20:49Z"
+  }
+ ],
+ "watched": [
+  "geojson/gem_active_faults.geojson",
+  "geojson/gem_active_faults_harmonized.geojson"
+ ],
+ "files": {
+  "geojson/gem_active_faults_harmonized.geojson": {
+   "blob": "fb164770b529695544fa864abe2cc9dd8aa5793d",
+   "size": 10622730,
+   "last_commit": "850fd05b48841eb806d61a37043b5567f5bb99dd",
+   "last_commit_date": "2021-06-24T16:48:23Z"
+  },
+  "geojson/gem_active_faults.geojson": {
+   "blob": "f7a62707792e2b6d99412108bf1496d45bad51f7",
+   "size": 12302802,
+   "last_commit": "850fd05b48841eb806d61a37043b5567f5bb99dd",
+   "last_commit_date": "2021-06-24T16:48:23Z"
+  }
+ },
+ "commit": "56816508ad92fd6846dad1163b1c8c01376a2cd1",
+ "commit_date": "2021-06-24T16:52:24Z",
+ "checked": "2026-12-25T03:25:51Z",
+ "synced": "2026-12-25T03:25:51Z",
+ "data_synced": "2026-12-25T03:25:51Z"
+}
