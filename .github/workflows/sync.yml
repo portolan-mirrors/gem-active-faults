@@ -150,15 +150,17 @@ jobs:
           CI_LIGHT: "1"
           CHANGED: ${{ steps.sync.outputs.changed }}
           COLLECTIONS: ${{ steps.sync.outputs.collections }}
+          # A claim pinned to an older commit is skipped in this gate (data or
+          # metadata sync), so the update is published; the weekly docs check
+          # then fails on it and opens an issue to re-measure it.
+          QUERY_PINNED_SKIP_OK: "1"
         run: |
           python3 tests/run_all.py
           if [ "$CHANGED" = "true" ]; then
             # The rebuilt collections are read from the local build.
             LAYOUT_DATA_DIR="$RUNNER_TEMP/work/sync/publish" python3 tests/test_layout.py
-            # A claim pinned to the old commit is skipped here, so the update is
-            # published; the weekly docs check then fails on it and opens an issue.
             QUERY_DATA_DIR="$RUNNER_TEMP/work/sync/publish" QUERY_LOCAL_COLLECTIONS="$COLLECTIONS" \
-              QUERY_PINNED_SKIP_OK=1 python3 tests/test_queries.py
+              python3 tests/test_queries.py
           else
             python3 tests/test_queries.py
           fi
