@@ -41,12 +41,13 @@ Traces per constituent dataset (`catalog_name`), measured at build time:
 
 ## Quickstart
 
-DuckDB, straight from the bucket. The five fastest-slipping faults:
+DuckDB, straight from the bucket. The five fastest-slipping mapped faults (the
+`Bird 2003` plate-boundary model left out, since its segments are unnamed plate boundaries):
 
 ```sql
 SELECT name, catalog_name, slip_type, net_slip_rate
 FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')
-WHERE net_slip_rate_most_likely IS NOT NULL
+WHERE net_slip_rate_most_likely IS NOT NULL AND catalog_name <> 'Bird 2003'
 ORDER BY net_slip_rate_most_likely DESC
 LIMIT 5;
 ```
@@ -73,7 +74,7 @@ More recipes, including faults within 50 km of a city, are in the [agent guide](
 
 Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them. Each is kept, and split into `<column>_most_likely`, `<column>_min` and `<column>_max` (DOUBLE). A part that is empty, `NA`, `nan` or `None` becomes null. A value that is not a three-part tuple (free text, a missing parenthesis, two parts) gives three nulls and is named in `unparsed_tuple_columns`. Counts at build time:
 
-| Column | Non-empty values | Parsed with a number | Not a tuple |
+| Column | Non-empty text (placeholders such as `None` included) | Parsed with a number | Not a tuple |
 |---|---|---|---|
 | `average_dip` | 5,484 | 5,482 | 2 |
 | `average_rake` | 2,991 | 2,978 | 0 |
@@ -88,8 +89,10 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 
 - GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
   quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
-- `min` and `max` are not always on either side of the most-likely value (rake wraps around
-  ±180°, and a few dips are out of order). They are copied as published.
+- `min` and `max` are not always on either side of the most-likely value, for rake, dip and
+  slip rates. A range that wraps across ±180° explains only a few of the rake cases; the rest
+  are errors or an undocumented convention in the source. They are copied as published (the
+  [agent guide](AGENTS.md) counts them).
 - The upstream schema differs from the README's attribute table: `average_dip`, `net_slip_rate`,
   `vert_sep_rate`, `fs_name`, `downthrown_side_dir` and `catalog_name` are not in it.
 - `catalog_id` is not unique.
@@ -99,7 +102,7 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 | Column | Type | Description |
 |---|---|---|
 | `source_index` | int32 | Added by this mirror. The feature's 0-based position in the source GeoJSON. Unique within this version; not stable across upstream versions. |
-| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, "Dip"); values run from 0 to 90, degrees from horizontal by the usual convention. |
+| `average_dip` | string | Source column, tuple. Dip of the fault (the README table calls it `dip`, "Dip"), degrees from horizontal by the usual convention, so 0 to 90; a few source maximums exceed 90 and are copied as published. |
 | `average_rake` | string | Source column, tuple. "Slip rake of fault", degrees; the README: "`Rake` is in Aki-Richards convention". |
 | `catalog_id` | string | Source column. "Global ID" (README), the constituent dataset's prefix and the fault's id in it. Not unique: some ids repeat (see the agent guide). |
 | `catalog_name` | string | Source column. The constituent dataset the trace comes from (the README's "Constituent Datasets" table lists them, under other spellings). |
@@ -158,10 +161,5 @@ Eight columns hold `(most-likely, min, max)` tuples as text, as GEM writes them.
 
 ## License and citation
 
-License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Credit GEM with the citation below.
-
-Cite the database as GEM asks (upstream README, "Citation"):
-
-> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182.
-
-The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the article and the commit.
+CC BY-SA 4.0, share-alike, like the whole catalog: see the root README's
+[license and citation](../README.md#license-and-citation) for the terms and GEM's citation.

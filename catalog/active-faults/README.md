@@ -74,7 +74,7 @@ The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces har
 
 Split as in the harmonized collection ([how](../active-faults-harmonized/README.md#the-tuple-columns)). The removed traces add values the harmonized file lacks; counts at build time:
 
-| Column | Non-empty values | Parsed with a number | Not a tuple |
+| Column | Non-empty text (placeholders such as `None` included) | Parsed with a number | Not a tuple |
 |---|---|---|---|
 | `average_dip` | 6,356 | 6,354 | 2 |
 | `average_rake` | 3,505 | 3,492 | 0 |
@@ -108,10 +108,5 @@ The same 51 columns as the harmonized collection, with the same meanings: see [i
 
 ## License and citation
 
-License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Credit GEM with the citation below.
-
-Cite the database as GEM asks (upstream README, "Citation"):
-
-> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182.
-
-The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases are archived on Zenodo under the concept DOI [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387). The newest release, 2019.0 (2019-08-23), is older than the commit mirrored here, so cite the article and the commit.
+CC BY-SA 4.0, share-alike, like the whole catalog: see the root README's
+[license and citation](../README.md#license-and-citation) for the terms and GEM's citation.

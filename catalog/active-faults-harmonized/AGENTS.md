@@ -47,8 +47,8 @@ widen them toward the poles. A trace is one row however long it is, so a long fa
 
 The README and the contributing guide give no unit for any slip rate or for the seismogenic
 depths. The values look like mm/yr and km: the fastest net slip rates belong to `Bird 2003`
-plate boundaries, and the UCERF3 San Andreas traces carry most-likely rates up to about 30. Treat mm/yr and km
-as an assumption, and say so in any result you report.
+plate boundaries, and the UCERF3 San Andreas traces carry most-likely rates up to about 30. Treat mm/yr
+and km as an assumption, and say so in any result you report.
 
 ```sql
 SELECT CASE WHEN name LIKE 'San Andreas%' THEN 'San Andreas (UCERF3)' ELSE catalog_name END AS what,
@@ -58,6 +58,8 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/a
 WHERE name LIKE 'San Andreas%' OR catalog_name = 'Bird 2003'
 GROUP BY 1 ORDER BY 1;
 ```
+
+<!-- claim-check: /* pinned: 5681650 */ SELECT max(net_slip_rate_most_likely) AS fastest FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE name LIKE 'San Andreas%' HAVING max(net_slip_rate_most_likely) NOT BETWEEN 29 AND 31.5 -->
 
 ## The tuples
 
@@ -76,9 +78,11 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/a
 WHERE unparsed_tuple_columns IS NOT NULL;
 ```
 
-- `min` and `max` do not always bracket the most-likely value. For rake this is expected (rake
-  is an angle from −180° to 180°, so a range can wrap); for a few dips and slip rates it is a
-  source error. They are copied as published:
+- `min` and `max` do not always bracket the most-likely value. Rake is an angle from −180° to
+  180°, so a range can wrap, but on commit `5681650` a wrap (`min` > `max` with the most-likely
+  value past either end) explains only 3 of the 88 rake cases. The rest, such as
+  `(-90,-80,-70)` (27 `Litchfield_NZ_2013` rows) and `(0,170,-170)`, are errors or a convention
+  GEM does not document, as are the dip and slip-rate cases. They are copied as published:
 
 ```sql
 SELECT count(*) FILTER (WHERE average_rake_min > average_rake_most_likely
@@ -89,6 +93,8 @@ SELECT count(*) FILTER (WHERE average_rake_min > average_rake_most_likely
                            OR net_slip_rate_max < net_slip_rate_most_likely) AS net_slip_rate
 FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet');
 ```
+
+<!-- claim-check: /* pinned: 5681650 */ SELECT count(*) FILTER (WHERE average_rake_min > average_rake_max AND (average_rake_most_likely >= average_rake_min OR average_rake_most_likely <= average_rake_max)) AS wraps, count(*) AS rake_cases, count(*) FILTER (WHERE average_rake = '(-90,-80,-70)' AND catalog_name = 'Litchfield_NZ_2013') AS litchfield FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') WHERE average_rake_min > average_rake_most_likely OR average_rake_max < average_rake_most_likely HAVING NOT (count(*) FILTER (WHERE average_rake_min > average_rake_max AND (average_rake_most_likely >= average_rake_min OR average_rake_most_likely <= average_rake_max)) = 3 AND count(*) = 88 AND count(*) FILTER (WHERE average_rake = '(-90,-80,-70)' AND catalog_name = 'Litchfield_NZ_2013') = 27) -->
 
 - Signs. The README says all slip rate fields except `shortening_rate` "are in magnitudes, i.e.
   are always positive". `net_slip_rate` is. `strike_slip_rate` is negative on many traces, all
@@ -105,7 +111,7 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/a
 
 `activity_confidence`, `epistemic_quality` and `exposure_quality` are integers stored as text.
 The README: "`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain". The
-contributing guide, quoting GEM's blog: "`0` is well known, `1` less so, and `2` very poorly
+contributing guide: "`0` is well known, `1` less so, and `2` very poorly
 known". On commit `5681650`, `epistemic_quality` and `exposure_quality` hold `0`, `1`, `2` and `3`, so neither scale
 covers every value; `activity_confidence` holds only `1` and `2`. Rank lower as more certain under
 both; do not map a code to a fixed word. The values per column are in each column's

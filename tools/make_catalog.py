@@ -148,8 +148,8 @@ COLS = {
     "source_index": "Added by this mirror. The feature's 0-based position in the source "
                     "GeoJSON. Unique within this version; not stable across upstream versions.",
     "average_dip": "Source column, tuple. Dip of the fault (the README table calls it `dip`, "
-                   "\"Dip\"); values run from 0 to 90, degrees from horizontal by the usual "
-                   "convention.",
+                   "\"Dip\"), degrees from horizontal by the usual convention, so 0 to 90; a "
+                   "few source maximums exceed 90 and are copied as published.",
     "average_rake": "Source column, tuple. \"Slip rake of fault\", degrees; the README: "
                     "\"`Rake` is in Aki-Richards convention\".",
     "catalog_id": "Source column. \"Global ID\" (README), the constituent dataset's prefix and "
@@ -570,12 +570,13 @@ def datasets_section(cid: str, rep: dict) -> str:
 
 def quickstart(cid: str, data: str) -> str:
     if cid == "active-faults-harmonized":
-        return f"""DuckDB, straight from the bucket. The five fastest-slipping faults:
+        return f"""DuckDB, straight from the bucket. The five fastest-slipping mapped faults (the
+`Bird 2003` plate-boundary model left out, since its segments are unnamed plate boundaries):
 
 ```sql
 SELECT name, catalog_name, slip_type, net_slip_rate
 FROM read_parquet('{data}')
-WHERE net_slip_rate_most_likely IS NOT NULL
+WHERE net_slip_rate_most_likely IS NOT NULL AND catalog_name <> 'Bird 2003'
 ORDER BY net_slip_rate_most_likely DESC
 LIMIT 5;
 ```"""
@@ -596,7 +597,8 @@ HARM_README = "../active-faults-harmonized/README.md"
 
 
 def tuple_section(cid: str, tup: str) -> str:
-    table = ("| Column | Non-empty values | Parsed with a number | Not a tuple |\n"
+    table = ("| Column | Non-empty text (placeholders such as `None` included) | Parsed with a number "
+             "| Not a tuple |\n"
              "|---|---|---|---|\n" + tup)
     if cid == "active-faults-harmonized":
         return ("## The tuple columns\n\n"
@@ -616,8 +618,10 @@ def limitations(cid: str) -> str:
     if cid == "active-faults-harmonized":
         return """- GEM states no unit for slip rates or seismogenic depths, and its two definitions of the
   quality codes conflict. The [agent guide](AGENTS.md) gives what the values show.
-- `min` and `max` are not always on either side of the most-likely value (rake wraps around
-  ±180°, and a few dips are out of order). They are copied as published.
+- `min` and `max` are not always on either side of the most-likely value, for rake, dip and
+  slip rates. A range that wraps across ±180° explains only a few of the rake cases; the rest
+  are errors or an undocumented convention in the source. They are copied as published (the
+  [agent guide](AGENTS.md) counts them).
 - The upstream schema differs from the README's attribute table: `average_dip`, `net_slip_rate`,
   `vert_sep_rate`, `fs_name`, `downthrown_side_dir` and `catalog_name` are not in it.
 - `catalog_id` is not unique."""
@@ -703,9 +707,8 @@ Canada, and a few other regions" (upstream README).
 {provenance(cid, rep, up)}
 ## License and citation
 
-License: {SHARE_ALIKE}
-
-{citation_block(up)}"""
+CC BY-SA 4.0, share-alike, like the whole catalog: see the root README's
+[license and citation](../README.md#license-and-citation) for the terms and GEM's citation."""
 
 
 def root(colls: list[dict], rep: dict, up: dict) -> None:
