@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Active faults by constituent dataset",
+  "metadata": {
+    "portolan:collection": "active-faults",
+    "description": "The constituent dataset each trace comes from (`catalog_name`), one colour each. Where datasets overlap, the colours show which one GEM's harmonization kept (in the harmonized collection) or both (in the compilation)."
+  },
+  "sources": {
+    "active-faults": {
+      "type": "vector",
+      "url": "pmtiles://../active-faults.pmtiles",
+      "attribution": "GEM Global Active Faults Database, Styron and Pagani (2020), GEM Foundation, CC BY-SA 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "faults",
+      "type": "line",
+      "source": "active-faults",
+      "source-layer": "active-faults",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "catalog_name"
+          ],
+          "Bird 2003",
+          "#1f77b4",
+          "GEM Faulted Earth",
+          "#ff7f0e",
+          "SHARE",
+          "#2ca02c",
+          "HimaTibetMap",
+          "#d62728",
+          "EMME",
+          "#9467bd",
+          "Litchfield_NZ_2013",
+          "#8c564b",
+          "EOS_SE_Asia",
+          "#e377c2",
+          "Active Tectonics of the Andes",
+          "#7f7f7f",
+          "Macgregor_AfricaFaults",
+          "#bcbd22",
+          "SARA",
+          "#17becf",
+          "AUS_FSD",
+          "#aec7e8",
+          "UCERF3",
+          "#ffbb78",
+          "USGS Hazfaults 2014",
+          "#98df8a",
+          "GEM_NE_Asia",
+          "#ff9896",
+          "GEM_Central_Am_Carib",
+          "#c5b0d5",
+          "Villegas Mexico",
+          "#c49c94",
+          "GEM_N_Africa",
+          "#f7b6d2",
+          "philippines",
+          "#393b79",
+          "SMSSD",
+          "#dbdb8d",
+          "Shyu Taiwan",
+          "#9edae5",
+          "#000000"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.7,
+          4,
+          1.1,
+          8,
+          1.8,
+          12,
+          2.6
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

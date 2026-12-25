@@ -1,37 +1,72 @@
-# AGENTS.md — Example Catalog
+# Agent guide: GEM Global Active Faults Database
 
-Guidance for AI agents and automated clients working with this catalog.
+Every claim here is quoted from a source or measured from the data with the query beside it. The
+sources are GEM's [README](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/README.md)
+and [contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md),
+and the article [Styron and Pagani (2020)](https://doi.org/10.1177/8755293020944182).
 
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Root: `https://data.source.coop/portolan-mirrors/gem-active-faults/catalog.json`.
 
-## What this catalog holds
+## Which collection
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+| You want | Read |
+|---|---|
+| One trace per fault: hazard work, maps, "which faults are near X" | [active-faults-harmonized](active-faults-harmonized/AGENTS.md) |
+| Every trace of every constituent dataset, to compare datasets or recover a removed trace | [active-faults](active-faults/AGENTS.md) |
 
-## How to read it
+The two share one schema. The compilation holds every harmonized trace and more; the extra traces
+are the ones GEM's harmonization step removed where datasets overlap. Never add the two together.
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+<!-- claim-check: SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') EXCEPT SELECT catalog_id FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') -->
+
+## Reading the files
+
+Each collection is one GeoParquet file (the `data` asset) and one PMTiles file for maps. The
+GeoParquet is in OGC:CRS84, longitude then latitude in degrees, as GEM publishes it. A distance or
+a length needs a projection first: `ST_Distance` on these coordinates returns degrees. The
+recipes in the collection guides project to UTM. Each row has a `bbox` struct column; filter on
+it before any geometry function, and DuckDB reads only the row groups it needs.
+
+```sql
+-- Traces and constituent datasets in each collection
+SELECT 'harmonized' AS collection, count(*) AS traces, count(DISTINCT catalog_name) AS datasets
+FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')
+UNION ALL
+SELECT 'compilation', count(*), count(DISTINCT catalog_name)
+FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet');
+```
 
 ## Join keys
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+`catalog_id` ("Global ID" in the README) links a trace in the compilation to the same trace in the
+harmonized collection. It is not unique within either file, so join on distinct ids, or on
+`catalog_id` plus `name`, and check the row count after the join. `source_index` is this
+mirror's row number in the source file; it differs between the two collections and between
+upstream versions, so never join on it. No other dataset in this catalog joins to these.
 
-## Quirks that produce silently wrong answers
+## Traps that give silently wrong answers
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
+- **Units.** GEM states no unit for the slip rates or the seismogenic depths. Treat slip rates
+  as mm/yr and depths as km only as an assumption; the collection guides show the values.
+- **Tuples.** Eight columns are `(most-likely, min, max)` strings. Use the parsed
+  `<column>_most_likely`, `_min` and `_max` DOUBLE columns, and read `unparsed_tuple_columns`
+  for the few values that are not tuples.
+- **Quality codes.** `activity_confidence`, `epistemic_quality` and `exposure_quality` are text,
+  and GEM defines their scale two ways (see the collection guides).
+- **Plate boundaries.** The `Bird 2003` dataset is a global plate-boundary model (README:
+  "Global (plate boundaries)"), not mapped faults. Filter `catalog_name <> 'Bird 2003'` when
+  you want mapped continental faults only.
+
+## Licence
+
+CC BY-SA 4.0, share-alike. Anything you derive from these files and share must carry the same
+licence and credit GEM: Styron, Richard, and Marco Pagani. "The GEM Global Active Faults
+Database." *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,
+doi:10.1177/8755293020944182.
 
 ## Structure
 
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+Two collections under the root, each with its `collection.json`, `README.md`, this kind of guide,
+three styles in `styles/` and a thumbnail. Assets resolve relative to the object that lists them;
+the root and each collection carry an absolute `self` link. Earlier versions of a data file, if
+the upstream file ever changes, appear as `version-<date>` assets with the role `archive`.

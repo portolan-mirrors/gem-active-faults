@@ -1,97 +1,88 @@
-# Portolan Catalog Template
+# GEM Global Active Faults Database: Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of the
+[GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults)
+(GEM GAF-DB, Styron and Pagani 2020): the surface traces of active faults of seismogenic concern
+across most deforming continental regions, with slip type, dip, rake, seismogenic depths and slip
+rates, as GeoParquet with PMTiles, STAC metadata, styles, thumbnails and agent guides.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/gem-active-faults/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/gem-active-faults>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/catalog.json>
+- Request: [portolan-data#150](https://github.com/portolan-sdi/portolan-data/issues/150)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
-
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
-
-## Layout
-
-| Path | What it is |
+| Collection | What it holds |
 |---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+| `active-faults-harmonized` | one trace per fault, after GEM's harmonization (`geojson/gem_active_faults_harmonized.geojson`) |
+| `active-faults` | every trace of every constituent dataset, before harmonization (`geojson/gem_active_faults.geojson`) |
 
-## Publish
+## What the conversion does
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
-
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
+- Source: the two GeoJSON files, which the upstream README names "the version of record", pinned
+  to the commit in [`tools/upstream.json`](tools/upstream.json). Each download must have the git
+  blob SHA-1 that GitHub lists for that commit.
+- GeoParquet: every source value copied unchanged (all are strings), the geometry unchanged in
+  OGC:CRS84, a `bbox` covering column, rows in Hilbert order, plus `source_index`.
+- Tuples: each of the eight `(most-likely, min, max)` columns (`average_dip`, `average_rake`,
+  `upper_seis_depth`, `lower_seis_depth`, `net_slip_rate`, `strike_slip_rate`,
+  `shortening_rate`, `vert_sep_rate`) is kept and split into `<column>_most_likely`,
+  `<column>_min` and `<column>_max` (DOUBLE). `NA`, `nan`, `None` and empty parts become null.
+  A value that is not a three-part tuple gives three nulls and is listed in
+  `unparsed_tuple_columns`. The parser is `parse_tuple` in [`tools/gaf.py`](tools/gaf.py), and
+  [`tests/test_build.py`](tests/test_build.py) pins its behaviour on every form the files use.
+- PMTiles: every trace at zoom 0 to 10, with a column subset.
+- Styles: slip type in GEM's own palette (`misc/fault_colors.cpt` upstream), net slip rate, and
+  constituent dataset. The harmonized collection defaults to slip type, the compilation to
+  constituent dataset.
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+The database is licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+(the upstream `LICENSE.txt`, and the README: "a Creative Commons attribution sharealike
+license"). CC BY-SA is share-alike: the converted GeoParquet and PMTiles, the styles, the
+thumbnails and this catalog's metadata and documentation are adapted from the database and are
+shared under CC BY-SA 4.0, and anything you build from them must be too. (The upstream
+`contributing.md` links CC BY 4.0 under "Data licensing"; the licence file and the README say
+CC BY-SA 4.0, and so does GEM's [product page](https://globalquakemodel.org/product/active-faults-database).)
+
+Cite the database as GEM asks in its README:
+
+> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.”
+> *Earthquake Spectra*, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180,
+> doi:10.1177/8755293020944182.
+
+The code in `tools/` and `tests/` is under the Apache License 2.0 in [LICENSE](LICENSE).
+
+## How this mirror stays current
+
+The upstream repository has had no push since June 2021, so the
+[Sync workflow](.github/workflows/sync.yml) runs weekly, every Monday, with no person or agent
+involved:
+
+1. **Probe** (4 GitHub API requests): the head of `master`, the recursive tree at that commit
+   (the git blob SHA-1 of every file), the repository (its licence) and the releases. Compare
+   with [`tools/upstream.json`](tools/upstream.json). A blob SHA-1 is exact, so nothing is
+   downloaded to find out whether the data changed. Almost every week the run stops here.
+2. **New commit or release, same blobs**: record the new head, regenerate the metadata and
+   publish it.
+3. **A GeoJSON blob changed**: download both files at the new head, check their blobs, and
+   rebuild both collections. The guards stop the run on a new property (it needs a researched
+   description), a new kind of slip type (it needs a colour) or a non-line geometry. If the rows
+   and the source blobs hash the same, nothing is republished. Otherwise every outgoing
+   GeoParquet and PMTiles is checked against its `file:checksum` and archived under
+   `<collection>/versions/<date>/`, written create-only, before the new data and then the
+   metadata are uploaded with the portolan-mirrors org OIDC role. A separate job commits the
+   new metadata.
+4. **A changed licence, or GeoJSON files added or removed**: the run fails and opens an issue
+   for a person to review.
+
+The schedule re-enables itself through the API, so GitHub's 60-day inactivity rule does not
+switch it off. A [Docs check](.github/workflows/docs-check.yml) runs every documented query and
+claim check against the bucket each week, runs rashid on the published catalog, checks that the
+bucket matches `main`, and opens an issue when any of them fails.
+
+## Working on it
+
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish path, and
+[docs/conformance.md](docs/conformance.md) for the validator gate.

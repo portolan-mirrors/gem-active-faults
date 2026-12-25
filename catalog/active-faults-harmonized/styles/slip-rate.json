@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Active faults by net slip rate",
+  "metadata": {
+    "portolan:collection": "active-faults-harmonized",
+    "description": "Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate is given."
+  },
+  "sources": {
+    "active-faults-harmonized": {
+      "type": "vector",
+      "url": "pmtiles://../active-faults-harmonized.pmtiles",
+      "attribution": "GEM Global Active Faults Database, Styron and Pagani (2020), GEM Foundation, CC BY-SA 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "faults",
+      "type": "line",
+      "source": "active-faults-harmonized",
+      "source-layer": "active-faults-harmonized",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "coalesce",
+            [
+              "get",
+              "net_slip_rate_most_likely"
+            ],
+            -1
+          ],
+          "#bdbdbd",
+          0,
+          "#fee08b",
+          0.1,
+          "#fdae61",
+          1,
+          "#f46d43",
+          5,
+          "#d73027",
+          10,
+          "#7f0000"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "net_slip_rate_most_likely"
+              ],
+              -1
+            ],
+            0.4,
+            1,
+            0.9,
+            5,
+            1.4
+          ],
+          8,
+          [
+            "step",
+            [
+              "coalesce",
+              [
+                "get",
+                "net_slip_rate_most_likely"
+              ],
+              -1
+            ],
+            1,
+            1,
+            2,
+            5,
+            3.2
+          ]
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}

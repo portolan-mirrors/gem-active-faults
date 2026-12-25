@@ -1,32 +1,41 @@
-# Example Catalog
+# GEM Global Active Faults Database (GEM GAF-DB)
 
-TODO(setup): replace this file. It is the front door to the published catalog,
-the page people land on at the public base URL. It is not the same document as
-the README in the repository root, which is never published.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/catalog.json) · [Source repository](https://github.com/portolan-mirrors/gem-active-faults) · [Report a problem](https://github.com/portolan-mirrors/gem-active-faults/issues) · [Hosting repository](https://source.coop/portolan-mirrors/gem-active-faults)
 
-## What is here
+Mirror of the [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults) (GEM GAF-DB, Styron and Pagani 2020): the surface traces of active faults of seismogenic concern across most deforming continental regions, with slip type, dip, rake, seismogenic depths and slip rates. Two collections, the harmonized database and the full compilation before harmonization, as GeoParquet with PMTiles, converted from the GeoJSON files of record at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1). Licensed CC BY-SA 4.0, which is share-alike: this catalog is shared under the same licence. Start with the [agent guide](AGENTS.md).
 
-TODO(setup): the datasets, in one paragraph. Say what each collection covers,
-the area and the time range, and what a reader can do with it.
+## Collections
 
-## License
+| Collection | Traces | Docs |
+|---|---|---|
+| [GEM Global Active Faults, harmonized traces](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json) | 13,696 | [README](active-faults-harmonized/README.md) · [agent guide](active-faults-harmonized/AGENTS.md) |
+| [GEM Global Active Faults, all compiled traces (before harmonization)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults/collection.json) | 16,195 | [README](active-faults/README.md) · [agent guide](active-faults/AGENTS.md) |
 
-TODO(setup): the SPDX identifier, or `other` with a link to the terms. Say who
-holds the rights and what a reuser has to attribute.
+Use the harmonized collection unless you are comparing the constituent datasets: in the
+compilation, faults mapped by two datasets appear twice.
 
-## Provenance
+## The source
 
-TODO(setup): where the data came from. Say whether this catalog is the official
-publication from the producing organization, or a mirror of someone else's data.
-If it is a mirror, link the upstream and say how often it syncs.
+GEM publishes the database on GitHub, [GEMScienceTools/gem-global-active-faults](https://github.com/GEMScienceTools/gem-global-active-faults), in GeoJSON, GeoPackage,
+GMT, KML and shapefile. The README names GeoJSON "the version of record as it is tracked best with
+version control", so this mirror converts the two GeoJSON files. It is pinned to commit
+[`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1) of 2021-06-24; the repository has
+had no push since 2021-06-24. A weekly job compares the branch head and the files'
+git blobs with that commit and rebuilds when they change. GEM's [product page](https://globalquakemodel.org/product/active-faults-database)
+and [web viewer](https://blogs.openquake.org/hazard/global-active-fault-viewer/) describe the database.
 
-## Access
+## License and citation
 
-TODO(setup): one query someone can run without downloading anything, against a
-real published file. Run it before you paste it.
+License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Credit GEM with the citation below.
 
-```sql
--- Example shape. Replace the URL and the columns with your own.
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FROM 'https://example.invalid/prefix/collection/data.parquet';
-```
+Cite the database as GEM asks (upstream README, "Citation"):
+
+> Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182.
+
+The publication: <https://doi.org/10.1177/8755293020944182>. The repository's GitHub releases have a Zenodo concept DOI, [10.5281/zenodo.1404387](https://doi.org/10.5281/zenodo.1404387); its newest release is 2019.0, older than the commit mirrored here, so cite the article and the commit.
+
+## Contact
+
+The mirror is maintained in [portolan-mirrors/gem-active-faults](https://github.com/portolan-mirrors/gem-active-faults). Report a problem
+in its [issue tracker](https://github.com/portolan-mirrors/gem-active-faults/issues), or write to nissim@radiant.earth. Questions about the data itself go to
+GEM (the upstream README names richard.styron at globalquakemodel.org).

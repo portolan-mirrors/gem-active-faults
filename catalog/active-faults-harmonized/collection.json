@@ -1,0 +1,507 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "active-faults-harmonized",
+  "title": "GEM Global Active Faults, harmonized traces",
+  "description": "The GEM Global Active Faults Database after harmonization, the step in which GEM removes a dataset's faults where a more comprehensive regional dataset covers the same area ([contributing guide](https://github.com/GEMScienceTools/gem-global-active-faults/blob/master/contributing.md)); this is the version the GAF-DB article's abstract counts at \"∼13,500 faults\". Lines with slip type, dip, rake, seismogenic depths and slip rates, compiled from regional and global datasets by the [GEM Foundation](https://globalquakemodel.org/product/active-faults-database). GeoParquet with PMTiles, converted from `geojson/gem_active_faults_harmonized.geojson` at commit [`5681650`](https://github.com/GEMScienceTools/gem-global-active-faults/commit/56816508ad92fd6846dad1163b1c8c01376a2cd1); every source value is kept and each `(most-likely, min, max)` tuple is also split into three numeric columns. CC BY-SA 4.0. Read the [agent guide](AGENTS.md) before you query: GEM states no units, and the quality codes have two conflicting definitions.",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "active faults",
+    "faults",
+    "neotectonics",
+    "seismic hazard",
+    "earthquakes",
+    "slip rate",
+    "fault traces",
+    "global",
+    "GEM Foundation",
+    "GAF-DB",
+    "harmonized"
+  ],
+  "providers": [
+    {
+      "name": "GEM Foundation (Global Earthquake Model), Richard Styron and Marco Pagani",
+      "description": "Compiles the GEM Global Active Faults Database from regional and global fault datasets (the upstream README lists them) and publishes it on GitHub under CC BY-SA 4.0.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://github.com/GEMScienceTools/gem-global-active-faults"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the two GeoJSON files of record to GeoParquet and PMTiles, splits the (most-likely, min, max) tuples into numbers, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative. This catalog is a derivative of the database and is shared under the same licence, CC BY-SA 4.0.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/gem-active-faults",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "GEM Global Active Faults Database, Styron and Pagani (2020), GEM Foundation",
+  "sci:doi": "10.1177/8755293020944182",
+  "sci:citation": "Styron, Richard, and Marco Pagani. “The GEM Global Active Faults Database.” Earthquake Spectra, vol. 36, no. 1_suppl, Oct. 2020, pp. 160–180, doi:10.1177/8755293020944182.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -66.163,
+          179.999999,
+          86.805
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-06-24T16:48:23Z",
+          "2021-06-24T16:48:23Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T03:25:51Z",
+  "gem:source_commit": "56816508ad92fd6846dad1163b1c8c01376a2cd1",
+  "gem:source_updated": "2021-06-24T16:48:23Z",
+  "assets": {
+    "data": {
+      "href": "./active-faults-harmonized.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GEM Global Active Faults, harmonized traces, GeoParquet (every source column, plus the parsed tuples)",
+      "description": "Every trace and every source value of the GeoJSON, rows in Hilbert order, with a bbox covering column and the numeric columns split from each tuple.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2808903,
+      "file:checksum": "12209cb2262e6f478c4fbbd18b5b862cfc5d1475b82c037bb0c81184210250f4c58f",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 13696
+    },
+    "pmtiles": {
+      "href": "./active-faults-harmonized.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GEM Global Active Faults, harmonized traces, PMTiles (layer: active-faults-harmonized)",
+      "description": "Vector tiles, zoom 0 to 10, every trace at every zoom, for the styles below. Carries `source_index`, `catalog_id`, `catalog_name`, `name`, `fs_name`, `slip_type`, `dip_dir`, `average_dip`, `net_slip_rate`, `net_slip_rate_most_likely`, `average_dip_most_likely`.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 17989746,
+      "file:checksum": "1220f80d3a1356f806efc221e6ab169c15e9f925b413741543b0cc9fca19eb14bfda",
+      "pmtiles:layers": [
+        "active-faults-harmonized"
+      ]
+    },
+    "style-slip-type": {
+      "href": "./styles/slip-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Faults by slip type (GEM colours)",
+      "description": "Slip type (`slip_type`) in GEM's own colours, from `misc/fault_colors.cpt` in the upstream repository: blue dextral, purple sinistral, red normal and spreading ridges, black reverse, thrust and subduction thrusts, yellow unspecified strike-slip, grey folds. A combined type takes the colour of its first term, as GEM's palette does. Grey also where `slip_type` is empty.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2615,
+      "file:checksum": "12203d9cc6913c10c5086b7ad5ab5712425ed012d22e235b453fb6af3eaa3591d3b3"
+    },
+    "style-slip-rate": {
+      "href": "./styles/slip-rate.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Faults by net slip rate",
+      "description": "Most-likely net slip rate (`net_slip_rate_most_likely`, parsed from `net_slip_rate`) in five classes: under 0.1, 0.1 to 1, 1 to 5, 5 to 10, and 10 or more, in GEM's unstated unit (see the agent guide); faster faults are drawn darker and wider. Grey where no net slip rate is given.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2175,
+      "file:checksum": "1220f30e291b26a2b317d207447458992354dfbdb9024bc2dc463974be7a81606844"
+    },
+    "style-source-dataset": {
+      "href": "./styles/source-dataset.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Faults by constituent dataset",
+      "description": "The constituent dataset each trace comes from (`catalog_name`), one colour each. Where datasets overlap, the colours show which one GEM's harmonization kept (in the harmonized collection) or both (in the compilation).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2305,
+      "file:checksum": "1220b74beca6aed572f861ab86cd9e8618662acf3bcededd370567b8a17cd915b51c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "GEM Global Active Faults, harmonized traces: default style over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the published PMTiles, whole-world frame.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 333496,
+      "file:checksum": "122036c2a8c80021141792031fb248ca0836fc71347d18b85d3a024d7b321dc8fd10"
+    },
+    "source": {
+      "href": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+      "type": "application/geo+json",
+      "title": "geojson/gem_active_faults_harmonized.geojson at commit 5681650 (GitHub)",
+      "description": "The GeoJSON file of record this collection was converted from, pinned to the commit built. Its git blob is `fb164770b529695544fa864abe2cc9dd8aa5793d`.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 10622730,
+      "file:checksum": "122037babb516edfac22b5ae91744495d8546b3ae4676b4d4f68cc77da8222df20e1"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GEM Global Active Faults Database (GEM GAF-DB)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+      "type": "application/json",
+      "title": "GEM Global Active Faults, harmonized traces"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/GEMScienceTools/gem-global-active-faults/blob/56816508ad92fd6846dad1163b1c8c01376a2cd1/geojson/gem_active_faults_harmonized.geojson",
+      "type": "text/html",
+      "title": "geojson/gem_active_faults_harmonized.geojson at commit 5681650 in GEMScienceTools/gem-global-active-faults (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1177/8755293020944182",
+      "type": "text/html",
+      "title": "Styron and Pagani (2020), The GEM Global Active Faults Database, Earthquake Spectra"
+    },
+    {
+      "rel": "related",
+      "href": "https://globalquakemodel.org/product/active-faults-database",
+      "type": "text/html",
+      "title": "GEM Foundation: Active Faults Database product page"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/collection.json",
+      "type": "text/html",
+      "title": "GEM Global Active Faults, harmonized traces in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/gem-active-faults",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/gem-active-faults/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/gem-active-faults",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./active-faults-harmonized.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "GEM Global Active Faults, harmonized traces, PMTiles (layer: active-faults-harmonized)",
+      "pmtiles:layers": [
+        "active-faults-harmonized"
+      ]
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "source_index",
+      "type": "int32",
+      "description": "Added by this mirror. The feature's 0-based position in the source GeoJSON. Unique within this version; not stable across upstream versions."
+    },
+    {
+      "name": "average_dip",
+      "type": "string",
+      "description": "Source column, tuple. Dip of the fault (the README table calls it `dip`, \"Dip\"); values run from 0 to 90, degrees from horizontal by the usual convention."
+    },
+    {
+      "name": "average_rake",
+      "type": "string",
+      "description": "Source column, tuple. \"Slip rake of fault\", degrees; the README: \"`Rake` is in Aki-Richards convention\"."
+    },
+    {
+      "name": "catalog_id",
+      "type": "string",
+      "description": "Source column. \"Global ID\" (README), the constituent dataset's prefix and the fault's id in it. Not unique: some ids repeat (see the agent guide)."
+    },
+    {
+      "name": "catalog_name",
+      "type": "string",
+      "description": "Source column. The constituent dataset the trace comes from (the README's \"Constituent Datasets\" table lists them, under other spellings)."
+    },
+    {
+      "name": "dip_dir",
+      "type": "string",
+      "description": "Source column. \"Dip direction\" (README): a compass direction (`W`, `NE`, ...), `VERTICAL`/`V`, or a number (an azimuth in degrees, not documented upstream)."
+    },
+    {
+      "name": "lower_seis_depth",
+      "type": "string",
+      "description": "Source column, tuple. \"Lower depth of seismic release\" (contributing guide). GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column. The fault's name (the README table: \"Name of fault zone\")."
+    },
+    {
+      "name": "net_slip_rate",
+      "type": "string",
+      "description": "Source column, tuple. Net slip rate on the fault. Not in the README table; the README says slip rate fields other than `shortening_rate` are \"magnitudes, i.e. are always positive\". GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "slip_type",
+      "type": "string",
+      "description": "Source column. \"Kinematic type\" (README), such as `Reverse`, `Dextral` or `Sinistral-Normal`; a combined type joins two senses with a hyphen."
+    },
+    {
+      "name": "upper_seis_depth",
+      "type": "string",
+      "description": "Source column, tuple. \"Upper depth of seismic release\" (contributing guide). GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "description": "Source column. \"Paper used\" (README): the publication behind the trace."
+    },
+    {
+      "name": "epistemic_quality",
+      "type": "string",
+      "description": "Source column. \"Certainty that fault exists here\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+    },
+    {
+      "name": "accuracy",
+      "type": "string",
+      "description": "Source column, number as text. \"Denominator of map scale\": the README's example, \"a fault that was mapped in GIS at a 1/40,000 (or 1:40,000) scale will have an accuracy of `40000`\"."
+    },
+    {
+      "name": "activity_confidence",
+      "type": "string",
+      "description": "Source column. \"Certainty of neotectonic activity\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+    },
+    {
+      "name": "fs_name",
+      "type": "string",
+      "description": "Source column. Not in the README table, whose nearest attribute is `fz_name` (\"Name of fault zone\"). Values name a larger structure, such as `Denali fault` for the trace `Farewell section`."
+    },
+    {
+      "name": "last_movement",
+      "type": "string",
+      "description": "Source column. \"Date of last earthquake\" (README). Free text: a year, or a tuple-like range such as `(,15000,)` whose unit and reference year GEM does not document. Not split."
+    },
+    {
+      "name": "downthrown_side_dir",
+      "type": "string",
+      "description": "Source column. Not in the README table and undocumented upstream; a compass direction or a number. Compare `downthrown_side_id`."
+    },
+    {
+      "name": "vert_sep_rate",
+      "type": "string",
+      "description": "Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, \"Vertical slip rate\"). GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "strike_slip_rate",
+      "type": "string",
+      "description": "Source column, tuple. \"Strike slip rate on fault\" (README), stated upstream to be a positive magnitude, although some values are negative (see the agent guide). GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "exposure_quality",
+      "type": "string",
+      "description": "Source column. \"How well exposed (visible) fault is\" (README). Coded integer, stored as text as in the source. The upstream README: \"`1` is most certain, `2` is moderately uncertain, and `3` is highly uncertain\"; the contributing guide gives another scale, \"`0` is well known, `1` less so, and `2` very poorly known\". The data holds 0 to 3. See the agent guide."
+    },
+    {
+      "name": "shortening_rate",
+      "type": "string",
+      "description": "Source column, tuple. The README: \"the horizontal contraction rate (heave) of a fault (such as a GPS measurement); this is not the dip slip rate. Extension across a fault is negative.\" GEM states no unit (see the agent guide)."
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Source column. \"Any relevant info\" (README)."
+    },
+    {
+      "name": "downthrown_side_id",
+      "type": "string",
+      "description": "Source column. \"direction of downthrown side\" (README). Many rows hold the text `None`."
+    },
+    {
+      "name": "average_dip_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "average_dip_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "average_dip_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `average_dip`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "average_rake_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "average_rake_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "average_rake_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `average_rake`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "upper_seis_depth_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "upper_seis_depth_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "upper_seis_depth_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `upper_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "lower_seis_depth_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "lower_seis_depth_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "lower_seis_depth_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `lower_seis_depth`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "net_slip_rate_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "net_slip_rate_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "net_slip_rate_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `net_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "strike_slip_rate_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "strike_slip_rate_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "strike_slip_rate_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `strike_slip_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "shortening_rate_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "shortening_rate_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "shortening_rate_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `shortening_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "vert_sep_rate_most_likely",
+      "type": "float64",
+      "description": "Added by this mirror. The most-likely value of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "vert_sep_rate_min",
+      "type": "float64",
+      "description": "Added by this mirror. The minimum of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "vert_sep_rate_max",
+      "type": "float64",
+      "description": "Added by this mirror. The maximum of `vert_sep_rate`, parsed from the tuple; null where that part is empty, NA, nan or None, or the value did not parse (`unparsed_tuple_columns`)."
+    },
+    {
+      "name": "unparsed_tuple_columns",
+      "type": "list<string>",
+      "description": "Added by this mirror. The tuple columns of this row whose value is not a `(most-likely, min, max)` tuple (for example free text, or a missing parenthesis); their three numeric columns are null. Null when every tuple parsed."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "The fault trace, a LineString in OGC:CRS84 (longitude, latitude) as the source has it. 240 traces carry a third coordinate, kept as published."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Added by this mirror. The trace's bounding box (GeoParquet 1.1 covering), for fast spatial filters."
+    }
+  ],
+  "table:row_count": 13696
+}

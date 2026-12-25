@@ -1,0 +1,101 @@
+{
+  "version": 8,
+  "name": "Active faults by slip type",
+  "metadata": {
+    "portolan:collection": "active-faults",
+    "description": "Slip type (`slip_type`) in GEM's own colours, from `misc/fault_colors.cpt` in the upstream repository: blue dextral, purple sinistral, red normal and spreading ridges, black reverse, thrust and subduction thrusts, yellow unspecified strike-slip, grey folds. A combined type takes the colour of its first term, as GEM's palette does. Grey also where `slip_type` is empty."
+  },
+  "sources": {
+    "active-faults": {
+      "type": "vector",
+      "url": "pmtiles://../active-faults.pmtiles",
+      "attribution": "GEM Global Active Faults Database, Styron and Pagani (2020), GEM Foundation, CC BY-SA 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "faults",
+      "type": "line",
+      "source": "active-faults",
+      "source-layer": "active-faults",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "slip_type"
+          ],
+          "Reverse",
+          "#000000",
+          "Normal",
+          "#e31a1c",
+          "Spreading_Ridge",
+          "#e31a1c",
+          "Subduction_Thrust",
+          "#000000",
+          "Dextral",
+          "#0000ff",
+          "Sinistral",
+          "#b936ff",
+          "Dextral_Transform",
+          "#0000ff",
+          "Sinistral_Transform",
+          "#b936ff",
+          "Strike-Slip",
+          "#d9d900",
+          "Reverse-Strike-Slip",
+          "#000000",
+          "Dextral-Reverse",
+          "#0000ff",
+          "Anticline",
+          "#959595",
+          "Dextral-Normal",
+          "#0000ff",
+          "Sinistral-Reverse",
+          "#b936ff",
+          "Sinistral-Normal",
+          "#b936ff",
+          "Reverse-Dextral",
+          "#000000",
+          "Normal-Dextral",
+          "#e31a1c",
+          "Reverse-Sinistral",
+          "#000000",
+          "Normal-Sinistral",
+          "#e31a1c",
+          "Syncline",
+          "#959595",
+          "Normal-Strike-Slip",
+          "#e31a1c",
+          "Blind Thrust",
+          "#000000",
+          "Dextral-Oblique",
+          "#0000ff",
+          "#a6a6a6"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.7,
+          4,
+          1.1,
+          8,
+          1.8,
+          12,
+          2.6
+        ],
+        "line-opacity": 0.9
+      }
+    }
+  ]
+}
