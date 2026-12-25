@@ -138,7 +138,7 @@
       "href": "./thumbnail.png",
       "type": "image/png",
       "title": "GEM Global Active Faults, harmonized traces: default style over a light basemap",
-      "description": "Rendered by tools/thumbnail.py from the published PMTiles, whole-world frame.",
+      "description": "Rendered by tools/thumbnail.py from the published PMTiles, whole-world frame. Basemap: Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community (Esri's terms, not CC BY-SA).",
       "roles": [
         "thumbnail"
       ],
@@ -280,7 +280,7 @@
     {
       "name": "lower_seis_depth",
       "type": "string",
-      "description": "Source column, tuple. \"Lower depth of seismic release\" (contributing guide). GEM states no unit; km is an assumption (see the agent guide)."
+      "description": "Source column, tuple. \"Lower depth of sesmic [sic] release\" (contributing guide). GEM states no unit; km is an assumption (see the agent guide)."
     },
     {
       "name": "name",
@@ -300,7 +300,7 @@
     {
       "name": "upper_seis_depth",
       "type": "string",
-      "description": "Source column, tuple. \"Upper depth of seismic release\" (contributing guide). GEM states no unit; km is an assumption (see the agent guide)."
+      "description": "Source column, tuple. \"Upper depth of sesmic [sic] release\" (contributing guide). GEM states no unit; km is an assumption (see the agent guide)."
     },
     {
       "name": "reference",
@@ -340,7 +340,7 @@
     {
       "name": "vert_sep_rate",
       "type": "string",
-      "description": "Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, \"Vertical slip rate\"). mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr (\"an estimated 0.1 mm/yr slip rate\"); see the agent guide."
+      "description": "Source column, tuple. Vertical separation rate (the README table lists `vert_slip_rate`, \"Vertial [sic] slip rate\"). mm/yr: the attribute tables give no unit, but GEM's contributing guide writes slip rates in mm/yr (\"an estimated 0.1 mm/yr slip rate\"); see the agent guide."
     },
     {
       "name": "strike_slip_rate",

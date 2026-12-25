@@ -26,7 +26,7 @@ and [web viewer](https://blogs.openquake.org/hazard/global-active-fault-viewer/)
 
 ## License and citation
 
-License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository. It is share-alike: the converted files, the styles, the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Credit GEM with the citation below.
+License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the licence of the upstream repository (`LICENSE.txt`, the README and GitHub's licence metadata; the contributing guide names and links CC BY 4.0 instead, and this mirror follows `LICENSE.txt`). It is share-alike: the converted files, the styles, the fault layer of the thumbnails and this catalog's metadata and documentation are adapted from the database and are shared under CC BY-SA 4.0 too. Credit GEM with the citation below. The thumbnails draw the faults over the Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community; that basemap is Esri's, under Esri's terms, and not covered by CC BY-SA.
 
 Cite the database as GEM asks (upstream README, "Citation"):
 

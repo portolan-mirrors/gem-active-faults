@@ -45,10 +45,16 @@ WEBMAP_EXT = "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json
 SCI_EXT = "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
 ROOT_TITLE = "GEM Global Active Faults Database (GEM GAF-DB)"
 CITE_TITLE = "Styron and Pagani (2020), The GEM Global Active Faults Database, Earthquake Spectra"
-SHARE_ALIKE = (f"[CC BY-SA 4.0]({gaf.LICENSE_URL}), the licence of the upstream repository. It is "
-               "share-alike: the converted files, the styles, the thumbnails and this catalog's "
-               "metadata and documentation are adapted from the database and are shared under "
-               "CC BY-SA 4.0 too. Credit GEM with the citation below.")
+BASEMAP_CREDIT = ("Esri World Light Gray Base basemap: Esri, HERE, Garmin, (c) OpenStreetMap "
+                  "contributors, and the GIS user community")
+SHARE_ALIKE = (f"[CC BY-SA 4.0]({gaf.LICENSE_URL}), the licence of the upstream repository "
+               "(`LICENSE.txt`, the README and GitHub's licence metadata; the contributing guide "
+               "names and links CC BY 4.0 instead, and this mirror follows `LICENSE.txt`). It is "
+               "share-alike: the converted files, the styles, the fault layer of the thumbnails "
+               "and this catalog's metadata and documentation are adapted from the database and "
+               "are shared under CC BY-SA 4.0 too. Credit GEM with the citation below. The "
+               f"thumbnails draw the faults over the {BASEMAP_CREDIT}; that basemap is Esri's, "
+               "under Esri's terms, and not covered by CC BY-SA.")
 COMMON_KEYWORDS = ["active faults", "faults", "neotectonics", "seismic hazard", "earthquakes",
                    "slip rate", "fault traces", "global", "GEM Foundation", "GAF-DB"]
 
@@ -161,7 +167,7 @@ COLS = {
                     "\"Constituent Datasets\" table lists them, under other spellings).",
     "dip_dir": "Source column. \"Dip direction\" (README): a compass direction (`W`, `NE`, ...), "
                "`VERTICAL`/`V`, or a number (an azimuth in degrees, not documented upstream).",
-    "lower_seis_depth": "Source column, tuple. \"Lower depth of seismic release\" "
+    "lower_seis_depth": "Source column, tuple. \"Lower depth of sesmic [sic] release\" "
                         "(contributing guide). " + NO_UNIT,
     "name": "Source column. The fault's name (the README table: \"Name of fault zone\").",
     "net_slip_rate": "Source column, tuple. Net slip rate on the fault. Not in the README table; "
@@ -169,7 +175,7 @@ COLS = {
                      "\"magnitudes, i.e. are always positive\". " + RATE_UNIT,
     "slip_type": "Source column. \"Kinematic type\" (README), such as `Reverse`, `Dextral` or "
                  "`Sinistral-Normal`; a combined type joins two senses with a hyphen.",
-    "upper_seis_depth": "Source column, tuple. \"Upper depth of seismic release\" "
+    "upper_seis_depth": "Source column, tuple. \"Upper depth of sesmic [sic] release\" "
                         "(contributing guide). " + NO_UNIT,
     "reference": "Source column. \"Paper used\" (README): the publication behind the trace.",
     "epistemic_quality": "Source column. \"Certainty that fault exists here\" (README). " + QUALITY,
@@ -186,7 +192,7 @@ COLS = {
     "downthrown_side_dir": "Source column. Not in the README table and undocumented upstream; "
                            "a compass direction or a number. Compare `downthrown_side_id`.",
     "vert_sep_rate": "Source column, tuple. Vertical separation rate (the README table lists "
-                     "`vert_slip_rate`, \"Vertical slip rate\"). " + RATE_UNIT,
+                     "`vert_slip_rate`, \"Vertial [sic] slip rate\"). " + RATE_UNIT,
     "strike_slip_rate": "Source column, tuple. \"Strike slip rate on fault\" (README), stated "
                         "upstream to be a positive magnitude, although some values are negative "
                         "(see the agent guide). " + RATE_UNIT,
@@ -343,7 +349,8 @@ def thumb_asset(cdir: Path, title: str) -> dict:
     return {"thumbnail": {"href": "./thumbnail.png", "type": "image/png",
                           "title": f"{title}: default style over a light basemap",
                           "description": "Rendered by tools/thumbnail.py from the published "
-                                         "PMTiles, whole-world frame.",
+                                         "PMTiles, whole-world frame. Basemap: "
+                                         f"{BASEMAP_CREDIT} (Esri's terms, not CC BY-SA).",
                           "roles": ["thumbnail"], **file_info(cdir / "thumbnail.png")}}
 
 
