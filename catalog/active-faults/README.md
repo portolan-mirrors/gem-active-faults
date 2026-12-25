@@ -14,17 +14,17 @@ repository has had no push since 2021-06-24. GEM describes coverage as "most of 
 deforming continental regions on earth with the exceptions of the Malay Archipelago, Madagascar,
 Canada, and a few other regions" (upstream README).
 
-What GEM's harmonization kept of each constituent dataset (`catalog_name`), by `catalog_id`, measured at build time. A trace is kept when its `catalog_id` is in the harmonized database:
+What GEM's harmonization kept of each constituent dataset (`catalog_name`): its traces here, and its traces in the harmonized collection, measured at build time:
 
 | Dataset | Traces | Kept | Removed |
 |---|---|---|---|
 | GEM Faulted Earth | 4,069 | 2,740 | 1,329 |
 | SHARE | 1,128 | 627 | 501 |
 | Bird 2003 | 4,492 | 4,083 | 409 |
-| Active Tectonics of the Andes | 519 | 404 | 115 |
+| Active Tectonics of the Andes | 519 | 395 | 124 |
 | HimaTibetMap | 940 | 842 | 98 |
+| Macgregor_AfricaFaults | 484 | 462 | 22 |
 | EOS_SE_Asia | 545 | 532 | 13 |
-| Macgregor_AfricaFaults | 484 | 477 | 7 |
 | USGS Hazfaults 2014 | 297 | 294 | 3 |
 | AUS_FSD | 379 | 379 | 0 |
 | EMME | 778 | 778 | 0 |
@@ -41,13 +41,15 @@ What GEM's harmonization kept of each constituent dataset (`catalog_name`), by `
 
 ## Quickstart
 
-DuckDB, straight from the bucket. The traces harmonization removed, per dataset:
+DuckDB, straight from the bucket. How many traces harmonization removed from each
+dataset (the table above):
 
 ```sql
-SELECT f.catalog_name, count(*) AS removed
-FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') f
-ANTI JOIN read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') h USING (catalog_id)
-GROUP BY 1 ORDER BY 2 DESC;
+WITH f AS (SELECT catalog_name, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') GROUP BY 1),
+     h AS (SELECT catalog_name, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet') GROUP BY 1)
+SELECT catalog_name, f.n AS traces, coalesce(h.n, 0) AS kept, f.n - coalesce(h.n, 0) AS removed
+FROM f LEFT JOIN h USING (catalog_name)
+ORDER BY removed DESC, catalog_name;
 ```
 
 The [agent guide](AGENTS.md) has the recipes for overlaps and for the traces harmonization removed. For distances to a place, use the harmonized collection's [agent guide](../active-faults-harmonized/AGENTS.md).

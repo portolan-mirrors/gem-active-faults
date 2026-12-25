@@ -48,6 +48,12 @@ LAYOUT_DATA_DIR=../gem-active-faults-work/publish python tests/test_layout.py
 QUERY_DATA_DIR=../gem-active-faults-work/publish python tests/test_queries.py
 ```
 
+Uploading a rebuild: use `python tools/upload_data.py --confirm --force`. tippecanoe's output
+is not byte-for-byte repeatable, and the upload's change check compares multipart objects by size
+only, so without `--force` a rebuilt PMTiles of the same size stays unsent while `collection.json`
+records its new checksum. Check afterwards that the served files match `file:checksum`
+(`LAYOUT_DATA_DIR` is not enough: it checks the local files).
+
 To move to a new upstream commit by hand, do what the sync workflow does, in this order
 (`--dry-run` on the first command reports what it would do):
 

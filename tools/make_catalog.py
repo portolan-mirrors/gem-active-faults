@@ -557,10 +557,9 @@ def datasets_section(cid: str, rep: dict) -> str:
                 "| Dataset | Traces |\n|---|---|\n" + rows)
     rows = "\n".join(f"| {n} | {t:,} | {k:,} | {t - k:,} |"
                       for n, t, k in rep[cid]["harmonization"])
-    return ("What GEM's harmonization kept of each constituent dataset (`catalog_name`), by "
-            "`catalog_id`, measured at build time. A trace is kept when its `catalog_id` is in the "
-            "harmonized database:\n\n| Dataset | Traces | Kept | Removed |\n|---|---|---|---|\n"
-            + rows)
+    return ("What GEM's harmonization kept of each constituent dataset (`catalog_name`): its "
+            "traces here, and its traces in the harmonized collection, measured at build time:"
+            "\n\n| Dataset | Traces | Kept | Removed |\n|---|---|---|---|\n" + rows)
 
 
 def quickstart(cid: str, data: str) -> str:
@@ -575,13 +574,15 @@ ORDER BY net_slip_rate_most_likely DESC
 LIMIT 5;
 ```"""
     harm = f"{PUBLIC}/active-faults-harmonized/active-faults-harmonized.parquet"
-    return f"""DuckDB, straight from the bucket. The traces harmonization removed, per dataset:
+    return f"""DuckDB, straight from the bucket. How many traces harmonization removed from each
+dataset (the table above):
 
 ```sql
-SELECT f.catalog_name, count(*) AS removed
-FROM read_parquet('{data}') f
-ANTI JOIN read_parquet('{harm}') h USING (catalog_id)
-GROUP BY 1 ORDER BY 2 DESC;
+WITH f AS (SELECT catalog_name, count(*) AS n FROM read_parquet('{data}') GROUP BY 1),
+     h AS (SELECT catalog_name, count(*) AS n FROM read_parquet('{harm}') GROUP BY 1)
+SELECT catalog_name, f.n AS traces, coalesce(h.n, 0) AS kept, f.n - coalesce(h.n, 0) AS removed
+FROM f LEFT JOIN h USING (catalog_name)
+ORDER BY removed DESC, catalog_name;
 ```"""
 
 

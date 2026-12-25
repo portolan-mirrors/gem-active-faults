@@ -19,18 +19,20 @@ harmonized collection. Use this one to ask how the constituent datasets differ.
 
 ## Which traces the harmonization removed
 
-`catalog_id` carries over unchanged, so an anti-join on it finds the removed traces. It repeats on
-some rows, so join on the distinct ids of the harmonized file:
+How many traces each dataset lost is a comparison of per-dataset counts, as in the README's
+quickstart. To find *which* traces were removed, anti-join on `catalog_id`, which carries over
+unchanged. It is not unique: harmonization kept some rows of a repeated id and dropped others, and
+an id join cannot tell those apart, so this lists the removed traces whose id is gone entirely
+(slightly fewer than the count difference):
 
 ```sql
-SELECT f.catalog_name, count(*) AS traces, count(h.catalog_id) AS kept,
-       count(*) - count(h.catalog_id) AS removed
+SELECT f.catalog_name, count(*) AS removed_ids_gone
 FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults/active-faults.parquet') f
-LEFT JOIN (SELECT DISTINCT catalog_id
+ANTI JOIN (SELECT DISTINCT catalog_id
            FROM read_parquet('https://data.source.coop/portolan-mirrors/gem-active-faults/active-faults-harmonized/active-faults-harmonized.parquet')) h
   USING (catalog_id)
-GROUP BY 1 HAVING count(*) > count(h.catalog_id)
-ORDER BY removed DESC;
+GROUP BY 1
+ORDER BY removed_ids_gone DESC;
 ```
 
 On commit `5681650` the most removed traces come from `GEM Faulted Earth`, `SHARE` and
@@ -43,7 +45,8 @@ file adds nothing of its own: every harmonized `catalog_id` is in this file.
 
 The removed traces sit where a regional dataset also maps. In the Aegean and Anatolia, where the
 European (`SHARE`) and Middle East (`EMME`) models meet, this lists for each removed trace's
-dataset the datasets of kept traces within 10 km of it, in a metric projection (EPSG:3035):
+dataset the datasets of kept traces within 10 km of it, in a metric projection (EPSG:3035).
+"Removed" means the trace's `catalog_id` is gone from the harmonized file, as above:
 
 ```sql
 INSTALL spatial; LOAD spatial; SET geometry_always_xy = true; SET enable_progress_bar = false;
